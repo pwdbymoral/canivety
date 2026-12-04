@@ -22,7 +22,7 @@ import comum
 import modulos
 from comum import _, anunciar, como_instalar, rotular
 
-VERSAO = "0.2.0"
+VERSAO = "0.3.0"
 AQUI = os.path.dirname(os.path.abspath(__file__))
 CONFIG = os.path.join(os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config"), "canivety", "config.json")
 EXTERNOS = os.path.join(os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share"), "canivety", "modulos")

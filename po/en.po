@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: canivety\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 19:17-0300\n"
+"POT-Creation-Date: 2026-12-04 19:43-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: moralzin\n"
 "Language-Team: English\n"
@@ -149,6 +149,188 @@ msgstr "unknown command: {n}. Use --help to list the modules."
 #, python-brace-format
 msgid "o módulo {n} não tem comandos de terminal"
 msgstr "module {n} has no terminal commands"
+
+#: modulos/backup.py:94
+msgid "Não encontrei nada para guardar."
+msgstr "I found nothing to save."
+
+#: modulos/backup.py:131
+#, python-brace-format
+msgid "Este arquivo não parece um backup do Canivety ({e})."
+msgstr "This file does not look like a Canivety backup ({e})."
+
+#: modulos/backup.py:133
+msgid "Este arquivo não parece um backup do Canivety."
+msgstr "This file does not look like a Canivety backup."
+
+#: modulos/backup.py:141
+#, python-brace-format
+msgid "Arquivos de configuração do KDE: {n}"
+msgstr "KDE configuration files: {n}"
+
+#: modulos/backup.py:143
+msgid "Configurações do GNOME"
+msgstr "GNOME settings"
+
+#: modulos/backup.py:145 modulos/backup.py:300
+#, python-brace-format
+msgid "Apps Flatpak: {n}"
+msgstr "Flatpak apps: {n}"
+
+#: modulos/backup.py:162
+#, python-brace-format
+msgid "Arquivos do KDE restaurados: {n}."
+msgstr "KDE files restored: {n}."
+
+#: modulos/backup.py:165
+msgid "Configurações do GNOME restauradas."
+msgstr "GNOME settings restored."
+
+#: modulos/backup.py:166
+#, python-brace-format
+msgid "Não consegui restaurar as configurações do GNOME: {e}"
+msgstr "I could not restore the GNOME settings: {e}"
+
+#: modulos/backup.py:174
+#, python-brace-format
+msgid "Instalado: {a}"
+msgstr "Installed: {a}"
+
+#: modulos/backup.py:174
+#, python-brace-format
+msgid "Não instalei {a}: {e}"
+msgstr "I did not install {a}: {e}"
+
+#: modulos/backup.py:212
+msgid "Criar backup"
+msgstr "Create backup"
+
+#: modulos/backup.py:213
+msgid "Não entram senhas, carteira de senhas nem seus arquivos."
+msgstr "Passwords, the password wallet and your files are not included."
+
+#: modulos/backup.py:214
+msgid "Configurações do desktop"
+msgstr "Desktop settings"
+
+#: modulos/backup.py:215
+#, python-brace-format
+msgid "Arquivos do KDE encontrados: {n}; mais as configurações do GNOME, se existirem"
+msgstr "KDE files found: {n}; plus the GNOME settings, if any"
+
+#: modulos/backup.py:217
+msgid "Lista de apps Flatpak"
+msgstr "Flatpak app list"
+
+#: modulos/backup.py:218
+msgid "Só os nomes; os apps são baixados de novo ao restaurar"
+msgstr "Names only; the apps are downloaded again when restoring"
+
+#: modulos/backup.py:219
+msgid "Incluir configurações do desktop no backup"
+msgstr "Include desktop settings in the backup"
+
+#: modulos/backup.py:220
+msgid "Incluir a lista de apps Flatpak no backup"
+msgstr "Include the Flatpak app list in the backup"
+
+#: modulos/backup.py:221
+msgid "Criar backup…"
+msgstr "Create backup…"
+
+#: modulos/backup.py:228
+msgid "Restaurar backup"
+msgstr "Restore backup"
+
+#: modulos/backup.py:229
+msgid "Antes de restaurar, o Canivety guarda uma cópia do que existe hoje."
+msgstr "Before restoring, Canivety saves a copy of what you have today."
+
+#: modulos/backup.py:230
+msgid "Escolher um backup…"
+msgstr "Choose a backup…"
+
+#: modulos/backup.py:249
+msgid "Backups do Canivety (*.tar.gz)"
+msgstr "Canivety backups (*.tar.gz)"
+
+#: modulos/backup.py:267 modulos/backup.py:364
+#, python-brace-format
+msgid "Backup criado em {d} ({n} itens)."
+msgstr "Backup created at {d} ({n} items)."
+
+#: modulos/backup.py:269
+#, python-brace-format
+msgid "Não consegui criar o backup: {e}"
+msgstr "I could not create the backup: {e}"
+
+#: modulos/backup.py:290
+msgid "Conteúdo do backup"
+msgstr "Backup contents"
+
+#: modulos/backup.py:291
+#, python-brace-format
+msgid "Criado em {c}, no ambiente {a}."
+msgstr "Created on {c}, on the {a} desktop."
+
+#: modulos/backup.py:292
+msgid "Restaurar configurações do desktop"
+msgstr "Restore desktop settings"
+
+#: modulos/backup.py:296
+msgid "Não há configurações neste backup"
+msgstr "There are no settings in this backup"
+
+#: modulos/backup.py:297
+msgid "Instalar os apps Flatpak que faltam"
+msgstr "Install the missing Flatpak apps"
+
+#: modulos/backup.py:301
+msgid "Restaurar…"
+msgstr "Restore…"
+
+#: modulos/backup.py:309
+msgid "Restaurar este backup?"
+msgstr "Restore this backup?"
+
+#: modulos/backup.py:310
+#, python-brace-format
+msgid "Seus ajustes atuais serão substituídos. Antes, uma cópia deles vai para {p}. Saia da sessão e entre de novo para tudo valer."
+msgstr "Your current settings will be replaced. First, a copy of them goes to {p}. Log out and back in for everything to take effect."
+
+#: modulos/backup.py:312 modulos/webcam.py:433
+msgid "Cancelar"
+msgstr "Cancel"
+
+#: modulos/backup.py:313
+msgid "Restaurar"
+msgstr "Restore"
+
+#: modulos/backup.py:321
+msgid "Restaurando…"
+msgstr "Restoring…"
+
+#: modulos/backup.py:328 modulos/backup.py:371
+#, python-brace-format
+msgid "Cópia do estado anterior: {p}"
+msgstr "Copy of the previous state: {p}"
+
+#: modulos/backup.py:329
+msgid "Nada a restaurar."
+msgstr "Nothing to restore."
+
+#: modulos/backup.py:331
+#, python-brace-format
+msgid "Não consegui restaurar: {e}"
+msgstr "I could not restore: {e}"
+
+#: modulos/backup.py:344
+msgid ""
+"uso: canivety backup criar [ARQUIVO] [--sem-desktop] [--sem-flatpak]\n"
+"            | ver ARQUIVO | restaurar ARQUIVO [--sem-desktop] [--sem-flatpak]"
+msgstr ""
+"usage: canivety backup criar [FILE] [--sem-desktop] [--sem-flatpak]\n"
+"            | ver FILE | restaurar FILE [--sem-desktop] [--sem-flatpak]"
 
 #: modulos/bluetooth.py:95
 msgid "Aparelhos pareados"
@@ -458,6 +640,281 @@ msgstr "ffmpeg stopped: {}"
 msgid "Não dá para desligar daqui. Use Ctrl+C no terminal onde ligou, ou o botão na janela do Canivety."
 msgstr "It cannot be turned off from here. Use Ctrl+C in the terminal where you started it, or the button in the Canivety window."
 
+#: modulos/dns.py:16
+msgid "Automático (o da rede)"
+msgstr "Automatic (the network's)"
+
+#: modulos/dns.py:20
+msgid "AdGuard (bloqueia anúncios)"
+msgstr "AdGuard (blocks ads)"
+
+#: modulos/dns.py:92
+msgid "Personalizado"
+msgstr "Custom"
+
+#: modulos/dns.py:113
+msgid "Não consegui ler as redes"
+msgstr "I could not read the networks"
+
+#: modulos/dns.py:113
+#, python-brace-format
+msgid "Confira se o NetworkManager está ativo: {e}"
+msgstr "Check that NetworkManager is running: {e}"
+
+#: modulos/dns.py:117
+msgid "Nenhuma rede salva"
+msgstr "No saved networks"
+
+#: modulos/dns.py:117
+msgid "Conecte-se a uma rede Wi-Fi ou de cabo e volte aqui."
+msgstr "Connect to a Wi-Fi or wired network and come back."
+
+#: modulos/dns.py:122
+msgid "Redes salvas"
+msgstr "Saved networks"
+
+#: modulos/dns.py:124
+msgid "Vale por rede. Ao aplicar, a rede conectada reinicia por alguns segundos."
+msgstr "It applies per network. When you apply it, the connected network restarts for a few seconds."
+
+#: modulos/dns.py:143
+msgid " (conectada)"
+msgstr " (connected)"
+
+#: modulos/dns.py:145
+#, python-brace-format
+msgid "Servidor DNS de {n}"
+msgstr "DNS server of {n}"
+
+#: modulos/dns.py:146 modulos/energia.py:199
+msgid "Aplicar"
+msgstr "Apply"
+
+#: modulos/dns.py:148
+#, python-brace-format
+msgid "Aplicar DNS em {n}"
+msgstr "Apply DNS to {n}"
+
+#: modulos/dns.py:161
+#, python-brace-format
+msgid "{n}: DNS agora é {d}."
+msgstr "{n}: DNS is now {d}."
+
+#: modulos/dns.py:163
+#, python-brace-format
+msgid "Não consegui mudar o DNS de {n}: {e}"
+msgstr "I could not change the DNS of {n}: {e}"
+
+#: modulos/dns.py:176
+#, python-brace-format
+msgid ""
+"uso: canivety dns listar | aplicar PERFIL {provedores} [--simular]\n"
+"  PERFIL é o nome ou o UUID da rede; \"auto\" volta ao DNS da rede."
+msgstr ""
+"usage: canivety dns listar | aplicar PROFILE {provedores} [--simular]\n"
+"  PROFILE is the network name or UUID; \"auto\" goes back to the network's DNS."
+
+#: modulos/dns.py:194
+msgid "  (conectada)"
+msgstr "  (connected)"
+
+#: modulos/dns.py:198
+#, python-brace-format
+msgid "Rede \"{n}\" não encontrada (veja: canivety dns listar)."
+msgstr "Network \"{n}\" not found (see: canivety dns listar)."
+
+#: modulos/energia.py:151
+msgid "Outra regra do sistema (em /etc/systemd/logind.conf.d) está mudando o efeito da tampa."
+msgstr "Another system rule (in /etc/systemd/logind.conf.d) is changing what the lid does."
+
+#: modulos/energia.py:157
+msgid "Padrão do sistema"
+msgstr "System default"
+
+#: modulos/energia.py:158
+msgid "Nunca"
+msgstr "Never"
+
+#: modulos/energia.py:158
+msgid "1 minuto"
+msgstr "1 minute"
+
+#: modulos/energia.py:158
+msgid "1 hora"
+msgstr "1 hour"
+
+#: modulos/energia.py:158
+#, python-brace-format
+msgid "{n} minutos"
+msgstr "{n} minutes"
+
+#: modulos/energia.py:173
+msgid "Tampa e tela"
+msgstr "Lid and screen"
+
+#: modulos/energia.py:176
+msgid "Ao fechar a tampa"
+msgstr "When the lid is closed"
+
+#: modulos/energia.py:177
+msgid "Padrão (suspender)"
+msgstr "Default (suspend)"
+
+#: modulos/energia.py:177
+msgid "Não fazer nada"
+msgstr "Do nothing"
+
+#: modulos/energia.py:179
+msgid "O que fazer ao fechar a tampa"
+msgstr "What to do when the lid is closed"
+
+#: modulos/energia.py:184
+msgid "Apagar a tela após"
+msgstr "Turn the screen off after"
+
+#: modulos/energia.py:185
+msgid "Suspender por inatividade"
+msgstr "Suspend when idle"
+
+#: modulos/energia.py:186
+msgid "Na tomada"
+msgstr "On AC power"
+
+#: modulos/energia.py:187
+msgid "Na bateria"
+msgstr "On battery"
+
+#: modulos/energia.py:189
+msgid "Neste ambiente só a tampa pode ser mudada pelo Canivety."
+msgstr "On this desktop Canivety can only change the lid action."
+
+#: modulos/energia.py:196
+msgid "Ver os comandos que serão executados"
+msgstr "Show the commands that will run"
+
+#: modulos/energia.py:201
+msgid "Voltar tudo ao padrão"
+msgstr "Reset everything to default"
+
+#: modulos/energia.py:234
+msgid "Nada a mudar."
+msgstr "Nothing to change."
+
+#: modulos/energia.py:243
+msgid "Ajustes aplicados."
+msgstr "Settings applied."
+
+#: modulos/energia.py:245
+#, python-brace-format
+msgid "Não consegui aplicar: {e}"
+msgstr "I could not apply: {e}"
+
+#: modulos/energia.py:263
+msgid ""
+"uso: canivety energia estado | definir [tampa=padrao|nada] [tela=N] [tomada=N] [bateria=N] [--simular]\n"
+"  N é em minutos; 0 = nunca; padrao = volta ao padrão do sistema."
+msgstr ""
+"usage: canivety energia estado | definir [tampa=padrao|nada] [tela=N] [tomada=N] [bateria=N] [--simular]\n"
+"  N is in minutes; 0 = never; padrao = back to the system default."
+
+#: modulos/energia.py:294
+#, python-brace-format
+msgid "Área de trabalho: {d}"
+msgstr "Desktop: {d}"
+
+#: modulos/energia.py:301
+#, python-brace-format
+msgid "Valor inválido: {v}"
+msgstr "Invalid value: {v}"
+
+#: modulos/volume.py:72
+msgid "Volume da saída de som atual"
+msgstr "Volume of the current sound output"
+
+#: modulos/volume.py:78
+msgid "Volume em porcentagem"
+msgstr "Volume in percent"
+
+#: modulos/volume.py:82
+msgid "Volume"
+msgstr "Volume"
+
+#: modulos/volume.py:82
+msgid "Passe de 100% só se o som estiver baixo."
+msgstr "Go above 100% only if the sound is too quiet."
+
+#: modulos/volume.py:89
+msgid "Teclas de volume e painel do sistema"
+msgstr "Volume keys and system panel"
+
+#: modulos/volume.py:90
+msgid "Permitir volume acima de 100%"
+msgstr "Allow volume above 100%"
+
+#: modulos/volume.py:91
+msgid "Vale para as teclas de volume e para o controle do painel."
+msgstr "Applies to the volume keys and the panel control."
+
+#: modulos/volume.py:92
+msgid "Permitir volume acima de 100% nas teclas e no painel"
+msgstr "Allow volume above 100% on the keys and in the panel"
+
+#: modulos/volume.py:95
+msgid "Este ambiente não é GNOME nem KDE; use o ajuste dele."
+msgstr "This desktop is neither GNOME nor KDE; use its own setting."
+
+#: modulos/volume.py:118
+#, python-brace-format
+msgid "Não consegui mudar o volume: {e}"
+msgstr "I could not change the volume: {e}"
+
+#: modulos/volume.py:125
+msgid "Volume acima de 100% liberado."
+msgstr "Volume above 100% allowed."
+
+#: modulos/volume.py:125
+msgid "Volume limitado a 100% de novo."
+msgstr "Volume limited to 100% again."
+
+#: modulos/volume.py:129
+#, python-brace-format
+msgid "Não consegui mudar o ajuste: {e}"
+msgstr "I could not change the setting: {e}"
+
+#: modulos/volume.py:134
+msgid "uso: canivety volume estado | definir PORCENTO (0 a 150) | acima100 ligar|desligar"
+msgstr "usage: canivety volume estado | definir PERCENT (0 to 150) | acima100 ligar|desligar"
+
+#: modulos/volume.py:150
+#, python-brace-format
+msgid "Volume: {v}%{m}"
+msgstr "Volume: {v}%{m}"
+
+#: modulos/volume.py:150
+msgid " (mudo)"
+msgstr " (muted)"
+
+#: modulos/volume.py:151
+msgid "Volume indisponível"
+msgstr "Volume unavailable"
+
+#: modulos/volume.py:152
+#, python-brace-format
+msgid "Acima de 100% nas teclas e no painel: {s}"
+msgstr "Above 100% on the keys and in the panel: {s}"
+
+#: modulos/volume.py:152 modulos/wolf/__init__.py:174
+msgid "sim"
+msgstr "yes"
+
+#: modulos/volume.py:152 modulos/wolf/__init__.py:174
+msgid "não"
+msgstr "no"
+
+#: modulos/volume.py:158
+msgid "Este ambiente não é GNOME nem KDE."
+msgstr "This desktop is neither GNOME nor KDE."
+
 #: modulos/webcam.py:15
 msgid "Webcam do celular"
 msgstr "Phone webcam"
@@ -624,10 +1081,6 @@ msgstr "Camera zoom"
 #: modulos/webcam.py:430
 msgid "Verificando…"
 msgstr "Checking…"
-
-#: modulos/webcam.py:433
-msgid "Cancelar"
-msgstr "Cancel"
 
 #: modulos/webcam.py:445
 msgid "Detalhes técnicos"
@@ -820,14 +1273,6 @@ msgstr "Wolf is not installed. See: {s}"
 #, python-brace-format
 msgid "Não foi possível abrir o painel: {e}"
 msgstr "Could not open the dashboard: {e}"
-
-#: modulos/wolf/__init__.py:174
-msgid "sim"
-msgstr "yes"
-
-#: modulos/wolf/__init__.py:174
-msgid "não"
-msgstr "no"
 
 #: modulos/wolf/__init__.py:175
 #, python-brace-format

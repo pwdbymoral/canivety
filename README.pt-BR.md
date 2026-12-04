@@ -19,6 +19,10 @@ pip, sem serviço em segundo plano, sem conta.
 | **Webcam do celular** (`webcam`) | Usa um celular Android como webcam USB no OBS Studio, em Linux, com um botão e sem Wi-Fi | `adb`, [IP Webcam](https://play.google.com/store/apps/details?id=com.pas.webcam) no celular |
 | **Câmera virtual** (`camera_virtual`, avançado) | Faz a câmera do celular aparecer como webcam comum chamada "Canivety" no Meet, Zoom, Discord e navegadores (v4l2loopback + ffmpeg). Experimental | `ffmpeg`, `v4l2loopback`, módulo Webcam do celular rodando |
 | **Bluetooth** (`bluetooth`) | Dá apelidos aos aparelhos Bluetooth pareados (fones, controles, caixas de som) e conecta ou desconecta | BlueZ |
+| **Backup** (`backup`) | Exporta os ajustes do seu desktop (KDE Plasma ou GNOME: temas, atalhos, painéis, lista de apps Flatpak) para um `.tar.gz` e restaura em outro computador ou depois de formatar. Não mexe em senhas nem em dados de navegador | `flatpak` (opcional), `dconf` (GNOME) |
+| **DNS** (`dns`, avançado) | Troca o servidor DNS de cada rede Wi-Fi ou cabo salva: Cloudflare, Google, Quad9 ou AdGuard (bloqueia anúncios e rastreadores). Um clique para voltar ao automático | NetworkManager (`nmcli`) |
+| **Energia** (`energia`, avançado) | Escolhe o que acontece ao fechar a tampa do notebook e quando a tela apaga ou o computador suspende, na bateria e na tomada. Funciona no KDE Plasma e no GNOME | `kwriteconfig6` (KDE) ou `gsettings` (GNOME) |
+| **Volume** (`volume`, avançado) | Libera o volume acima de 100% (até 150%) nas teclas e no painel, no GNOME e no KDE, e traz um controle para a saída atual | PipeWire (`wpctl`) |
 | **Wolf** (`wolf`) | Abre um painel do serviço de streaming de jogos [Wolf](https://github.com/games-on-whales/wolf) e da GPU NVIDIA | `gjs`, Wolf, `nvidia-smi` |
 
 Novos módulos são bem-vindos: um módulo é um arquivo Python (veja [Crie seu módulo](#crie-seu-módulo)).
@@ -116,7 +120,28 @@ python3 canivety.py webcam status --json           # estado da câmera do celula
 python3 canivety.py bluetooth listar --json        # aparelhos pareados e apelidos
 python3 canivety.py camera_virtual status          # estado da câmera virtual e da webcam do celular
 python3 canivety.py wolf abrir                     # abre o painel do Wolf
+python3 canivety.py backup criar                   # exporta os ajustes para ~/Backups/canivety-<data>.tar.gz
+python3 canivety.py backup ver ARQUIVO.tar.gz      # mostra o que há no backup, sem mudar nada
+python3 canivety.py backup restaurar ARQUIVO.tar.gz   # restaura (--sem-desktop / --sem-flatpak pulam partes)
+python3 canivety.py dns listar                     # redes salvas e o provedor de DNS de cada uma
+python3 canivety.py dns aplicar "Casa" adguard     # cloudflare | google | quad9 | adguard | auto (--simular: só mostra)
+python3 canivety.py energia estado                 # tampa, tela e suspensão
+python3 canivety.py energia definir tampa=nada tela=10 tomada=30   # minutos; --simular só mostra os comandos
+python3 canivety.py volume definir 120             # volume da saída (0 a 150)
+python3 canivety.py volume acima100 ligar          # libera acima de 100% nas teclas e no painel
 ```
+
+**Backup e privacidade.** O arquivo guarda o dump do `dconf` do GNOME e arquivos de configuração do KDE, que podem
+ter lista de apps e ids de aparelhos (por exemplo, um celular pareado). O Canivety o cria legível só por você
+(`chmod 600`); confira antes de compartilhar. Só uma lista fixa de arquivos de ajustes é lida (nada de senhas,
+chaveiro, dados de navegador ou `~/.ssh`); arquivos acima de 5 MB são ignorados. Restaurar sobrescreve os ajustes de
+mesmo nome, depois de guardar uma cópia dos atuais.
+
+**O que foi e o que não foi verificado.** Os autotestes, a ida e volta do DNS num perfil real do NetworkManager e uma
+exportação do KDE restaurada numa pasta pessoal temporária rodaram no Nobara 44 (KDE Plasma, Wayland). Ainda não
+testados: as chaves exatas do PowerDevil em todas as versões do Plasma (tiradas dos binários do Plasma 6, podem
+variar), um teste físico de fechar a tampa, `dconf load` no GNOME, instalar Flatpaks a partir de um backup e a regra
+da tampa via `pkexec` no GNOME.
 
 ## Acessibilidade e teclado
 
@@ -171,8 +196,8 @@ um app só com utilitários que se ligam e desligam. Não usa código do PowerTo
 
 **O Canivety mexe nas configurações do celular ou do sistema?** O módulo do celular mantém a tela acesa enquanto o
 cabo está ligado durante a abertura e restaura o seu valor original ao desligar a câmera. O módulo Bluetooth só grava o
-apelido. Nada fica rodando em segundo plano depois de fechar a janela. A câmera virtual precisa de um
-`pkexec modprobe v4l2loopback` (pedido pela janela, some ao reiniciar); o Canivety não grava arquivos do sistema.
+apelido. O DNS só edita os campos de DNS da rede escolhida. A Energia grava os ajustes de energia do KDE/GNOME e, no GNOME, a regra da tampa é um arquivo pequeno em `/etc/systemd/logind.conf.d/` gravado via `pkexec` (removido por "Voltar tudo ao padrão"). Restaurar um backup sobrescreve os ajustes do desktop, então rode `backup ver` antes. Nada fica rodando em segundo plano depois de fechar a janela. A câmera virtual precisa de um
+`pkexec modprobe v4l2loopback` (pedido pela janela, some ao reiniciar); fora isso, o Canivety não grava arquivos do sistema.
 
 **Funciona no Wayland?** A janela é um app GTK4 comum e não usa ferramentas só de X11.
 

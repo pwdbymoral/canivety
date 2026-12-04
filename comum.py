@@ -4,6 +4,7 @@ Textos da interface: msgids em português, traduzidos por gettext (pasta locale/
 """
 import gettext
 import os
+import subprocess
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 _t = gettext.translation("canivety", os.path.join(AQUI, "locale"), fallback=True)
@@ -40,6 +41,21 @@ def como_instalar(binario, os_release="/etc/os-release"):
     g = gerenciador(os_release)
     pacote = PACOTES.get(binario, {}).get(g)
     return f"{_INSTALADOR[g]} {pacote}" if pacote else None
+
+
+def ambiente(xdg=None):
+    """'kde', 'gnome' ou 'outro', pela variável XDG_CURRENT_DESKTOP."""
+    partes = (os.environ.get("XDG_CURRENT_DESKTOP", "") if xdg is None else xdg).upper().split(":")
+    return "kde" if "KDE" in partes else "gnome" if "GNOME" in partes else "outro"
+
+
+def saida(argv):
+    """Texto que o comando imprime, ou None se ele falhou ou não existe."""
+    try:
+        r = subprocess.run(argv, capture_output=True, text=True, timeout=15)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return r.stdout.strip() if r.returncode == 0 else None
 
 
 def erro_legivel(mensagem):
@@ -81,3 +97,5 @@ def teste():
     assert como_instalar("coisa", so("ID=arch\n")) is None
     assert erro_legivel("GDBus.Error:org.bluez.Error.Failed: Não deu") == "Não deu"
     assert erro_legivel("simples") == "simples"
+    assert ambiente("KDE") == "kde" and ambiente("ubuntu:GNOME") == "gnome" and ambiente("XFCE") == "outro"
+    assert saida(["true"]) == "" and saida(["false"]) is None and saida(["comando-que-nao-existe"]) is None
