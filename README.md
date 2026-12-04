@@ -54,8 +54,8 @@ install command for your distribution. To run without installing: `python3 caniv
 **Flatpak (experimental).** A manifest lives in [`flatpak/`](flatpak/local.moralzin.Canivety.yml). Inside the sandbox
 the modules run system programs (`nmcli`, `gsettings`, `wpctl`, `adb`...) on the host through `flatpak-spawn --host`,
 which needs the `--talk-name=org.freedesktop.Flatpak` permission and effectively removes the sandbox. The Wolf module
-is hidden in the Flatpak. There is no published package and no full build tested yet: the logic was exercised by
-running the code on the `org.gnome.Platform//50` runtime, without `flatpak-builder`.
+is hidden in the Flatpak. There is no published package yet. The `flatpak-builder` build and the terminal commands (`--teste`, `dns`,
+`energia`, `volume`, `bluetooth`, `backup`) were tested on Nobara 44; the window running as an installed Flatpak was not.
 
 Requirements: Python 3, GTK4 and libadwaita with the PyGObject bindings (`python3-gobject`, `gtk4`,
 `libadwaita` on Fedora). Each module lists what else it needs; if something is missing, its page tells you what to
