@@ -54,8 +54,11 @@ install command for your distribution. To run without installing: `python3 caniv
 **Flatpak (experimental).** A manifest lives in [`flatpak/`](flatpak/local.moralzin.Canivety.yml). Inside the sandbox
 the modules run system programs (`nmcli`, `gsettings`, `wpctl`, `adb`...) on the host through `flatpak-spawn --host`,
 which needs the `--talk-name=org.freedesktop.Flatpak` permission and effectively removes the sandbox. The Wolf module
-is hidden in the Flatpak. There is no published package yet. The `flatpak-builder` build and the terminal commands (`--teste`, `dns`,
-`energia`, `volume`, `bluetooth`, `backup`) were tested on Nobara 44; the window running as an installed Flatpak was not.
+is hidden in the Flatpak. There is no published package yet, and Flathub may reject the permission: its linter only grants
+`org.freedesktop.Flatpak.*` to Flatpak clients and development apps, case by case (not checked for the exact name used here).
+On Nobara 44 (KDE Plasma, Wayland) the `flatpak-builder` build, the installed Flatpak's terminal commands (`--teste`, `dns`,
+`energia`, `volume`, `bluetooth`, `backup`), its window (all pages rendered), stopping a host process started from the sandbox,
+`dconf` read/write and the `flatpak install` error path were tested.
 
 Requirements: Python 3, GTK4 and libadwaita with the PyGObject bindings (`python3-gobject`, `gtk4`,
 `libadwaita` on Fedora). Each module lists what else it needs; if something is missing, its page tells you what to
@@ -147,7 +150,8 @@ sharing. Only a fixed list of settings files is read (no passwords, keyring, bro
 **What is and is not verified.** The self-tests, the DNS apply/restore round trip on a real NetworkManager profile and
 a KDE export restored into a temporary home were run on Nobara 44 (KDE Plasma, Wayland). Not tested yet: the exact
 PowerDevil keys on every Plasma version (taken from the Plasma 6 binaries, so they may differ), a physical lid-close
-test, `dconf load` on GNOME, installing Flatpaks from a backup, and the lid rule through `pkexec` on GNOME.
+test, `dconf load` on a GNOME session, a real new Flatpak install from a backup, the `pkexec` password dialog from inside the Flatpak,
+and the lid rule through `pkexec` on GNOME.
 
 ## Accessibility and keyboard
 

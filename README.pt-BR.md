@@ -54,8 +54,11 @@ de instalação da sua distribuição. Para rodar sem instalar: `python3 canivet
 **Flatpak (experimental).** Há um manifesto em [`flatpak/`](flatpak/local.moralzin.Canivety.yml). Dentro do sandbox os
 módulos rodam os programas do sistema (`nmcli`, `gsettings`, `wpctl`, `adb`...) no host por `flatpak-spawn --host`, o
 que exige a permissão `--talk-name=org.freedesktop.Flatpak` e na prática desfaz o sandbox. O módulo Wolf não aparece
-no Flatpak. Ainda não há pacote publicado. O build com `flatpak-builder` e os comandos de terminal (`--teste`, `dns`,
-`energia`, `volume`, `bluetooth`, `backup`) foram testados no Nobara 44; a janela instalada como Flatpak, não.
+no Flatpak. Ainda não há pacote publicado, e o Flathub pode recusar a permissão: o linter dele só libera
+`org.freedesktop.Flatpak.*` para clientes Flatpak e apps de desenvolvimento, caso a caso (o nome exato usado aqui não foi checado).
+No Nobara 44 (KDE Plasma, Wayland) foram testados o build com `flatpak-builder`, os comandos de terminal do Flatpak instalado
+(`--teste`, `dns`, `energia`, `volume`, `bluetooth`, `backup`), a janela (todas as páginas renderizaram), o encerramento de um
+processo do host iniciado de dentro do sandbox, a leitura e escrita no `dconf` e o caminho de erro do `flatpak install`.
 
 Requisitos: Python 3, GTK4 e libadwaita com as ligações PyGObject (`python3-gobject`, `gtk4`, `libadwaita` no
 Fedora). Cada módulo diz o que mais precisa; se faltar algo, a página do módulo avisa o que instalar em vez de falhar.
@@ -146,8 +149,8 @@ mesmo nome, depois de guardar uma cópia dos atuais.
 **O que foi e o que não foi verificado.** Os autotestes, a ida e volta do DNS num perfil real do NetworkManager e uma
 exportação do KDE restaurada numa pasta pessoal temporária rodaram no Nobara 44 (KDE Plasma, Wayland). Ainda não
 testados: as chaves exatas do PowerDevil em todas as versões do Plasma (tiradas dos binários do Plasma 6, podem
-variar), um teste físico de fechar a tampa, `dconf load` no GNOME, instalar Flatpaks a partir de um backup e a regra
-da tampa via `pkexec` no GNOME.
+variar), um teste físico de fechar a tampa, `dconf load` numa sessão GNOME, uma instalação nova de Flatpak a partir de um backup, a janela de senha do `pkexec` de dentro do
+Flatpak e a regra da tampa via `pkexec` no GNOME.
 
 ## Acessibilidade e teclado
 
