@@ -1,1 +1,3 @@
 __pycache__/
+*.po~
+.pytest_cache/

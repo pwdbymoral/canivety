@@ -95,11 +95,74 @@ function temperatureLevel(value, margin = null) {
     return value >= 85 ? 'error' : value >= 70 ? 'warning' : 'success';
 }
 
+const LEVEL_NAMES = { success: 'normal', warning: 'atenção', error: 'crítico' };
+const LEVEL_SUFFIX = /\s\((normal|atenção|crítico)\)$/;
+
+function setAccessibleLabel(widget, text) {
+    if (widget.update_property)
+        widget.update_property([Gtk.AccessibleProperty.LABEL], [text]);
+}
+
+// Screen readers and keyboard users get the explanation as description; the tooltip stays for mouse users.
+function describeMetric(widget, level) {
+    if (!widget.update_property)
+        return;
+    const parts = [widget.helpText, level ? `Nível: ${LEVEL_NAMES[level]}.` : null].filter(Boolean);
+    if (parts.length)
+        widget.update_property([Gtk.AccessibleProperty.DESCRIPTION], [parts.join(' ')]);
+}
+
+function setAccessibleDescription(widget, text) {
+    widget.helpText = text;
+    describeMetric(widget, widget.metricLevel ?? null);
+}
+
+// Colour alone does not carry the level: the value also gets a visible text suffix.
 function setMetricLevel(widget, level) {
     for (const name of ['success', 'warning', 'error'])
         widget.remove_css_class(name);
     if (level)
         widget.add_css_class(level);
+    widget.metricLevel = level ?? null;
+    const current = widget.get_text();
+    const base = current.replace(LEVEL_SUFFIX, '');
+    const text = level ? `${base} (${LEVEL_NAMES[level]})` : base;
+    if (text !== current)
+        widget.set_text(text);
+    describeMetric(widget, widget.metricLevel);
+}
+
+// Status text changes are announced to assistive tech only when the text actually changes.
+function announce(widget, message) {
+    if (widget.announce && Gtk.AccessibleAnnouncementPriority)
+        widget.announce(message, Gtk.AccessibleAnnouncementPriority.MEDIUM);
+}
+
+function setStatusText(widget, text) {
+    if (widget.get_text() === text)
+        return;
+    widget.set_text(text);
+    announce(widget, text);
+}
+
+function helpButton(title, text) {
+    const content = label(text);
+    content.set_max_width_chars(48);
+    content.set_margin_top(12);
+    content.set_margin_bottom(12);
+    content.set_margin_start(12);
+    content.set_margin_end(12);
+    const popover = new Gtk.Popover();
+    popover.set_child(content);
+    const button = new Gtk.MenuButton({
+        icon_name: 'dialog-information-symbolic',
+        css_classes: ['flat'],
+        valign: Gtk.Align.CENTER,
+        tooltip_text: `Ajuda: ${title}`,
+    });
+    button.set_popover(popover);
+    setAccessibleLabel(button, `Ajuda: ${title}`);
+    return button;
 }
 
 function emptyHistory() {
@@ -348,23 +411,33 @@ function gameInsights(game) {
 
 function metricTile(title, value, tooltip) {
     const box = new Gtk.Box({ orientation: Gtk.Orientation.VERTICAL, spacing: 5 });
+    const header = new Gtk.Box({ orientation: Gtk.Orientation.HORIZONTAL, spacing: 4 });
     const titleLabel = label(title, ['dim-label', 'caption']);
     titleLabel.set_tooltip_text(tooltip);
-    box.append(titleLabel);
+    setAccessibleDescription(titleLabel, tooltip);
+    header.append(titleLabel);
+    header.append(helpButton(title, tooltip));
+    box.append(header);
     const valueLabel = label(value, ['title-2']);
     valueLabel.set_tooltip_text(tooltip);
+    setAccessibleDescription(valueLabel, tooltip);
     box.append(valueLabel);
     return { box, valueLabel };
 }
 
 function infoCell(title, value, tooltip, level = null) {
     const box = new Gtk.Box({ orientation: Gtk.Orientation.VERTICAL, spacing: 3 });
+    const header = new Gtk.Box({ orientation: Gtk.Orientation.HORIZONTAL, spacing: 4 });
     const titleLabel = label(title, ['dim-label', 'caption']);
     titleLabel.set_tooltip_text(tooltip);
+    setAccessibleDescription(titleLabel, tooltip);
+    header.append(titleLabel);
+    header.append(helpButton(title, tooltip));
     const valueLabel = label(value, ['heading']);
     valueLabel.set_tooltip_text(tooltip);
+    setAccessibleDescription(valueLabel, tooltip);
     setMetricLevel(valueLabel, level);
-    box.append(titleLabel);
+    box.append(header);
     box.append(valueLabel);
     box.valueLabel = valueLabel;
     return box;
@@ -701,8 +774,8 @@ const Dashboard = GObject.registerClass(class Dashboard extends Adw.ApplicationW
             return;
         this.helper.request('get_status', message => {
             if (!message.ok) {
-                this.serviceStatus.set_text('Indisponível');
-                this.serviceDetail.set_text(message.error ?? 'Não foi possível consultar o serviço.');
+                setStatusText(this.serviceStatus, 'Indisponível');
+                setStatusText(this.serviceDetail, message.error ?? 'Não foi possível consultar o serviço.');
                 this.serviceReady = false;
                 this.updateServiceButtons();
                 return;
@@ -716,11 +789,11 @@ const Dashboard = GObject.registerClass(class Dashboard extends Adw.ApplicationW
                 activating: 'O systemd está iniciando o serviço.',
                 deactivating: 'O systemd está encerrando o serviço.',
             };
-            this.serviceStatus.set_text({
+            setStatusText(this.serviceStatus, {
                 active: 'Rodando', inactive: 'Parado', failed: 'Falhou',
                 activating: 'Iniciando…', deactivating: 'Parando…',
             }[this.serviceState] ?? 'Estado desconhecido');
-            this.serviceDetail.set_text(descriptions[this.serviceState] ?? 'Estado retornado pelo systemd.');
+            setStatusText(this.serviceDetail, descriptions[this.serviceState] ?? 'Estado retornado pelo systemd.');
             this.updateServiceButtons();
         });
     }
@@ -735,11 +808,15 @@ const Dashboard = GObject.registerClass(class Dashboard extends Adw.ApplicationW
         this.stopButton.set_sensitive(false);
         this.helper.request(op, message => {
             if (!message.ok) {
-                this.showToast(message.error ?? 'Falha ao controlar o serviço Wolf.');
+                const error = message.error ?? 'Falha ao controlar o serviço Wolf.';
+                this.showToast(error);
+                announce(this.serviceDetail, error);
                 this.refreshService();
                 return;
             }
-            this.showToast(op === 'start' ? 'Solicitação de início enviada.' : 'Solicitação de parada enviada.');
+            const sent = op === 'start' ? 'Solicitação de início enviada.' : 'Solicitação de parada enviada.';
+            this.showToast(sent);
+            announce(this.serviceDetail, sent);
             this.refreshService();
         });
     }
@@ -779,16 +856,16 @@ const Dashboard = GObject.registerClass(class Dashboard extends Adw.ApplicationW
             this.sessionRows.remove(this.sessionRows.get_first_child());
 
         if (error) {
-            this.sessionStatus.set_text('API local indisponível');
+            setStatusText(this.sessionStatus, 'API local indisponível');
             this.sessionRows.append(paragraph(error));
             return;
         }
         if (!sessions.length) {
-            this.sessionStatus.set_text('Nenhuma sessão ativa');
+            setStatusText(this.sessionStatus, 'Nenhuma sessão ativa');
             return;
         }
 
-        this.sessionStatus.set_text(`${sessions.length} sessão${sessions.length === 1 ? '' : 'ões'} ativa${sessions.length === 1 ? '' : 's'}`);
+        setStatusText(this.sessionStatus, `${sessions.length} sessão${sessions.length === 1 ? '' : 'ões'} ativa${sessions.length === 1 ? '' : 's'}`);
         for (const session of sessions) {
             const row = new Gtk.Box({ orientation: Gtk.Orientation.VERTICAL, spacing: 4 });
             const title = label(`${session.app_id} · ${session.client_id}`, ['heading']);
@@ -803,8 +880,8 @@ const Dashboard = GObject.registerClass(class Dashboard extends Adw.ApplicationW
 
     onHelperExit(reason) {
         this.serviceReady = false;
-        this.serviceStatus.set_text('Sem acesso privilegiado');
-        this.serviceDetail.set_text(reason || 'A autorização foi recusada ou o helper foi encerrado.');
+        setStatusText(this.serviceStatus, 'Sem acesso privilegiado');
+        setStatusText(this.serviceDetail, reason || 'A autorização foi recusada ou o helper foi encerrado.');
         this.updateServiceButtons();
         this.logsView.buffer.set_text('Registros do sistema indisponíveis sem autorização. A telemetria local continua ativa.', -1);
         this.renderSessions([], 'Sessões indisponíveis sem o helper privilegiado.');
@@ -1013,7 +1090,10 @@ const Dashboard = GObject.registerClass(class Dashboard extends Adw.ApplicationW
                 row.append(text);
                 row.append(new Gtk.Image({ icon_name: 'go-next-symbolic' }));
                 rowButton.set_child(row);
-                rowButton.set_tooltip_text('Abrir médias e insights deste executável. A VRAM total pode incluir outros aplicativos.');
+                const rowHelp = 'Abrir médias e insights deste executável. A VRAM total pode incluir outros aplicativos.';
+                rowButton.set_tooltip_text(rowHelp);
+                setAccessibleLabel(rowButton, `${name}. ${meta}. ${metrics}`);
+                setAccessibleDescription(rowButton, rowHelp);
                 rowButton.connect('clicked', () => {
                     this.selectedGameName = name;
                     this.renderSelectedGame();
@@ -1112,6 +1192,7 @@ const Dashboard = GObject.registerClass(class Dashboard extends Adw.ApplicationW
         backContent.append(label('Jogos registrados'));
         backButton.set_child(backContent);
         backButton.set_tooltip_text('Voltar à lista de jogos');
+        setAccessibleLabel(backButton, 'Voltar à lista de jogos');
         backButton.connect('clicked', () => {
             this.historyPageStack.set_visible_child_name('list');
             this.performanceScroller?.get_vadjustment().set_value(0);
@@ -1123,9 +1204,14 @@ const Dashboard = GObject.registerClass(class Dashboard extends Adw.ApplicationW
         const gameCard = makeCard('Insights automáticos');
         const lastSeenLabel = label(lastSeenText, ['dim-label', 'caption']);
         const sampleCount = label(sampleText, ['dim-label', 'caption']);
-        sampleCount.set_tooltip_text('Número de coletas salvas enquanto este processo estava usando a GPU. Cada coleta ocorre aproximadamente a cada 5 segundos.');
+        const sampleHelp = 'Número de coletas salvas enquanto este processo estava usando a GPU. Cada coleta ocorre aproximadamente a cada 5 segundos.';
+        sampleCount.set_tooltip_text(sampleHelp);
+        setAccessibleDescription(sampleCount, sampleHelp);
+        const sampleRow = new Gtk.Box({ orientation: Gtk.Orientation.HORIZONTAL, spacing: 4 });
+        sampleRow.append(sampleCount);
+        sampleRow.append(helpButton('Coletas', sampleHelp));
         gameCard.contentBox.append(lastSeenLabel);
-        gameCard.contentBox.append(sampleCount);
+        gameCard.contentBox.append(sampleRow);
         const insightsBox = new Gtk.Box({ orientation: Gtk.Orientation.VERTICAL, spacing: 12 });
         this.fillInsights(insightsBox, game);
         gameCard.contentBox.append(insightsBox);

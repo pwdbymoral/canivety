@@ -17,7 +17,8 @@ pip, sem serviço em segundo plano, sem conta.
 | Módulo | O que faz | Precisa de |
 |---|---|---|
 | **Webcam do celular** (`webcam`) | Usa um celular Android como webcam USB no OBS Studio, em Linux, com um botão e sem Wi-Fi | `adb`, [IP Webcam](https://play.google.com/store/apps/details?id=com.pas.webcam) no celular |
-| **Bluetooth** (`bluetooth`) | Dá apelidos aos aparelhos Bluetooth pareados (fones, controles, caixas de som) | BlueZ |
+| **Câmera virtual** (`camera_virtual`, avançado) | Faz a câmera do celular aparecer como webcam comum chamada "Canivety" no Meet, Zoom, Discord e navegadores (v4l2loopback + ffmpeg). Experimental | `ffmpeg`, `v4l2loopback`, módulo Webcam do celular rodando |
+| **Bluetooth** (`bluetooth`) | Dá apelidos aos aparelhos Bluetooth pareados (fones, controles, caixas de som) e conecta ou desconecta | BlueZ |
 | **Wolf** (`wolf`) | Abre um painel do serviço de streaming de jogos [Wolf](https://github.com/games-on-whales/wolf) e da GPU NVIDIA | `gjs`, Wolf, `nvidia-smi` |
 
 Novos módulos são bem-vindos: um módulo é um arquivo Python (veja [Crie seu módulo](#crie-seu-módulo)).
@@ -27,8 +28,9 @@ Novos módulos são bem-vindos: um módulo é um arquivo Python (veja [Crie seu 
 - **Tipo:** aplicativo de desktop e linha de comando, para Linux
 - **Tecnologia:** Python 3, GTK4, libadwaita (sem pacotes Python extras)
 - **Licença:** GPL-3.0
-- **Configuração:** `~/.config/canivety/config.json` (só a lista de módulos ligados)
-- **Padrão:** todos os módulos começam desligados; você escolhe na página **Módulos**
+- **Configuração:** `~/.config/canivety/config.json` (módulos ligados, tamanho da janela e última página)
+- **Padrão:** todos os módulos começam desligados; uma página **Início** recebe quem chega e cada módulo principal tem um botão **Usar**
+- **Idiomas:** português (Brasil) e inglês, conforme o idioma do sistema
 - **Testado em:** Nobara Linux 44 (base Fedora 44) com libadwaita 1.9 e GTK 4.22. Outras distribuições com GTK 4.12+
   e libadwaita 1.4+ (deduzido das APIs usadas) devem funcionar, mas não foram testadas.
 
@@ -37,14 +39,13 @@ Novos módulos são bem-vindos: um módulo é um arquivo Python (veja [Crie seu 
 ```bash
 git clone https://github.com/pwdbymoral/canivety.git
 cd canivety
-python3 canivety.py
+./install.sh
 ```
 
-Para ter uma entrada no menu do GNOME/KDE (o comando grava o caminho certo no atalho):
-
-```bash
-sed "s|@DIR@|$PWD|" local.moralzin.Canivety.desktop > ~/.local/share/applications/local.moralzin.Canivety.desktop
-```
+O `install.sh` instala só para o seu usuário (sem `sudo`, prefixo padrão `~/.local`): copia o app, cria a entrada no
+menu e o ícone do GNOME/KDE e o comando `canivety`. `PREFIX=/outra/pasta ./install.sh` muda o destino e
+`./install.sh --desinstalar` remove tudo o que ele colocou. Se faltar GTK4/libadwaita para Python, ele mostra o comando
+de instalação da sua distribuição. Para rodar sem instalar: `python3 canivety.py`.
 
 Requisitos: Python 3, GTK4 e libadwaita com as ligações PyGObject (`python3-gobject`, `gtk4`, `libadwaita` no
 Fedora). Cada módulo diz o que mais precisa; se faltar algo, a página do módulo avisa o que instalar em vez de falhar.
@@ -108,11 +109,32 @@ enquanto a janela está aberta e não expõe a API do Wolf por TCP. Detalhes em 
 ## Linha de comando
 
 ```bash
+python3 canivety.py --help                         # lista os módulos
+python3 canivety.py --versao                       # versão
 python3 canivety.py --teste                        # autoteste de todos os módulos
-python3 canivety.py webcam status                  # estado da câmera do celular em JSON
-python3 canivety.py bluetooth listar               # aparelhos pareados e apelidos
+python3 canivety.py webcam status --json           # estado da câmera do celular
+python3 canivety.py bluetooth listar --json        # aparelhos pareados e apelidos
+python3 canivety.py camera_virtual status          # estado da câmera virtual e da webcam do celular
 python3 canivety.py wolf abrir                     # abre o painel do Wolf
 ```
+
+## Acessibilidade e teclado
+
+Feito para quem não é técnico e para quem usa o teclado ou um leitor de tela. Tudo abaixo está implementado; o
+comportamento com leitor de tela (Orca) **ainda não foi testado**, então relatos são bem-vindos.
+
+- Botões só com ícone têm nome acessível explícito, mudanças de estado são anunciadas pela API de acessibilidade do
+  GTK e os problemas aparecem em linguagem simples, com o próximo passo, em vez de códigos de erro.
+- Atalhos: `F1` janela de atalhos, `Ctrl+,` Módulos, `Ctrl+1` a `Ctrl+9` vão ao item da barra lateral, `Ctrl+Q` sai.
+- O tamanho da janela e a última página são lembrados. Programas que faltam (`adb`, `gjs`, `ffmpeg`) vêm com o
+  comando exato de instalação para Fedora/Nobara, Debian/Ubuntu, Arch ou openSUSE.
+
+## Traduções
+
+Os textos da interface usam gettext (os ids das mensagens são em português). O inglês fica em `po/en.po` e o
+`locale/en/LC_MESSAGES/canivety.mo` compilado vai no repositório. Depois de mudar textos, rode `bash tools/i18n.sh`:
+ele regera `po/canivety.pot`, atualiza e compila cada `po/<idioma>.po`. Para criar um idioma, copie
+`po/canivety.pot` para `po/<idioma>.po`, traduza e rode o script.
 
 ## Crie seu módulo
 
@@ -123,6 +145,8 @@ NOME = "Minha ferramenta"          # aparece na barra lateral
 DESCRICAO = "Uma linha sobre ela."
 ICONE = "applications-utilities-symbolic"   # qualquer nome de ícone do seu tema
 REQUISITOS = ["algum-programa"]    # programas necessários; sem eles a janela avisa
+CATEGORIA = "geral"                # opcional: "geral" (padrão, aparece no Início) ou "avancado"
+API = 1                            # opcional: módulo que exige API mais nova que a do app é ignorado
 
 def pagina():                      # devolve um widget Adw (em geral Adw.PreferencesPage)
     ...
@@ -132,7 +156,9 @@ def teste(): ...                   # opcional: roda com `--teste`
 ```
 
 Importe o GTK dentro de `pagina()`, para os comandos de terminal nunca exigirem janela. Um módulo que falha ao
-importar é ignorado e os outros seguem. Comece por `modulos/bluetooth.py`, o exemplo completo mais curto.
+importar é ignorado e os outros seguem. Ajudantes compartilhados (tradução `_()`, dicas de instalação, rótulos
+acessíveis, estados vazios) ficam em `comum.py`. Também dá para largar um módulo em
+`~/.local/share/canivety/modulos/` sem mexer no app. Comece por `modulos/bluetooth.py`, o exemplo completo mais curto.
 
 ## Perguntas frequentes
 
@@ -145,7 +171,8 @@ um app só com utilitários que se ligam e desligam. Não usa código do PowerTo
 
 **O Canivety mexe nas configurações do celular ou do sistema?** O módulo do celular mantém a tela acesa enquanto o
 cabo está ligado durante a abertura e restaura o seu valor original ao desligar a câmera. O módulo Bluetooth só grava o
-apelido. Nada fica rodando em segundo plano depois de fechar a janela.
+apelido. Nada fica rodando em segundo plano depois de fechar a janela. A câmera virtual precisa de um
+`pkexec modprobe v4l2loopback` (pedido pela janela, some ao reiniciar); o Canivety não grava arquivos do sistema.
 
 **Funciona no Wayland?** A janela é um app GTK4 comum e não usa ferramentas só de X11.
 

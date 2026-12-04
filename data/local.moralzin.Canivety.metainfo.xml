@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>local.moralzin.Canivety</id>
+  <launchable type="desktop-id">local.moralzin.Canivety.desktop</launchable>
+  <name>Canivety</name>
+  <summary>A toolbox of everyday utilities in a single window</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+  <description>
+    <p>Canivety is a Swiss-army-knife style toolbox for Linux. Each tool is a small module that you can switch on or off, so the window shows only what you actually use.</p>
+    <p>Built with GTK 4 and libadwaita, it follows the desktop style and works in light and dark themes.</p>
+  </description>
+  <provides>
+    <binary>canivety</binary>
+  </provides>
+  <url type="homepage">https://github.com/pwdbymoral/canivety</url>
+  <url type="bugtracker">https://github.com/pwdbymoral/canivety/issues</url>
+  <categories>
+    <category>Utility</category>
+    <category>GTK</category>
+  </categories>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.2.0" date="2026-12-04"/>
+  </releases>
+</component>

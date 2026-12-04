@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- Fundo: quadrado arredondado com cor própria, legível em tema claro e escuro -->
+  <rect x="4" y="4" width="120" height="120" rx="26" ry="26" fill="#3d4f6b"/>
+  <!-- Corpo do canivete (cabo) -->
+  <rect x="24" y="48" width="80" height="32" rx="10" ry="10" fill="#e01b24"/>
+  <!-- Lâmina saindo pela direita -->
+  <path d="M104 52 L114 64 L104 76 Z" fill="#f6f5f4"/>
+  <!-- Pino central e fenda do cabo -->
+  <circle cx="58" cy="64" r="6" fill="#f6f5f4"/>
+  <rect x="34" y="62" width="14" height="4" rx="2" ry="2" fill="#c01c28"/>
+  <!-- Ferramenta menor acima (chave de fenda) -->
+  <rect x="34" y="28" width="60" height="12" rx="6" ry="6" fill="#f6f5f4" opacity="0.9"/>
+  <rect x="34" y="88" width="60" height="12" rx="6" ry="6" fill="#f6f5f4" opacity="0.9"/>
+</svg>

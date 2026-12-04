@@ -1,0 +1,841 @@
+# Canivety English translation.
+# This file is distributed under the same license as the canivety package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: canivety\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-04 19:17-0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: moralzin\n"
+"Language-Team: English\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: canivety.py:40
+#, python-brace-format
+msgid "módulo {n} ignorado: {e}"
+msgstr "module {n} skipped: {e}"
+
+#: canivety.py:44
+#, python-brace-format
+msgid "módulo {n} ignorado: precisa da API {a}, o Canivety entende até a 1"
+msgstr "module {n} skipped: it needs API {a}, Canivety supports up to 1"
+
+#: canivety.py:102
+msgid "Uso: canivety.py [comando | módulo [opções]]"
+msgstr "Usage: canivety.py [command | module [options]]"
+
+#: canivety.py:102
+msgid "Comandos:"
+msgstr "Commands:"
+
+#: canivety.py:103
+msgid "  --teste     autoteste de todos os módulos"
+msgstr "  --teste     self-test of all modules"
+
+#: canivety.py:104
+msgid "  --versao    mostra a versão"
+msgstr "  --versao    show the version"
+
+#: canivety.py:105
+msgid "  --help      mostra esta ajuda"
+msgstr "  --help      show this help"
+
+#: canivety.py:105
+msgid "Módulos:"
+msgstr "Modules:"
+
+#: canivety.py:107
+msgid " (tem terminal)"
+msgstr " (has terminal commands)"
+
+#: canivety.py:136
+msgid "Atalhos do teclado"
+msgstr "Keyboard shortcuts"
+
+#: canivety.py:137
+msgid "Sobre o Canivety"
+msgstr "About Canivety"
+
+#: canivety.py:138 canivety.py:323
+msgid "Sair"
+msgstr "Quit"
+
+#: canivety.py:140 canivety.py:141
+msgid "Menu principal"
+msgstr "Main menu"
+
+#: canivety.py:152 canivety.py:254
+msgid "Início"
+msgstr "Home"
+
+#: canivety.py:184
+msgid "Bem-vindo ao Canivety"
+msgstr "Welcome to Canivety"
+
+#: canivety.py:184
+msgid "Escolha o que você quer fazer"
+msgstr "Pick what you want to do"
+
+#: canivety.py:189
+msgid "Usar"
+msgstr "Use"
+
+#: canivety.py:198
+msgid "Principais"
+msgstr "Main"
+
+#: canivety.py:198
+msgid "Avançados"
+msgstr "Advanced"
+
+#: canivety.py:206 canivety.py:299
+#, python-brace-format
+msgid "Falta instalar: {x}"
+msgstr "Missing: {x}"
+
+#: canivety.py:208
+msgid "Abrir"
+msgstr "Open"
+
+#: canivety.py:220 canivety.py:221 modulos/wolf/__init__.py:98
+#: modulos/wolf/__init__.py:99
+msgid "Copiar comando"
+msgstr "Copy command"
+
+#: canivety.py:254
+msgid "Módulos"
+msgstr "Modules"
+
+#: canivety.py:305
+#, python-brace-format
+msgid "Erro ao abrir o módulo: {e}"
+msgstr "Could not open the module: {e}"
+
+#: canivety.py:313
+msgid "Caixa de ferramentas modular para Linux."
+msgstr "Modular toolbox for Linux."
+
+#: canivety.py:322
+msgid "Geral"
+msgstr "General"
+
+#: canivety.py:323
+msgid "Abrir Módulos"
+msgstr "Open Modules"
+
+#: canivety.py:324
+msgid "Mostrar atalhos"
+msgstr "Show shortcuts"
+
+#: canivety.py:325
+msgid "Selecionar item da barra lateral, de 1 a 9"
+msgstr "Select a sidebar item, 1 to 9"
+
+#: canivety.py:359 canivety.py:363 canivety.py:365
+#, python-brace-format
+msgid "{n}: ok"
+msgstr "{n}: ok"
+
+#: canivety.py:369
+#, python-brace-format
+msgid "comando desconhecido: {n}. Use --help para ver os módulos."
+msgstr "unknown command: {n}. Use --help to list the modules."
+
+#: canivety.py:372
+#, python-brace-format
+msgid "o módulo {n} não tem comandos de terminal"
+msgstr "module {n} has no terminal commands"
+
+#: modulos/bluetooth.py:95
+msgid "Aparelhos pareados"
+msgstr "Paired devices"
+
+#: modulos/bluetooth.py:96
+msgid "O apelido vale só neste computador; o aparelho continua se anunciando com o nome original."
+msgstr "The nickname only applies on this computer; the device keeps advertising its original name."
+
+#: modulos/bluetooth.py:105 modulos/bluetooth.py:108
+msgid "Bluetooth indisponível"
+msgstr "Bluetooth unavailable"
+
+#: modulos/bluetooth.py:106
+msgid "O serviço Bluetooth do sistema não respondeu. Confira se o Bluetooth está instalado e ativo."
+msgstr "The system Bluetooth service did not respond. Check that Bluetooth is installed and running."
+
+#: modulos/bluetooth.py:109
+msgid "Nenhum adaptador Bluetooth foi encontrado neste computador."
+msgstr "No Bluetooth adapter was found on this computer."
+
+#: modulos/bluetooth.py:111
+msgid "Bluetooth desligado"
+msgstr "Bluetooth is off"
+
+#: modulos/bluetooth.py:112
+msgid "Ligue o adaptador para ver e conectar os aparelhos."
+msgstr "Turn the adapter on to see and connect your devices."
+
+#: modulos/bluetooth.py:114
+msgid "Nenhum aparelho pareado"
+msgstr "No paired devices"
+
+#: modulos/bluetooth.py:115
+msgid "Pareie nas configurações do sistema e volte aqui."
+msgstr "Pair in the system settings and come back here."
+
+#: modulos/bluetooth.py:124
+msgid "Ligar Bluetooth"
+msgstr "Turn Bluetooth on"
+
+#: modulos/bluetooth.py:135
+msgid "Bluetooth ligado."
+msgstr "Bluetooth is on."
+
+#: modulos/bluetooth.py:137
+#, python-brace-format
+msgid "Não consegui ligar o Bluetooth: {e}"
+msgstr "Could not turn Bluetooth on: {e}"
+
+#: modulos/bluetooth.py:142
+msgid "conectado"
+msgstr "connected"
+
+#: modulos/bluetooth.py:142
+msgid "desconectado"
+msgstr "disconnected"
+
+#: modulos/bluetooth.py:149
+msgid "Novo apelido"
+msgstr "New nickname"
+
+#: modulos/bluetooth.py:150
+#, python-brace-format
+msgid "Novo apelido de {n}"
+msgstr "New nickname for {n}"
+
+#: modulos/bluetooth.py:155
+msgid "Desconectar"
+msgstr "Disconnect"
+
+#: modulos/bluetooth.py:156
+#, python-brace-format
+msgid "Desconectar de {n}"
+msgstr "Disconnect from {n}"
+
+#: modulos/bluetooth.py:158
+msgid "Conectar"
+msgstr "Connect"
+
+#: modulos/bluetooth.py:159
+#, python-brace-format
+msgid "Conectar a {n}"
+msgstr "Connect to {n}"
+
+#: modulos/bluetooth.py:163
+msgid "Voltar ao nome original"
+msgstr "Restore original name"
+
+#: modulos/bluetooth.py:166
+#, python-brace-format
+msgid "Voltar ao nome original de {n}"
+msgstr "Restore the original name of {n}"
+
+#: modulos/bluetooth.py:182
+#, python-brace-format
+msgid "Conectado a {n}"
+msgstr "Connected to {n}"
+
+#: modulos/bluetooth.py:182
+#, python-brace-format
+msgid "Desconectado de {n}"
+msgstr "Disconnected from {n}"
+
+#: modulos/bluetooth.py:184
+#, python-brace-format
+msgid "Não consegui conectar a {n}: {e}"
+msgstr "Could not connect to {n}: {e}"
+
+#: modulos/bluetooth.py:185
+#, python-brace-format
+msgid "Não consegui desconectar de {n}: {e}"
+msgstr "Could not disconnect from {n}: {e}"
+
+#: modulos/bluetooth.py:199
+#, python-brace-format
+msgid "Apelido de {n} salvo."
+msgstr "Nickname for {n} saved."
+
+#: modulos/bluetooth.py:199
+#, python-brace-format
+msgid "{n} voltou ao nome original."
+msgstr "{n} is back to its original name."
+
+#: modulos/bluetooth.py:201
+#, python-brace-format
+msgid "Não consegui renomear {n}: {e}"
+msgstr "Could not rename {n}: {e}"
+
+#: modulos/bluetooth.py:208
+msgid ""
+"uso: canivety bluetooth listar [--json] | apelido MAC \"nome\" | conectar MAC | desconectar MAC\n"
+"  (nome vazio volta ao nome original)"
+msgstr ""
+"usage: canivety bluetooth listar [--json] | apelido MAC \"name\" | conectar MAC | desconectar MAC\n"
+"  (an empty name restores the original name)"
+
+#: modulos/bluetooth.py:221
+#, python-brace-format
+msgid "Aparelho {m} não está pareado."
+msgstr "Device {m} is not paired."
+
+#: modulos/bluetooth.py:239
+#, python-brace-format
+msgid "nome: {n}"
+msgstr "name: {n}"
+
+#: modulos/camera_virtual.py:101
+msgid "sem detalhes"
+msgstr "no details"
+
+#: modulos/camera_virtual.py:116 modulos/webcam.py:382
+#: modulos/wolf/__init__.py:80
+msgid "Preparação"
+msgstr "Setup"
+
+#: modulos/camera_virtual.py:117
+msgid "Câmera virtual no sistema"
+msgstr "Virtual camera in the system"
+
+#: modulos/camera_virtual.py:120
+msgid "Webcam do celular ligada"
+msgstr "Phone webcam is on"
+
+#: modulos/camera_virtual.py:128
+msgid "Isso é feito uma vez e some ao reiniciar o computador. Para carregar sozinho, configure o sistema: o módulo em /etc/modules-load.d/ e as opções em /etc/modprobe.d/. O Canivety não escreve esses arquivos."
+msgstr "This is done once and goes away when the computer restarts. To load it automatically, configure the system: the module in /etc/modules-load.d/ and the options in /etc/modprobe.d/. Canivety does not write those files."
+
+#: modulos/camera_virtual.py:131
+msgid "Ativar câmera virtual no sistema"
+msgstr "Enable the virtual camera in the system"
+
+#: modulos/camera_virtual.py:140
+msgid "Depois, escolha a câmera 'Canivety' no Meet, Zoom, Discord ou no navegador."
+msgstr "Then pick the 'Canivety' camera in Meet, Zoom, Discord or your browser."
+
+#: modulos/camera_virtual.py:159
+#, python-brace-format
+msgid "A câmera virtual parou. Erro: {}"
+msgstr "The virtual camera stopped. Error: {}"
+
+#: modulos/camera_virtual.py:163 modulos/camera_virtual.py:171
+#: modulos/webcam.py:517 modulos/wolf/__init__.py:121
+#: modulos/wolf/__init__.py:122 modulos/wolf/__init__.py:123
+msgid "Pronto"
+msgstr "Ready"
+
+#: modulos/camera_virtual.py:163 modulos/camera_virtual.py:171
+#: modulos/webcam.py:517
+msgid "Falta"
+msgstr "Missing"
+
+#: modulos/camera_virtual.py:167
+msgid "O módulo está carregado, mas a câmera não apareceu."
+msgstr "The module is loaded, but the camera did not show up."
+
+#: modulos/camera_virtual.py:169
+msgid "O módulo ainda não está carregado."
+msgstr "The module is not loaded yet."
+
+#: modulos/camera_virtual.py:172
+msgid "Ligue o módulo 'Webcam do celular' primeiro."
+msgstr "Turn on the 'Phone webcam' module first."
+
+#: modulos/camera_virtual.py:173
+msgid "Desligar câmera virtual"
+msgstr "Turn the virtual camera off"
+
+#: modulos/camera_virtual.py:173
+msgid "Ligar câmera virtual"
+msgstr "Turn the virtual camera on"
+
+#: modulos/camera_virtual.py:179 modulos/camera_virtual.py:262
+msgid "Câmera virtual desligada."
+msgstr "Virtual camera is off."
+
+#: modulos/camera_virtual.py:181
+msgid "Ative a câmera virtual no sistema primeiro."
+msgstr "Enable the virtual camera in the system first."
+
+#: modulos/camera_virtual.py:183 modulos/camera_virtual.py:252
+msgid "A Webcam do celular não está respondendo. Ligue o módulo 'Webcam do celular' primeiro."
+msgstr "The phone webcam is not responding. Turn on the 'Phone webcam' module first."
+
+#: modulos/camera_virtual.py:187
+msgid "Câmera virtual ligada. Escolha 'Canivety' no seu programa de vídeo."
+msgstr "Virtual camera is on. Pick 'Canivety' in your video app."
+
+#: modulos/camera_virtual.py:189 modulos/camera_virtual.py:256
+#, python-brace-format
+msgid "Não consegui iniciar o ffmpeg: {}"
+msgstr "Could not start ffmpeg: {}"
+
+#: modulos/camera_virtual.py:193
+msgid "Pedindo sua autorização para ativar a câmera virtual..."
+msgstr "Asking for your authorization to enable the virtual camera..."
+
+#: modulos/camera_virtual.py:206
+msgid "Câmera virtual ativada. Ela some ao reiniciar o computador."
+msgstr "Virtual camera enabled. It goes away when the computer restarts."
+
+#: modulos/camera_virtual.py:208
+msgid "O módulo carregou, mas a câmera Canivety não apareceu. Tente de novo ou reinicie."
+msgstr "The module loaded, but the Canivety camera did not show up. Try again or restart."
+
+#: modulos/camera_virtual.py:210
+msgid "A autorização não foi concedida. A câmera virtual continua desativada."
+msgstr "Authorization was not granted. The virtual camera is still disabled."
+
+#: modulos/camera_virtual.py:212
+msgid "Não consegui pedir a autorização ou a espera demorou demais."
+msgstr "Could not ask for authorization, or the wait took too long."
+
+#: modulos/camera_virtual.py:214
+msgid "O módulo v4l2loopback não está instalado. Instale-o pelo gerenciador de pacotes da sua distribuição (ex.: no Fedora/Nobara: pacote akmod-v4l2loopback; no Debian/Ubuntu: v4l2loopback-dkms)."
+msgstr "The v4l2loopback module is not installed. Install it with your distribution's package manager (e.g. on Fedora/Nobara: akmod-v4l2loopback; on Debian/Ubuntu: v4l2loopback-dkms)."
+
+#: modulos/camera_virtual.py:231
+msgid ""
+"uso: canivety camera_virtual status | ligar | desligar | --help\n"
+"  status    mostra se a câmera 'Canivety' e a Webcam do celular estão prontas\n"
+"  ligar     liga a câmera virtual neste terminal (Ctrl+C desliga)\n"
+"  desligar  só funciona no terminal onde ela foi ligada, ou pelo botão da janela"
+msgstr ""
+"usage: canivety camera_virtual status | ligar | desligar | --help\n"
+"  status    shows whether the 'Canivety' camera and the phone webcam are ready\n"
+"  ligar     turns the virtual camera on in this terminal (Ctrl+C turns it off)\n"
+"  desligar  only works in the terminal where it was turned on, or with the window button"
+
+#: modulos/camera_virtual.py:244
+#, python-brace-format
+msgid "Câmera virtual: {}"
+msgstr "Virtual camera: {}"
+
+#: modulos/camera_virtual.py:244
+msgid "não encontrada"
+msgstr "not found"
+
+#: modulos/camera_virtual.py:245
+#, python-brace-format
+msgid "Webcam do celular: {}"
+msgstr "Phone webcam: {}"
+
+#: modulos/camera_virtual.py:245
+msgid "respondendo"
+msgstr "responding"
+
+#: modulos/camera_virtual.py:245
+msgid "não responde"
+msgstr "not responding"
+
+#: modulos/camera_virtual.py:250
+msgid "Câmera virtual não encontrada. Ative-a pela janela do Canivety antes."
+msgstr "Virtual camera not found. Enable it from the Canivety window first."
+
+#: modulos/camera_virtual.py:257
+#, python-brace-format
+msgid "Câmera virtual ligada em {}. Ctrl+C desliga."
+msgstr "Virtual camera is on at {}. Ctrl+C turns it off."
+
+#: modulos/camera_virtual.py:265
+#, python-brace-format
+msgid "O ffmpeg parou: {}"
+msgstr "ffmpeg stopped: {}"
+
+#: modulos/camera_virtual.py:268
+msgid "Não dá para desligar daqui. Use Ctrl+C no terminal onde ligou, ou o botão na janela do Canivety."
+msgstr "It cannot be turned off from here. Use Ctrl+C in the terminal where you started it, or the button in the Canivety window."
+
+#: modulos/webcam.py:15
+msgid "Webcam do celular"
+msgstr "Phone webcam"
+
+#: modulos/webcam.py:16
+msgid "Usa a câmera do celular Android (IP Webcam) como webcam no OBS, pelo cabo USB."
+msgstr "Uses your Android phone camera (IP Webcam) as a webcam in OBS, over a USB cable."
+
+#: modulos/webcam.py:25
+msgid "criando o túnel USB"
+msgstr "creating the USB tunnel"
+
+#: modulos/webcam.py:25
+msgid "abrindo o IP Webcam"
+msgstr "opening IP Webcam"
+
+#: modulos/webcam.py:25
+msgid "iniciando o servidor"
+msgstr "starting the server"
+
+#: modulos/webcam.py:78
+#, python-brace-format
+msgid "O adb não está instalado. Instale com: {c}"
+msgstr "adb is not installed. Install it with: {c}"
+
+#: modulos/webcam.py:80
+msgid "O adb não respondeu. Reinicie com 'adb kill-server' e tente de novo."
+msgstr "adb did not respond. Restart it with 'adb kill-server' and try again."
+
+#: modulos/webcam.py:119
+msgid " · carregando"
+msgstr " · charging"
+
+#: modulos/webcam.py:124
+msgid "bloqueada"
+msgstr "locked"
+
+#: modulos/webcam.py:125
+msgid "apagada"
+msgstr "off"
+
+#: modulos/webcam.py:125
+msgid "acesa"
+msgstr "on"
+
+#: modulos/webcam.py:146
+msgid "Conecte o cabo USB do celular ao computador."
+msgstr "Plug the phone's USB cable into the computer."
+
+#: modulos/webcam.py:148
+msgid "Aceite o aviso 'Permitir depuração USB' na tela do celular."
+msgstr "Accept the 'Allow USB debugging' prompt on the phone screen."
+
+#: modulos/webcam.py:149
+msgid "Instale o app IP Webcam pelo botão ao lado."
+msgstr "Install the IP Webcam app with the button next to this."
+
+#: modulos/webcam.py:155
+#, python-brace-format
+msgid "{n} vezes"
+msgstr "{n} times"
+
+#: modulos/webcam.py:155
+msgid ","
+msgstr "."
+
+#: modulos/webcam.py:219 modulos/webcam.py:225
+msgid "Cancelado"
+msgstr "Cancelled"
+
+#: modulos/webcam.py:272
+#, python-brace-format
+msgid "Passo {n} de {t}: {o}…"
+msgstr "Step {n} of {t}: {o}…"
+
+#: modulos/webcam.py:279
+msgid "Celular não encontrado. Conecte o cabo USB e tente de novo."
+msgstr "Phone not found. Plug in the USB cable and try again."
+
+#: modulos/webcam.py:281
+msgid "Aceite o aviso 'Permitir depuração USB' na tela do celular e tente de novo."
+msgstr "Accept the 'Allow USB debugging' prompt on the phone screen and try again."
+
+#: modulos/webcam.py:302
+msgid "O celular continua bloqueado. Desbloqueie com seu PIN e tente de novo."
+msgstr "The phone is still locked. Unlock it with your PIN and try again."
+
+#: modulos/webcam.py:303 modulos/webcam.py:317
+msgid "Celular bloqueado: desbloqueie com seu PIN. Aguardando…"
+msgstr "Phone locked: unlock it with your PIN. Waiting…"
+
+#: modulos/webcam.py:325
+msgid "Fechando o anúncio…"
+msgstr "Closing the ad…"
+
+#: modulos/webcam.py:327
+msgid "Confirmando o aviso de anúncio…"
+msgstr "Confirming the ad notice…"
+
+#: modulos/webcam.py:329
+msgid "Iniciando o servidor…"
+msgstr "Starting the server…"
+
+#: modulos/webcam.py:333
+msgid "Não consegui iniciar o servidor. Abra o app IP Webcam no celular, toque em 'Start server' e tente de novo."
+msgstr "Could not start the server. Open the IP Webcam app on the phone, tap 'Start server' and try again."
+
+#: modulos/webcam.py:361
+msgid "Parando o servidor…"
+msgstr "Stopping the server…"
+
+#: modulos/webcam.py:383
+msgid "Deixe o app IP Webcam em inglês: o Canivety toca nos textos em inglês dele."
+msgstr "Keep the IP Webcam app in English: Canivety taps its English-language labels."
+
+#: modulos/webcam.py:385
+msgid "Cabo USB conectado"
+msgstr "USB cable connected"
+
+#: modulos/webcam.py:386
+msgid "Depuração USB autorizada"
+msgstr "USB debugging authorized"
+
+#: modulos/webcam.py:387
+msgid "App IP Webcam instalado no celular"
+msgstr "IP Webcam app installed on the phone"
+
+#: modulos/webcam.py:395
+msgid "Abrir na loja do celular"
+msgstr "Open in the phone's store"
+
+#: modulos/webcam.py:400
+msgid "Para o OBS"
+msgstr "For OBS"
+
+#: modulos/webcam.py:401
+msgid "No OBS, adicione uma fonte 'Navegador' e cole este endereço"
+msgstr "In OBS, add a 'Browser' source and paste this address"
+
+#: modulos/webcam.py:404 modulos/webcam.py:405
+msgid "Copiar endereço"
+msgstr "Copy address"
+
+#: modulos/webcam.py:413
+msgid "Câmera frontal"
+msgstr "Front camera"
+
+#: modulos/webcam.py:413 modulos/webcam.py:524
+msgid "Desligado: câmera traseira"
+msgstr "Off: rear camera"
+
+#: modulos/webcam.py:416
+msgid "Zoom"
+msgstr "Zoom"
+
+#: modulos/webcam.py:416
+msgid "1x a 5x. Volta a 1x ao reiniciar o servidor"
+msgstr "1x to 5x. Goes back to 1x when the server restarts"
+
+#: modulos/webcam.py:422
+msgid "Zoom da câmera"
+msgstr "Camera zoom"
+
+#: modulos/webcam.py:430
+msgid "Verificando…"
+msgstr "Checking…"
+
+#: modulos/webcam.py:433
+msgid "Cancelar"
+msgstr "Cancel"
+
+#: modulos/webcam.py:445
+msgid "Detalhes técnicos"
+msgstr "Technical details"
+
+#: modulos/webcam.py:447
+msgid "Celular"
+msgstr "Phone"
+
+#: modulos/webcam.py:447
+msgid "Bateria do celular"
+msgstr "Phone battery"
+
+#: modulos/webcam.py:448
+msgid "Túnel USB"
+msgstr "USB tunnel"
+
+#: modulos/webcam.py:448
+msgid "Servidor IP Webcam"
+msgstr "IP Webcam server"
+
+#: modulos/webcam.py:449
+msgid "Vídeo"
+msgstr "Video"
+
+#: modulos/webcam.py:489
+msgid "Configuração de tela do celular restaurada."
+msgstr "Phone screen settings restored."
+
+#: modulos/webcam.py:496
+#, python-brace-format
+msgid "{m} · conectado"
+msgstr "{m} · connected"
+
+#: modulos/webcam.py:498
+msgid "Não encontrado: conecte o cabo"
+msgstr "Not found: plug in the cable"
+
+#: modulos/webcam.py:500
+msgid "Aguardando autorização no celular"
+msgstr "Waiting for authorization on the phone"
+
+#: modulos/webcam.py:501
+#, python-brace-format
+msgid " · tela {t}"
+msgstr " · screen {t}"
+
+#: modulos/webcam.py:503
+#, python-brace-format
+msgid "Ativo na porta {p}"
+msgstr "Active on port {p}"
+
+#: modulos/webcam.py:503
+msgid "Inativo"
+msgstr "Inactive"
+
+#: modulos/webcam.py:504
+msgid "No ar"
+msgstr "Live"
+
+#: modulos/webcam.py:504
+msgid "Parado"
+msgstr "Stopped"
+
+#: modulos/webcam.py:508
+#, python-brace-format
+msgid "{r} · qualidade {q} · {n} conexão(ões) de vídeo"
+msgstr "{r} · quality {q} · {n} video connection(s)"
+
+#: modulos/webcam.py:524
+msgid "Ligado: câmera frontal"
+msgstr "On: front camera"
+
+#: modulos/webcam.py:536
+msgid "Desligar câmera"
+msgstr "Turn camera off"
+
+#: modulos/webcam.py:536
+msgid "Ligar câmera"
+msgstr "Turn camera on"
+
+#: modulos/webcam.py:549
+msgid "O app não respondeu à troca de câmera."
+msgstr "The app did not respond to the camera switch."
+
+#: modulos/webcam.py:566
+msgid "O app não respondeu ao zoom."
+msgstr "The app did not respond to the zoom."
+
+#: modulos/webcam.py:571
+msgid "Endereço copiado."
+msgstr "Address copied."
+
+#: modulos/webcam.py:576
+msgid "Abri a loja no celular. Toque em Instalar e depois volte aqui."
+msgstr "I opened the store on the phone. Tap Install, then come back here."
+
+#: modulos/webcam.py:583
+msgid "Cancelando…"
+msgstr "Cancelling…"
+
+#: modulos/webcam.py:600
+msgid "Câmera ligada. No OBS, use o endereço acima."
+msgstr "Camera is on. In OBS, use the address above."
+
+#: modulos/webcam.py:603
+msgid "Câmera desligada."
+msgstr "Camera is off."
+
+#: modulos/webcam.py:682
+msgid "uso: canivety webcam status [--json] | ligar | on | desligar | off"
+msgstr "usage: canivety webcam status [--json] | ligar | on | desligar | off"
+
+#: modulos/wolf/__init__.py:13
+msgid "Wolf (jogos)"
+msgstr "Wolf (games)"
+
+#: modulos/wolf/__init__.py:14
+msgid "Painel para quem usa o Wolf para transmitir jogos (Moonlight) e acompanhar a placa NVIDIA."
+msgstr "Dashboard for people who use Wolf to stream games (Moonlight) and monitor the NVIDIA card."
+
+#: modulos/wolf/__init__.py:51 modulos/wolf/__init__.py:81
+msgid "Wolf instalado"
+msgstr "Wolf installed"
+
+#: modulos/wolf/__init__.py:51 modulos/wolf/__init__.py:86
+msgid "Serviço wolf.service rodando"
+msgstr "wolf.service is running"
+
+#: modulos/wolf/__init__.py:51 modulos/wolf/__init__.py:88
+msgid "Helper instalado"
+msgstr "Helper installed"
+
+#: modulos/wolf/__init__.py:57
+msgid "cancelado ou sem permissão"
+msgstr "cancelled or not permitted"
+
+#: modulos/wolf/__init__.py:82
+msgid "Abrir site do Wolf"
+msgstr "Open the Wolf website"
+
+#: modulos/wolf/__init__.py:90
+msgid "Instalar helper (pede sua senha)"
+msgstr "Install helper (asks for your password)"
+
+#: modulos/wolf/__init__.py:96
+msgid "Prefiro usar o terminal"
+msgstr "I prefer the terminal"
+
+#: modulos/wolf/__init__.py:110
+msgid "Abrir painel Wolf"
+msgstr "Open Wolf dashboard"
+
+#: modulos/wolf/__init__.py:121
+msgid "Falta: instale o Wolf pelo site do projeto."
+msgstr "Missing: install Wolf from the project's website."
+
+#: modulos/wolf/__init__.py:122
+#, python-brace-format
+msgid "Falta: serviço parado (estado: {e})"
+msgstr "Missing: service stopped (state: {e})"
+
+#: modulos/wolf/__init__.py:123
+msgid "Falta: clique em Instalar helper."
+msgstr "Missing: click Install helper."
+
+#: modulos/wolf/__init__.py:127
+msgid "Instale o Wolf antes de abrir o painel."
+msgstr "Install Wolf before opening the dashboard."
+
+#: modulos/wolf/__init__.py:133
+msgid "Instalando o helper. Confirme a senha quando pedir."
+msgstr "Installing the helper. Confirm your password when asked."
+
+#: modulos/wolf/__init__.py:146
+msgid "Helper instalado."
+msgstr "Helper installed."
+
+#: modulos/wolf/__init__.py:148 modulos/wolf/__init__.py:181
+#, python-brace-format
+msgid "Não foi possível instalar o helper: {e}"
+msgstr "Could not install the helper: {e}"
+
+#: modulos/wolf/__init__.py:163
+#, python-brace-format
+msgid "Wolf não instalado. Veja: {s}"
+msgstr "Wolf is not installed. See: {s}"
+
+#: modulos/wolf/__init__.py:167
+#, python-brace-format
+msgid "Não foi possível abrir o painel: {e}"
+msgstr "Could not open the dashboard: {e}"
+
+#: modulos/wolf/__init__.py:174
+msgid "sim"
+msgstr "yes"
+
+#: modulos/wolf/__init__.py:174
+msgid "não"
+msgstr "no"
+
+#: modulos/wolf/__init__.py:175
+#, python-brace-format
+msgid ""
+"Wolf instalado: {w}\n"
+"Serviço wolf.service: {s}\n"
+"Helper instalado: {h}"
+msgstr ""
+"Wolf installed: {w}\n"
+"wolf.service service: {s}\n"
+"Helper installed: {h}"

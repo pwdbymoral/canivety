@@ -2,8 +2,12 @@
 Type=Application
 Name=Canivety
 Comment=Ferramentas do dia a dia em uma janela só, com módulos que você liga e desliga
-Exec=/usr/bin/python3 @DIR@/canivety.py
-Icon=applications-utilities
+Comment[pt_BR]=Ferramentas do dia a dia em uma janela só, com módulos que você liga e desliga
+Exec=@DIR@/canivety.py
+Icon=local.moralzin.Canivety
 Terminal=false
-Categories=Utility;
+Categories=Utility;GTK;
+Keywords=toolbox;utilities;webcam;bluetooth;powertoys;
+Keywords[pt_BR]=utilitários;ferramentas;canivete;webcam;bluetooth;powertoys;
 StartupNotify=true
+StartupWMClass=local.moralzin.Canivety

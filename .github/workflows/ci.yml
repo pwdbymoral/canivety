@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compilar e autoteste
+        run: |
+          python3 -m compileall -q canivety.py comum.py modulos
+          python3 canivety.py --teste
+
+      - name: Validar arquivos .desktop e AppStream
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y desktop-file-utils appstream
+          sed 's|@DIR@|/usr/share/canivety|g' local.moralzin.Canivety.desktop > /tmp/canivety.desktop
+          desktop-file-validate /tmp/canivety.desktop
+          appstreamcli validate --no-net data/local.moralzin.Canivety.metainfo.xml
