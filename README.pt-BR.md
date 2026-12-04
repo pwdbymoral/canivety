@@ -51,6 +51,12 @@ menu e o ícone do GNOME/KDE e o comando `canivety`. `PREFIX=/outra/pasta ./inst
 `./install.sh --desinstalar` remove tudo o que ele colocou. Se faltar GTK4/libadwaita para Python, ele mostra o comando
 de instalação da sua distribuição. Para rodar sem instalar: `python3 canivety.py`.
 
+**Flatpak (experimental).** Há um manifesto em [`flatpak/`](flatpak/local.moralzin.Canivety.yml). Dentro do sandbox os
+módulos rodam os programas do sistema (`nmcli`, `gsettings`, `wpctl`, `adb`...) no host por `flatpak-spawn --host`, o
+que exige a permissão `--talk-name=org.freedesktop.Flatpak` e na prática desfaz o sandbox. O módulo Wolf não aparece
+no Flatpak. Ainda não há pacote publicado nem build completo testado: a lógica foi exercitada rodando o código no
+runtime `org.gnome.Platform//50`, sem o `flatpak-builder`.
+
 Requisitos: Python 3, GTK4 e libadwaita com as ligações PyGObject (`python3-gobject`, `gtk4`, `libadwaita` no
 Fedora). Cada módulo diz o que mais precisa; se faltar algo, a página do módulo avisa o que instalar em vez de falhar.
 

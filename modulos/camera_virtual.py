@@ -7,7 +7,7 @@ import tempfile
 import threading
 import urllib.request
 
-from comum import _, anunciar
+from comum import _, anunciar, iniciar, rodar
 
 NOME = "Câmera virtual"
 DESCRICAO = "Faz a câmera do celular aparecer como webcam em Meet, Zoom, Discord e no navegador."
@@ -73,7 +73,7 @@ def ligada():
 
 def ligar(dispositivo):
     global _proc
-    _proc = subprocess.Popen(argumentos(dispositivo, url_video()), stdout=subprocess.DEVNULL,
+    _proc = iniciar(argumentos(dispositivo, url_video()), stdout=subprocess.DEVNULL,
                              stderr=subprocess.PIPE, text=True)
     return _proc
 
@@ -196,7 +196,7 @@ def pagina():
         def ativar_em_segundo_plano(self):
             """Roda fora da janela: o pkexec pode esperar a senha."""
             try:
-                rc = subprocess.run(COMANDO_ATIVAR, capture_output=True, timeout=120).returncode
+                rc = rodar(COMANDO_ATIVAR, capture_output=True, timeout=120).returncode
             except (OSError, subprocess.TimeoutExpired):
                 rc = -1
             GLib.idle_add(self.fim_ativacao, rc)

@@ -1,3 +1,5 @@
 __pycache__/
 *.po~
 .pytest_cache/
+build-flatpak/
+.flatpak-builder/

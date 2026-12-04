@@ -3,7 +3,7 @@ import subprocess
 import sys
 import threading
 
-from comum import _, anunciar, erro_legivel, rotular, vazio
+from comum import _, anunciar, erro_legivel, rodar, rotular, vazio
 
 NOME = "DNS"
 DESCRICAO = "Troca o servidor DNS da sua rede: Cloudflare, Google, Quad9 ou AdGuard (bloqueia anúncios)."
@@ -24,7 +24,7 @@ TIPOS = ("802-11-wireless", "802-3-ethernet")  # Wi-Fi e cabo; pontes, Docker e 
 
 
 def _nmcli(*args):
-    r = subprocess.run(["nmcli", "--escape", "no", *args], capture_output=True, text=True, timeout=30)
+    r = rodar(["nmcli", "--escape", "no", *args], capture_output=True, text=True, timeout=30)
     if r.returncode:
         raise RuntimeError(r.stderr.strip() or r.stdout.strip() or "nmcli")
     return r.stdout
@@ -79,11 +79,11 @@ def listar():
 
 def aplicar(uuid, pid, ativo):
     """Grava o DNS no perfil; se ele está conectado, reconecta (a rede cai por alguns segundos)."""
-    r = subprocess.run(comando_aplicar(uuid, pid), capture_output=True, text=True, timeout=30)
+    r = rodar(comando_aplicar(uuid, pid), capture_output=True, text=True, timeout=30)
     if r.returncode:
         raise RuntimeError(r.stderr.strip() or "nmcli")
     if ativo:
-        r = subprocess.run(["nmcli", "connection", "up", uuid], capture_output=True, text=True, timeout=60)
+        r = rodar(["nmcli", "connection", "up", uuid], capture_output=True, text=True, timeout=60)
         if r.returncode:
             raise RuntimeError(r.stderr.strip() or "nmcli")
 

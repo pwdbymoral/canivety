@@ -10,7 +10,7 @@ import threading
 import time
 import urllib.request
 
-from comum import _, anunciar, como_instalar, rotular
+from comum import _, anunciar, como_instalar, rodar, rotular
 
 NOME = _("Webcam do celular")
 DESCRICAO = _("Usa a câmera do celular Android (IP Webcam) como webcam no OBS, pelo cabo USB.")
@@ -20,7 +20,7 @@ REQUISITOS = ["adb"]
 PORTA = 8080
 URL_VIDEO = f"http://127.0.0.1:{PORTA}/video"
 APP = "com.pas.webcam"
-GUARDA = os.path.join(os.path.expanduser("~/.cache"), "canivety", "webcam_stay_on")  # valor original de stay_on_while_plugged_in
+GUARDA = os.path.join(os.environ.get("XDG_CACHE_HOME") or os.path.expanduser("~/.cache"), "canivety", "webcam_stay_on")  # valor original de stay_on_while_plugged_in
 GUARDA_ANTIGA = os.path.expanduser("~/.cache/webcam-celular/stay_on")  # local da versão anterior do módulo
 PASSOS = [_("criando o túnel USB"), _("abrindo o IP Webcam"), _("iniciando o servidor")]
 
@@ -39,7 +39,7 @@ def adb(*args, timeout=10):
     if _serial and args[0] not in ("devices", "kill-server", "start-server"):
         cmd += ["-s", _serial]
     try:
-        r = subprocess.run(cmd + list(args), capture_output=True, text=True, timeout=timeout)
+        r = rodar(cmd + list(args), capture_output=True, text=True, timeout=timeout)
     except FileNotFoundError:
         _falha = "ausente"
         return ""

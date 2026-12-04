@@ -1,0 +1,34 @@
+# Manifesto Flatpak do Canivety. Construir e instalar (precisa de flatpak-builder):
+#   flatpak-builder --user --install --force-clean build-flatpak flatpak/local.moralzin.Canivety.yml
+#
+# Atenção: os módulos mexem no sistema (rede, energia, som, backup), então o app roda os comandos no host por
+# `flatpak-spawn --host`. Isso exige --talk-name=org.freedesktop.Flatpak, que desfaz o sandbox; por isso o
+# Flathub provavelmente não aceita este manifesto como está (suposição). Serve para repositório próprio ou .flatpak.
+app-id: local.moralzin.Canivety
+runtime: org.gnome.Platform
+runtime-version: '50'
+sdk: org.gnome.Sdk
+command: canivety
+finish-args:
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --share=ipc
+  - --device=dri
+  - --share=network                       # o módulo do celular lê o vídeo do IP Webcam por HTTP
+  - --talk-name=org.freedesktop.Flatpak   # flatpak-spawn --host: nmcli, gsettings, wpctl, kwriteconfig6, adb...
+  - --system-talk-name=org.bluez          # módulo Bluetooth
+  - --filesystem=xdg-config               # módulo Backup lê e restaura ~/.config (KDE)
+  - --filesystem=~/Backups                # pasta padrão dos backups
+modules:
+  - name: canivety
+    buildsystem: simple
+    build-commands:
+      - PREFIX=/app ./install.sh
+    sources:
+      - type: dir
+        path: ..
+        skip:
+          - .git
+          - __pycache__
+          - build-flatpak
+          - .flatpak-builder

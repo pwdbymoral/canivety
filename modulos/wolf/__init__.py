@@ -15,6 +15,7 @@ DESCRICAO = _("Painel para quem usa o Wolf para transmitir jogos (Moonlight) e a
 ICONE = "applications-games-symbolic"
 REQUISITOS = ["gjs"]
 CATEGORIA = "avancado"
+SEM_FLATPAK = True  # o painel (GJS) e o helper ficam nesta pasta, que o host não enxerga a partir do sandbox
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 HELPER = "/usr/libexec/wolf-gnome-gui-helper"

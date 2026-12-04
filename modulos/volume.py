@@ -3,7 +3,7 @@ import re
 import subprocess
 import sys
 
-from comum import _, ambiente, anunciar, erro_legivel, rotular, saida
+from comum import _, ambiente, anunciar, erro_legivel, rodar, rotular, saida
 
 NOME = "Volume"
 DESCRICAO = "Libera o volume acima de 100% (até 150%) para vídeos e áudios baixos. Acima de 100% o som pode distorcer."
@@ -52,7 +52,7 @@ def liberado(de):
 
 
 def executar(argv):
-    r = subprocess.run(argv, capture_output=True, text=True, timeout=15)
+    r = rodar(argv, capture_output=True, text=True, timeout=15)
     if r.returncode:
         raise RuntimeError(r.stderr.strip() or argv[0])
 

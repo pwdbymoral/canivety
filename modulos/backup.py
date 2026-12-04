@@ -10,7 +10,7 @@ import tarfile
 import threading
 from pathlib import Path
 
-from comum import _, ambiente, anunciar, erro_legivel, rotular, saida
+from comum import _, ambiente, anunciar, erro_legivel, rodar, rotular, saida
 
 NOME = "Backup"
 DESCRICAO = "Guarda as configurações do seu desktop e a lista de apps Flatpak em um arquivo, e restaura depois."
@@ -161,7 +161,7 @@ def restaurar(dados, desktop=True, flatpak=True, casa=None, instalar=None):
             os.replace(tmp, pasta / nome)  # troca inteira: nunca deixa o arquivo pela metade
         relatorio.append(_("Arquivos do KDE restaurados: {n}.").format(n=len(dados["kde"])))
     if desktop and dados["dconf"]:
-        r = subprocess.run(["dconf", "load", "/"], input=dados["dconf"], capture_output=True, text=True, timeout=60)
+        r = rodar(["dconf", "load", "/"], input=dados["dconf"], capture_output=True, text=True, timeout=60)
         relatorio.append(_("Configurações do GNOME restauradas.") if r.returncode == 0 else
                          _("Não consegui restaurar as configurações do GNOME: {e}").format(e=r.stderr.strip()))
     if flatpak and dados["flatpaks"]:
@@ -178,7 +178,7 @@ def restaurar(dados, desktop=True, flatpak=True, casa=None, instalar=None):
 
 def instalar_flatpak(linha):
     inst, origem, app = linha.split()
-    r = subprocess.run(["flatpak", "install", f"--{inst}", "-y", "--noninteractive", origem, app],
+    r = rodar(["flatpak", "install", f"--{inst}", "-y", "--noninteractive", origem, app],
                        capture_output=True, text=True, timeout=1800)
     return "" if r.returncode == 0 else (r.stderr.strip().splitlines() or ["flatpak"])[-1]
 

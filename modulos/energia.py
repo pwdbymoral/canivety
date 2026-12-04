@@ -5,7 +5,7 @@ import subprocess
 import sys
 import threading
 
-from comum import _, ambiente, anunciar, erro_legivel, rotular, saida
+from comum import _, ambiente, anunciar, erro_legivel, rodar, rotular, saida
 
 NOME = "Energia"
 DESCRICAO = "Escolhe o que acontece ao fechar a tampa e quando a tela apaga ou o computador suspende."
@@ -144,7 +144,7 @@ def comandos(de, mudancas):
 def aplicar(de, mudancas):
     """Roda os comandos; devolve um aviso (ou '') se a tampa não ficou como pedido."""
     for argv in comandos(de, mudancas):
-        r = subprocess.run(argv, capture_output=True, text=True, timeout=120)
+        r = rodar(argv, capture_output=True, text=True, timeout=120)
         if r.returncode:
             raise RuntimeError(r.stderr.strip() or r.stdout.strip() or argv[0])
     if de != "kde" and "tampa" in mudancas and tampa_efetiva() not in (None, mudancas["tampa"]):

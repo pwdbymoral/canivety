@@ -15,7 +15,6 @@ import importlib
 import json
 import os
 import pkgutil
-import shutil
 import sys
 
 import comum
@@ -39,6 +38,8 @@ def descobrir():
         except Exception as e:  # um módulo quebrado não derruba os outros
             print(_("módulo {n} ignorado: {e}").format(n=m.name, e=e), file=sys.stderr)
             continue
+        if comum.NO_FLATPAK and getattr(mod, "SEM_FLATPAK", False):
+            continue  # precisa de arquivos do sistema que o sandbox não enxerga
         api = getattr(mod, "API", 1)
         if api > 1:
             print(_("módulo {n} ignorado: precisa da API {a}, o Canivety entende até a 1").format(n=m.name, a=api),
@@ -95,7 +96,7 @@ def salvar(ativos, **extras):
 
 
 def faltando(m):
-    return [r for r in m.REQUISITOS if not shutil.which(r)]
+    return [r for r in m.REQUISITOS if not comum.existe(r)]
 
 
 def ajuda(mods):
