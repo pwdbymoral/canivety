@@ -40,6 +40,9 @@ Novos módulos são bem-vindos: um módulo é um arquivo Python (veja [Crie seu 
 
 ## Instalar
 
+Pelas [Releases](https://github.com/pwdbymoral/canivety/releases/latest) (cada versão traz os dois arquivos):
+baixe `canivety.tar.gz`, extraia e rode `./install.sh`, ou instale o Flatpak (veja abaixo). Pelo código-fonte:
+
 ```bash
 git clone https://github.com/pwdbymoral/canivety.git
 cd canivety
@@ -51,10 +54,12 @@ menu e o ícone do GNOME/KDE e o comando `canivety`. `PREFIX=/outra/pasta ./inst
 `./install.sh --desinstalar` remove tudo o que ele colocou. Se faltar GTK4/libadwaita para Python, ele mostra o comando
 de instalação da sua distribuição. Para rodar sem instalar: `python3 canivety.py`.
 
-**Flatpak (experimental).** Há um manifesto em [`flatpak/`](flatpak/local.moralzin.Canivety.yml). Dentro do sandbox os
+**Flatpak (experimental).** Baixe `canivety.flatpak` na [última release](https://github.com/pwdbymoral/canivety/releases/latest/download/canivety.flatpak)
+e rode `flatpak install --user canivety.flatpak`; ele não atualiza sozinho, então baixe de novo a cada versão. O manifesto
+fica em [`flatpak/`](flatpak/local.moralzin.Canivety.yml). Dentro do sandbox os
 módulos rodam os programas do sistema (`nmcli`, `gsettings`, `wpctl`, `adb`...) no host por `flatpak-spawn --host`, o
 que exige a permissão `--talk-name=org.freedesktop.Flatpak` e na prática desfaz o sandbox. O módulo Wolf não aparece
-no Flatpak. Ainda não há pacote publicado, e o Flathub pode recusar a permissão: o linter dele só libera
+no Flatpak. Não está no Flathub, e o Flathub pode recusar a permissão: o linter dele só libera
 `org.freedesktop.Flatpak.*` para clientes Flatpak e apps de desenvolvimento, caso a caso (o nome exato usado aqui não foi checado).
 No Nobara 44 (KDE Plasma, Wayland) foram testados o build com `flatpak-builder`, os comandos de terminal do Flatpak instalado
 (`--teste`, `dns`, `energia`, `volume`, `bluetooth`, `backup`), a janela (todas as páginas renderizaram), o encerramento de um

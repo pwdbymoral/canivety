@@ -1,0 +1,60 @@
+name: Release
+
+# Publica (ou atualiza) a release do GitHub sempre que uma tag vX.Y.Z é enviada.
+# Para refazer uma release: apague a tag, crie de novo no commit certo e envie; os arquivos são trocados (--clobber).
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: A tag bate com a versão do app
+        run: |
+          [ "v$(python3 canivety.py --versao)" = "$GITHUB_REF_NAME" ] \
+            || { echo "A tag $GITHUB_REF_NAME não bate com VERSAO em canivety.py"; exit 1; }
+
+      - name: Autoteste
+        run: python3 canivety.py --teste
+
+      - name: Pacote .tar.gz (instalar com ./install.sh)
+        run: git archive --prefix=canivety/ -o canivety.tar.gz HEAD
+
+      - name: Instalar flatpak-builder e o runtime GNOME
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y flatpak flatpak-builder
+          flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+          flatpak install --user -y flathub org.gnome.Platform//50 org.gnome.Sdk//50
+
+      - name: Pacote .flatpak
+        run: |
+          flatpak-builder --user --disable-rofiles-fuse --force-clean --repo=repo build-flatpak flatpak/local.moralzin.Canivety.yml
+          flatpak build-bundle --runtime-repo=https://flathub.org/repo/flathub.flatpakrepo repo canivety.flatpak local.moralzin.Canivety
+
+      - name: Publicar a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > notas.md <<'EOF'
+          ## Como instalar
+
+          **Script (recomendado):** baixe `canivety.tar.gz`, extraia e rode `./install.sh`. Instala só para o seu usuário, sem `sudo`.
+
+          **Flatpak (experimental):** baixe `canivety.flatpak` e rode `flatpak install --user canivety.flatpak`.
+          Para os módulos mexerem no sistema, ele roda os comandos no host (`flatpak-spawn --host`), o que desfaz o sandbox;
+          o módulo Wolf não aparece nele.
+
+          Detalhes e o que foi testado: [README](https://github.com/pwdbymoral/canivety#install).
+          EOF
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" canivety.tar.gz canivety.flatpak --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" canivety.tar.gz canivety.flatpak --title "Canivety ${GITHUB_REF_NAME#v}" --notes-file notas.md
+          fi
