@@ -106,7 +106,7 @@ def pagina():
             self.add_named(self.lista, "lista")
             self.connect("map", lambda _w: self.recarregar())
 
-        def recarregar(self, aviso=""):
+        def recarregar(self):
             try:
                 itens = listar()
             except (RuntimeError, OSError, subprocess.SubprocessError) as e:
@@ -120,13 +120,16 @@ def pagina():
             if self.grupo:
                 self.lista.remove(self.grupo)
             self.grupo = Adw.PreferencesGroup(title=_("Redes salvas"))
-            self.grupo.set_description(
-                _("Vale por rede. Ao aplicar, a rede conectada reinicia por alguns segundos.")
-                + ("\n\n" + aviso if aviso else ""))
+            self.descrever()
             for p in itens:
                 self.grupo.add(self.linha(p))
             self.lista.add(self.grupo)
             self.set_visible_child_name("lista")
+
+        def descrever(self, aviso=""):
+            self.grupo.set_description(
+                _("Vale por rede. Ao aplicar, a rede conectada reinicia por alguns segundos.")
+                + ("\n\n" + aviso if aviso else ""))
 
         def mostrar_estado(self, titulo, descricao, icone):
             antiga = self.get_child_by_name("estado")
@@ -158,15 +161,21 @@ def pagina():
             def trabalho():
                 try:
                     aplicar(p["uuid"], pid, p["ativo"])
-                    msg = _("{n}: DNS agora é {d}.").format(n=p["nome"], d=nome_provedor(pid))
+                    msg, feito = _("{n}: DNS agora é {d}.").format(n=p["nome"], d=nome_provedor(pid)), pid
                 except (RuntimeError, OSError, subprocess.SubprocessError) as e:
                     msg = _("Não consegui mudar o DNS de {n}: {e}").format(n=p["nome"], e=erro_legivel(e))
-                GLib.idle_add(self.terminou, msg)
+                    feito = None
+                GLib.idle_add(self.terminou, msg, p, feito, botao)
 
             threading.Thread(target=trabalho, daemon=True).start()
 
-        def terminou(self, msg):
-            self.recarregar(msg)
+        def terminou(self, msg, p, feito, botao):
+            # Não recarrega a lista: as outras linhas podem ter escolhas ainda não aplicadas.
+            if feito:
+                p["provedor"] = feito
+            else:
+                botao.set_sensitive(True)
+            self.descrever(msg)
             anunciar(self, msg)
             return False
 
