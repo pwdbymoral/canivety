@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Canivety
+Comment=Ferramentas do dia a dia em uma janela só, com módulos que você liga e desliga
+Exec=/usr/bin/python3 @DIR@/canivety.py
+Icon=applications-utilities
+Terminal=false
+Categories=Utility;
+StartupNotify=true

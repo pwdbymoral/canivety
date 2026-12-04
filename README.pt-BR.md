@@ -1,0 +1,157 @@
+# Canivety: caixa de ferramentas modular para Linux, no estilo PowerToys (GTK4 + libadwaita)
+
+[![Licença: GPL-3.0](https://img.shields.io/badge/licen%C3%A7a-GPL--3.0-blue.svg)](LICENSE)
+![Plataforma: Linux](https://img.shields.io/badge/plataforma-Linux-lightgrey.svg)
+![GTK4 + libadwaita](https://img.shields.io/badge/GTK4-libadwaita-4a86cf.svg)
+![Python 3](https://img.shields.io/badge/python-3-yellow.svg)
+
+**O Canivety é um aplicativo livre e de código aberto (GPL-3.0) para Linux que junta pequenas ferramentas do dia a
+dia numa janela GTK4/libadwaita.** Cada ferramenta é um *módulo* que você liga ou desliga, no espírito do
+[Microsoft PowerToys](https://github.com/microsoft/PowerToys): você só vê e roda o que usa. Sem dependências do
+pip, sem serviço em segundo plano, sem conta.
+
+[English](README.md)
+
+## O que o Canivety faz?
+
+| Módulo | O que faz | Precisa de |
+|---|---|---|
+| **Webcam do celular** (`webcam`) | Usa um celular Android como webcam USB no OBS Studio, em Linux, com um botão e sem Wi-Fi | `adb`, [IP Webcam](https://play.google.com/store/apps/details?id=com.pas.webcam) no celular |
+| **Bluetooth** (`bluetooth`) | Dá apelidos aos aparelhos Bluetooth pareados (fones, controles, caixas de som) | BlueZ |
+| **Wolf** (`wolf`) | Abre um painel do serviço de streaming de jogos [Wolf](https://github.com/games-on-whales/wolf) e da GPU NVIDIA | `gjs`, Wolf, `nvidia-smi` |
+
+Novos módulos são bem-vindos: um módulo é um arquivo Python (veja [Crie seu módulo](#crie-seu-módulo)).
+
+## Em resumo
+
+- **Tipo:** aplicativo de desktop e linha de comando, para Linux
+- **Tecnologia:** Python 3, GTK4, libadwaita (sem pacotes Python extras)
+- **Licença:** GPL-3.0
+- **Configuração:** `~/.config/canivety/config.json` (só a lista de módulos ligados)
+- **Padrão:** todos os módulos começam desligados; você escolhe na página **Módulos**
+- **Testado em:** Nobara Linux 44 (base Fedora 44) com libadwaita 1.9 e GTK 4.22. Outras distribuições com GTK 4.12+
+  e libadwaita 1.4+ (deduzido das APIs usadas) devem funcionar, mas não foram testadas.
+
+## Instalar
+
+```bash
+git clone https://github.com/pwdbymoral/canivety.git
+cd canivety
+python3 canivety.py
+```
+
+Para ter uma entrada no menu do GNOME/KDE (o comando grava o caminho certo no atalho):
+
+```bash
+sed "s|@DIR@|$PWD|" local.moralzin.Canivety.desktop > ~/.local/share/applications/local.moralzin.Canivety.desktop
+```
+
+Requisitos: Python 3, GTK4 e libadwaita com as ligações PyGObject (`python3-gobject`, `gtk4`, `libadwaita` no
+Fedora). Cada módulo diz o que mais precisa; se faltar algo, a página do módulo avisa o que instalar em vez de falhar.
+
+## Como usar o celular Android como webcam no Linux com o OBS?
+
+O módulo **Webcam do celular** roda o app gratuito [IP Webcam](https://play.google.com/store/apps/details?id=com.pas.webcam)
+e entrega o vídeo por um túnel USB (`adb forward`): sem atraso de Wi-Fi e sem drivers extras. O vídeo é MJPEG em
+`http://127.0.0.1:8080/video` (medido 1920x1080 a 25 fps).
+
+Uma vez no celular: instale o IP Webcam, dê a permissão de câmera, ponha **Audio mode: Disabled**, ligue a
+**Depuração USB** e autorize o computador. Opcional, mas recomendado: ligue "Allow streaming in background"
+(precisa da permissão "Sobrepor a outros apps") para a câmera seguir com a tela apagada; no celular do autor o consumo
+líquido caiu de cerca de 233 mA para cerca de 25 mA.
+
+Em toda vez:
+
+1. Conecte o cabo e desbloqueie o celular com o PIN. O Canivety nunca digita nem contorna o PIN.
+2. Ligue o módulo, abra **Webcam do celular** e clique em **Ligar câmera**. Ele cria o túnel, abre o IP Webcam,
+   toca em *Start server*, confirma o aviso e fecha o anúncio sozinho (cerca de 30 s).
+3. No OBS, adicione uma fonte de **Navegador** com a URL `http://127.0.0.1:8080/video`.
+4. Use a chave **Câmera frontal** e o controle de **Zoom** (1x a 5x) na janela. Clique em **Desligar câmera** ao terminar.
+
+| Sintoma | O que fazer |
+|---|---|
+| "Celular não encontrado" | Reconecte o cabo; a depuração USB precisa estar ligada. |
+| Aviso para autorizar | Aceite "Permitir depuração USB" no celular. |
+| Celular bloqueado | Digite o PIN; o módulo continua sozinho. |
+| Imagem preta ou congelada no OBS | Atualize o cache da fonte de navegador; se continuar preta, use `http://127.0.0.1:8080/video?x=1` e troque o número a cada vez. |
+
+Limites conhecidos: um celular por vez; o IP Webcam grátis mostra um anúncio a cada início de servidor, fechado pelo
+botão "Close" em inglês, então o app precisa estar em inglês; sem o modo de segundo plano, a câmera congela quando a
+tela apaga. Pelo terminal: `python3 canivety.py webcam status|ligar|desligar`.
+
+## Como dar apelido a um aparelho Bluetooth no Linux?
+
+Abra o módulo **Bluetooth**, edite o nome de um aparelho pareado e tecle Enter (ou o botão de aplicar). O botão de
+seta devolve o nome original. O Canivety grava a propriedade `Alias` que o BlueZ guarda para cada aparelho, então
+vale em todo programa que lê nomes Bluetooth (configurações do GNOME e do KDE, `bluetoothctl`, som do PipeWire). O
+apelido fica só no seu computador; o aparelho continua se anunciando com o nome original para o resto do mundo.
+Serve, por exemplo, para diferenciar dois fones ou dois controles iguais. Não precisa de root.
+
+A mesma coisa pelo terminal:
+
+```bash
+python3 canivety.py bluetooth listar
+python3 canivety.py bluetooth apelido AA:BB:CC:DD:EE:FF "Fone azul"   # nome vazio volta ao original
+# equivalente sem o Canivety: `set-alias` no bluetoothctl, ou busctl:
+busctl --system set-property org.bluez /org/bluez/hci0/dev_AA_BB_CC_DD_EE_FF org.bluez.Device1 Alias s "Fone azul"
+```
+
+## O que o módulo Wolf faz?
+
+O [Wolf](https://github.com/games-on-whales/wolf) transmite jogos e desktops de contêineres para clientes Moonlight.
+O módulo **Wolf** mostra o estado do `wolf.service` e do helper privilegiado, e abre um painel (GJS, em janela
+própria) com os controles do serviço, as sessões Moonlight ativas, carga, VRAM, temperatura e potência da GPU NVIDIA
+e médias por jogo com dicas de ajuste. Lê a GPU pelo `nvidia-smi`, então serve só para NVIDIA. Instale o helper uma
+vez com `sudo bash modulos/wolf/install-helper.sh` (a página do módulo mostra o comando pronto). O helper só roda
+enquanto a janela está aberta e não expõe a API do Wolf por TCP. Detalhes em [modulos/wolf/README.md](modulos/wolf/README.md).
+
+## Linha de comando
+
+```bash
+python3 canivety.py --teste                        # autoteste de todos os módulos
+python3 canivety.py webcam status                  # estado da câmera do celular em JSON
+python3 canivety.py bluetooth listar               # aparelhos pareados e apelidos
+python3 canivety.py wolf abrir                     # abre o painel do Wolf
+```
+
+## Crie seu módulo
+
+Um módulo é um arquivo (ou pasta) em `modulos/` que define:
+
+```python
+NOME = "Minha ferramenta"          # aparece na barra lateral
+DESCRICAO = "Uma linha sobre ela."
+ICONE = "applications-utilities-symbolic"   # qualquer nome de ícone do seu tema
+REQUISITOS = ["algum-programa"]    # programas necessários; sem eles a janela avisa
+
+def pagina():                      # devolve um widget Adw (em geral Adw.PreferencesPage)
+    ...
+
+def cli(args): ...                 # opcional: `python3 canivety.py <módulo> ...`
+def teste(): ...                   # opcional: roda com `--teste`
+```
+
+Importe o GTK dentro de `pagina()`, para os comandos de terminal nunca exigirem janela. Um módulo que falha ao
+importar é ignorado e os outros seguem. Comece por `modulos/bluetooth.py`, o exemplo completo mais curto.
+
+## Perguntas frequentes
+
+**O Canivety é o mesmo que o Microsoft PowerToys?** Não. É um projeto independente para Linux, inspirado na ideia de
+um app só com utilitários que se ligam e desligam. Não usa código do PowerToys e não tem relação com a Microsoft.
+
+**Roda em Windows ou macOS?** Não, é só para Linux (usa GTK4, BlueZ por D-Bus e `adb`).
+
+**Preciso ligar tudo?** Não. Todos os módulos começam desligados; só os ligados aparecem na barra lateral.
+
+**O Canivety mexe nas configurações do celular ou do sistema?** O módulo do celular mantém a tela acesa enquanto o
+cabo está ligado durante a abertura e restaura o seu valor original ao desligar a câmera. O módulo Bluetooth só grava o
+apelido. Nada fica rodando em segundo plano depois de fechar a janela.
+
+**Funciona no Wayland?** A janela é um app GTK4 comum e não usa ferramentas só de X11.
+
+**Dá para usar a câmera do celular no Linux sem Wi-Fi?** Dá, é o que o módulo do celular faz, pelo USB.
+
+## Licença
+
+[GPL-3.0](LICENSE). O Wolf é um projeto separado, com licença MIT; o IP Webcam é um app de terceiros
+e não faz parte deste repositório.
