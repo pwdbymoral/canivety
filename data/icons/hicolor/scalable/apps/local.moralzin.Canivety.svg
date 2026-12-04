@@ -1,15 +1,44 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-  <!-- Fundo: quadrado arredondado com cor própria, legível em tema claro e escuro -->
-  <rect x="4" y="4" width="120" height="120" rx="26" ry="26" fill="#3d4f6b"/>
-  <!-- Corpo do canivete (cabo) -->
-  <rect x="24" y="48" width="80" height="32" rx="10" ry="10" fill="#e01b24"/>
-  <!-- Lâmina saindo pela direita -->
-  <path d="M104 52 L114 64 L104 76 Z" fill="#f6f5f4"/>
-  <!-- Pino central e fenda do cabo -->
-  <circle cx="58" cy="64" r="6" fill="#f6f5f4"/>
-  <rect x="34" y="62" width="14" height="4" rx="2" ry="2" fill="#c01c28"/>
-  <!-- Ferramenta menor acima (chave de fenda) -->
-  <rect x="34" y="28" width="60" height="12" rx="6" ry="6" fill="#f6f5f4" opacity="0.9"/>
-  <rect x="34" y="88" width="60" height="12" rx="6" ry="6" fill="#f6f5f4" opacity="0.9"/>
+  <defs>
+    <linearGradient id="fundo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a5f85"/>
+      <stop offset="1" stop-color="#26324b"/>
+    </linearGradient>
+    <linearGradient id="cabo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff6b6b"/>
+      <stop offset="0.55" stop-color="#e5242e"/>
+      <stop offset="1" stop-color="#a3121f"/>
+    </linearGradient>
+    <linearGradient id="aco" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#d3d9e2"/>
+      <stop offset="1" stop-color="#8e99aa"/>
+    </linearGradient>
+    <filter id="sombra" x="-20%" y="-20%" width="140%" height="150%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2.5"/>
+      <feOffset dy="2.5" result="s"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.4"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#fundo)"/>
+  <rect x="4.5" y="4.5" width="119" height="119" rx="27.5" fill="none" stroke="#fff" stroke-opacity="0.14"/>
+  <g transform="translate(61 66) scale(1.1) rotate(-32) translate(-64 -64)" filter="url(#sombra)">
+    <!-- Ferramentas abertas, saindo da ponta do cabo -->
+    <g fill="url(#aco)" stroke="#6c7789" stroke-width="0.8" stroke-linejoin="round">
+      <!-- lâmina -->
+      <path d="M70 58 H96 C108 58 117 61 121 66 C110 67 100 69 90 70 H70 Z"/>
+      <!-- chave de fenda -->
+      <g transform="rotate(38 70 64)"><path d="M70 60 H104 V68 H70 Z"/><path d="M104 61.5 H110 V66.5 H104 Z"/></g>
+      <!-- abridor -->
+      <g transform="rotate(-38 70 64)"><path d="M70 60.5 H98 Q104 60.5 104 64 Q104 67.5 98 67.5 H70 Z"/></g>
+    </g>
+    <!-- Cabo -->
+    <rect x="12" y="50" width="68" height="28" rx="14" fill="url(#cabo)"/>
+    <rect x="16" y="52.5" width="60" height="5" rx="2.5" fill="#fff" fill-opacity="0.28"/>
+    <!-- Rebite -->
+    <circle cx="70" cy="64" r="5" fill="url(#aco)" stroke="#6c7789" stroke-width="0.8"/>
+    <circle cx="70" cy="64" r="1.6" fill="#8e99aa"/>
+  </g>
 </svg>
