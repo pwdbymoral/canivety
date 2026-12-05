@@ -1,0 +1,14 @@
+# Canivety
+
+> Free software (GPL-3.0) with small, modular utilities for the Linux desktop, built with Python 3, GTK 4 and libadwaita. No account, no background service. Tested on Nobara Linux 44 (KDE Plasma, Wayland); other distributions are untested. The Flatpak is experimental.
+
+## Pages
+- [English](https://canivety.forjacorp.com/): overview, modules and FAQ
+- [Português (Brasil)](https://canivety.forjacorp.com/pt-br/): mesma página em português
+
+## Project
+- [Source code](https://github.com/pwdbymoral/canivety): GitHub repository and README
+- [Releases](https://github.com/pwdbymoral/canivety/releases/latest)
+
+## Author
+- [Vinícius Varjão](https://vinimvarjao.forjacorp.com/en): website, bio and contact

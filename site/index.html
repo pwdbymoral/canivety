@@ -1,38 +1,28 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f4f5ef">
-  <title>Canivety — ferramentas modulares para Linux</title>
-  <meta name="description" content="Canivety reúne utilitários Linux em módulos GTK4 e libadwaita. Software livre, sem conta e sem serviço em segundo plano.">
+  <title>Canivety — modular utilities for the Linux desktop</title>
+  <meta name="description" content="Canivety brings small Linux utilities together in a GTK 4 and libadwaita app. Free software, no account and no background service.">
+  <meta name="author" content="Vinícius Varjão">
   <link rel="canonical" href="https://canivety.forjacorp.com/">
+  <link rel="alternate" hreflang="en" href="https://canivety.forjacorp.com/">
+  <link rel="alternate" hreflang="pt-BR" href="https://canivety.forjacorp.com/pt-br/">
   <link rel="alternate" hreflang="x-default" href="https://canivety.forjacorp.com/">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Canivety">
   <meta property="og:url" content="https://canivety.forjacorp.com/">
-  <meta property="og:title" content="Canivety — ferramentas modulares para Linux">
-  <meta property="og:description" content="Utilitários de desktop em módulos GTK4/libadwaita, com transparência sobre requisitos e limites.">
-  <meta property="og:locale" content="pt_BR">
-  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="Canivety — modular utilities for the Linux desktop">
+  <meta property="og:description" content="Canivety brings small Linux utilities together in a GTK 4 and libadwaita app. Free software, no account and no background service.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="pt_BR">
   <meta name="twitter:card" content="summary">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Canivety",
-    "applicationCategory": "UtilitiesApplication",
-    "operatingSystem": "Linux",
-    "description": "Aplicativo livre de desktop e linha de comando para Linux, com utilitários modulares construídos em Python 3, GTK 4 e libadwaita.",
-    "url": "https://canivety.forjacorp.com/",
-    "downloadUrl": "https://github.com/pwdbymoral/canivety/releases/latest",
-    "codeRepository": "https://github.com/pwdbymoral/canivety",
-    "license": "https://www.gnu.org/licenses/gpl-3.0.html",
-    "inLanguage": ["pt-BR", "en"],
-    "softwareRequirements": "Python 3, GTK 4, libadwaita e ligações PyGObject; requisitos adicionais variam por módulo.",
-    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
-  }
-  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Canivety", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Linux", "description": "Canivety brings small Linux utilities together in a GTK 4 and libadwaita app. Free software, no account and no background service.", "url": "https://canivety.forjacorp.com/", "inLanguage": "en", "downloadUrl": "https://github.com/pwdbymoral/canivety/releases/latest", "codeRepository": "https://github.com/pwdbymoral/canivety", "license": "https://www.gnu.org/licenses/gpl-3.0.html", "isAccessibleForFree": true, "softwareRequirements": "Python 3, GTK 4, libadwaita, PyGObject", "author": {"@type": "Person", "name": "Vinícius Varjão", "url": "https://vinimvarjao.forjacorp.com/", "sameAs": ["https://github.com/pwdbymoral", "https://www.linkedin.com/in/vinimvarjao/"]}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "Does Canivety run on Windows or macOS?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a Linux application, built with GTK 4 and libadwaita and integrated with tools from the Linux ecosystem."}}, {"@type": "Question", "name": "Do I have to enable every module?", "acceptedAnswer": {"@type": "Answer", "text": "No. All modules start switched off. Enable the ones you want; only enabled modules appear in the sidebar."}}, {"@type": "Question", "name": "Does Canivety collect data or require an account?", "acceptedAnswer": {"@type": "Answer", "text": "It requires no account and does not run as a background service. The project does not advertise any collection service; read the source to verify each module’s behaviour."}}, {"@type": "Question", "name": "What do I need to install?", "acceptedAnswer": {"@type": "Answer", "text": "Python 3, GTK 4 and libadwaita with PyGObject bindings. Each module may depend on system tools such as adb, BlueZ, NetworkManager or PipeWire; the app lists the requirements on each page."}}, {"@type": "Question", "name": "Is the Flatpak stable, and is it on Flathub?", "acceptedAnswer": {"@type": "Answer", "text": "The Flatpak is experimental, not on Flathub and does not update itself. Some modules run host programs through flatpak-spawn --host, which in practice removes the sandbox isolation. Read the README caveats before installing."}}, {"@type": "Question", "name": "Does Canivety work on Wayland?", "acceptedAnswer": {"@type": "Answer", "text": "The window is a regular GTK 4 app and does not rely on X11-only tools. It was tested on Nobara Linux 44 with KDE Plasma and Wayland; other setups have not all been verified."}}, {"@type": "Question", "name": "How can I contribute a module?", "acceptedAnswer": {"@type": "Answer", "text": "Modules are Python files in modulos/. Read the “Create your module” guide in the README and open a discussion or pull request on GitHub."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Canivety", "item": "https://canivety.forjacorp.com/"}]}</script>
   <style>
     :root {
       color-scheme: light dark;
@@ -114,7 +104,7 @@
     .principles { display:grid; grid-template-columns:repeat(3,1fr); gap:36px; }
     .principle { border-top:2px solid var(--green); padding-top:16px; }
     .principle h3 { margin-bottom:8px; font:500 1.35rem var(--serif); }
-    .principle p { margin:0; max-width:300px; color:var(--muted); line-height:1.6; font-size:.94rem; }
+    .principle p { margin:0; max-width:36ch; color:var(--muted); line-height:1.6; font-size:.94rem; }
     .faq { max-width:790px; }
     .faq details { border-top:1px solid var(--line); }
     .faq details:last-child { border-bottom:1px solid var(--line); }
@@ -160,89 +150,55 @@
       .english { padding-top:52px; }
     }
     @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
-  </style>
+  
+    code { font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:.9em; background:var(--panel); padding:1px 5px; border-radius:4px; }
+    .by { margin:0; }
+</style>
 </head>
 <body>
-  <a class="skip" href="#conteudo">Pular para o conteúdo / Skip to content</a>
+  <a class="skip" href="#conteudo">Skip to content</a>
   <header class="shell topbar">
-    <a class="identity" href="#inicio" aria-label="Canivety — início"><span class="brand-mark" aria-hidden="true">C</span>Canivety</a>
-    <nav class="top-links" aria-label="Navegação principal">
-      <a href="#modulos">Módulos</a>
-      <a href="#faq">Perguntas</a>
-      <a class="language" href="#en" lang="en" hreflang="en">English</a>
-    </nav>
+    <a class="identity" href="#inicio" aria-label="Canivety, home"><span class="brand-mark" aria-hidden="true">C</span>Canivety</a>
+    <nav class="top-links" aria-label="Main navigation"><a href="#modules">Modules</a><a href="#faq">FAQ</a><a class="language" href="/pt-br/" lang="pt-BR" hreflang="pt-BR">Português</a></nav>
   </header>
   <main id="conteudo" class="shell">
     <section class="hero" id="inicio" aria-labelledby="titulo">
       <div>
-        <h1 id="titulo">Ferramentas úteis. Cada uma no seu lugar.</h1>
-        <p class="hero-copy">Canivety reúne pequenos utilitários para Linux numa janela <strong>GTK&nbsp;4 e libadwaita</strong>. Ative só os módulos que fazem sentido para você — sem conta, sem dependências de pip e sem serviço em segundo plano.</p>
-        <div class="actions">
-          <a class="button" href="https://github.com/pwdbymoral/canivety/releases/latest">Ver releases</a>
-          <a class="button secondary" href="https://github.com/pwdbymoral/canivety">Explorar o código</a>
-        </div>
-        <p class="quiet-fact"><strong>GPL-3.0</strong> · Python 3 · Interface em português e inglês</p>
+        <h1 id="titulo">Useful tools. Each in its place.</h1>
+        <p class="hero-copy">Canivety brings small Linux utilities into one <strong>GTK&nbsp;4 and libadwaita</strong> window. Enable only the modules you need — no account, no pip dependencies and no background service.</p>
+        <div class="actions"><a class="button" href="https://github.com/pwdbymoral/canivety/releases/latest">Browse releases</a><a class="button secondary" href="https://github.com/pwdbymoral/canivety">Explore the source</a></div>
+        <p class="quiet-fact"><strong>GPL-3.0</strong> · Python 3 · Interface in Portuguese and English</p>
       </div>
-      <div class="window" role="img" aria-label="Ilustração de uma janela GTK do Canivety com módulos opcionais na barra lateral e painel de utilitários">
+      <div class="window" role="img" aria-label="Illustration of the Canivety GTK window with optional modules in the sidebar and a utilities panel">
         <div class="window-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="window-title">Canivety</span></div>
         <div class="mock">
-          <div class="sidebar"><span class="side-label">MÓDULOS</span><div class="side-item active"><span class="glyph">⌂</span> Início</div><div class="side-item"><span class="glyph">◉</span> Bluetooth</div><div class="side-item"><span class="glyph">▧</span> Backup</div><div class="side-item"><span class="glyph">⌁</span> DNS</div><div class="side-item"><span class="glyph">◖</span> Volume</div></div>
-          <div class="mock-content"><h2>Olá, Linux.</h2><p>Pequenas ferramentas para tarefas do dia a dia.</p><div class="mock-module"><span>Webcam do celular<small>Use Android com OBS via USB</small></span><i class="switch" aria-hidden="true"></i></div><div class="mock-module"><span>Bluetooth<small>Apelidos para seus aparelhos</small></span><i class="switch" aria-hidden="true"></i></div></div>
+          <div class="sidebar"><span class="side-label">MODULES</span><div class="side-item active"><span class="glyph">⌂</span> Home</div><div class="side-item"><span class="glyph">◉</span> Bluetooth</div><div class="side-item"><span class="glyph">▧</span> Backup</div><div class="side-item"><span class="glyph">⌁</span> DNS</div><div class="side-item"><span class="glyph">◖</span> Volume</div></div>
+          <div class="mock-content"><h2>Hello, Linux.</h2><p>Small tools for everyday tasks.</p><div class="mock-module"><span>Phone webcam<small>Use Android with OBS over USB</small></span><i class="switch" aria-hidden="true"></i></div><div class="mock-module"><span>Bluetooth<small>Nicknames for your devices</small></span><i class="switch" aria-hidden="true"></i></div></div>
         </div>
       </div>
     </section>
-    <section class="section" id="modulos" aria-labelledby="modulos-titulo">
-      <div class="section-heading"><h2 id="modulos-titulo">Um conjunto de módulos, não uma caixa-preta.</h2><p>Cada ferramenta é independente e informa o que precisa para funcionar. Os módulos começam desligados; ferramentas avançadas e experimentais são identificadas como tal.</p></div>
-      <div class="modules">
-        <article class="module"><span class="glyph" aria-hidden="true">◉</span><h3>Webcam do celular</h3><p>Use um Android como webcam USB no OBS, sem Wi-Fi. Requer `adb` e IP Webcam.</p></article>
-        <article class="module experimental"><span class="glyph" aria-hidden="true">▣</span><h3>Câmera virtual · experimental</h3><p>Exponha a câmera como dispositivo comum com `v4l2loopback` e `ffmpeg`.</p></article>
-        <article class="module"><span class="glyph" aria-hidden="true">⌁</span><h3>Bluetooth</h3><p>Dê apelidos locais a aparelhos pareados e conecte ou desconecte.</p></article>
-        <article class="module"><span class="glyph" aria-hidden="true">▧</span><h3>Backup</h3><p>Exporte ajustes do KDE Plasma ou GNOME para restaurar depois.</p></article>
-        <article class="module"><span class="glyph" aria-hidden="true">◌</span><h3>DNS · avançado</h3><p>Altere o DNS de redes salvas via NetworkManager.</p></article>
-        <article class="module"><span class="glyph" aria-hidden="true">◒</span><h3>Energia · avançado</h3><p>Ajuste comportamento da tampa, tela e suspensão no KDE ou GNOME.</p></article>
-        <article class="module"><span class="glyph" aria-hidden="true">◖</span><h3>Volume · avançado</h3><p>Controle a saída atual e habilite volume até 150% com PipeWire.</p></article>
-        <article class="module"><span class="glyph" aria-hidden="true">⌘</span><h3>Wolf</h3><p>Painel para Wolf e GPU NVIDIA; exige ferramentas externas.</p></article>
-      </div>
-      <p class="note">Os requisitos variam por módulo. O app avisa quando falta um programa. A disponibilidade do Wolf e alguns módulos pode variar conforme a instalação; veja os detalhes no repositório.</p>
+    <section class="section" id="modules" aria-labelledby="mod-t">
+      <div class="section-heading"><h2 id="mod-t">A set of modules, not a black box.</h2><p>Each tool is independent and tells you what it needs to run. Modules start switched off; advanced and experimental tools are labelled as such.</p></div>
+      <div class="modules"><article class="module"><span class="glyph" aria-hidden="true">◉</span><h3>Phone webcam</h3><p>Use an Android phone as a USB webcam in OBS, no Wi-Fi. Requires <code>adb</code> and IP Webcam.</p></article><article class="module experimental"><span class="glyph" aria-hidden="true">▣</span><h3>Virtual camera · experimental</h3><p>Expose the camera as a regular device with <code>v4l2loopback</code> and <code>ffmpeg</code>.</p></article><article class="module"><span class="glyph" aria-hidden="true">⌁</span><h3>Bluetooth</h3><p>Give paired devices local nicknames and connect or disconnect them.</p></article><article class="module"><span class="glyph" aria-hidden="true">▧</span><h3>Backup</h3><p>Export KDE Plasma or GNOME settings so you can restore them later.</p></article><article class="module"><span class="glyph" aria-hidden="true">◌</span><h3>DNS · advanced</h3><p>Change DNS for saved networks through NetworkManager.</p></article><article class="module"><span class="glyph" aria-hidden="true">◒</span><h3>Power · advanced</h3><p>Adjust lid, screen and suspend behaviour on KDE or GNOME.</p></article><article class="module"><span class="glyph" aria-hidden="true">◖</span><h3>Volume · advanced</h3><p>Control the current output and allow volume up to 150% with PipeWire.</p></article><article class="module"><span class="glyph" aria-hidden="true">⌘</span><h3>Wolf</h3><p>Panel for Wolf and NVIDIA GPUs; needs external tools.</p></article></div>
+      <p class="note">Requirements vary by module and the app warns you when a program is missing. Availability of Wolf and some modules may depend on your install; see the repository for details.</p>
     </section>
-    <section class="section" aria-labelledby="abordagem-titulo">
-      <div class="section-heading"><h2 id="abordagem-titulo">Pequeno por escolha.</h2><p>O Canivety é um projeto de comunidade para o desktop Linux. Não é uma plataforma nem um serviço: é software local, aberto para uso, inspeção e contribuição.</p></div>
-      <div class="principles">
-        <article class="principle"><h3>Só o que você liga</h3><p>Habilite os módulos que usa. O restante não ocupa espaço na navegação.</p></article>
-        <article class="principle"><h3>Sem conta ou daemon</h3><p>Não há conta para criar nem serviço do Canivety rodando em segundo plano após fechar o app.</p></article>
-        <article class="principle"><h3>Limites à vista</h3><p>O projeto informa o que foi testado, o que é experimental e onde faltam testes.</p></article>
-      </div>
-      <p class="note">Testado em Nobara Linux 44 com KDE Plasma e Wayland. Outras distribuições com GTK 4.12+ e libadwaita 1.4+ podem funcionar, mas não foram testadas. O comportamento com leitor de tela Orca ainda não foi verificado.</p>
+    <section class="section" aria-labelledby="ap-t">
+      <div class="section-heading"><h2 id="ap-t">Small on purpose.</h2><p>Canivety is a community project for the Linux desktop. It is not a platform or a service: it is local software, open for use, inspection and contribution.</p></div>
+      <div class="principles"><article class="principle"><h3>Only what you switch on</h3><p>Enable the modules you use. The rest stays out of the navigation.</p></article><article class="principle"><h3>No account, no daemon</h3><p>There is no account to create and no Canivety service running after you close the app.</p></article><article class="principle"><h3>Limits in plain sight</h3><p>The project states what was tested, what is experimental and where tests are missing.</p></article></div>
+      <p class="note">Tested on Nobara Linux 44 with KDE Plasma and Wayland. Other distributions with GTK 4.12+ and libadwaita 1.4+ may work but are untested. Behaviour with the Orca screen reader has not been verified.</p>
     </section>
-    <section class="section" id="faq" aria-labelledby="faq-titulo">
-      <div class="section-heading"><h2 id="faq-titulo">Perguntas frequentes</h2><p>Respostas diretas sobre compatibilidade, privacidade e como começar.</p></div>
-      <div class="faq">
-        <details><summary>O Canivety é para Windows ou macOS?</summary><p>Não. É um aplicativo para Linux, construído com GTK 4 e libadwaita e integrado a ferramentas do ecossistema Linux.</p></details>
-        <details><summary>Preciso ativar todos os módulos?</summary><p>Não. Todos começam desligados. Ative os que quiser; só os módulos ligados aparecem na barra lateral.</p></details>
-        <details><summary>O Canivety coleta dados ou exige conta?</summary><p>Não exige conta e não funciona como serviço em segundo plano. O projeto não anuncia um serviço de coleta; consulte o código-fonte para verificar o comportamento de cada módulo.</p></details>
-        <details><summary>O que preciso instalar?</summary><p>Python 3, GTK 4 e libadwaita com ligações PyGObject. Cada módulo pode depender de ferramentas do sistema, como `adb`, BlueZ, NetworkManager ou PipeWire; o app informa os requisitos em cada página.</p></details>
-        <details><summary>O Flatpak é estável e está no Flathub?</summary><p>O Flatpak é experimental, não está no Flathub e não atualiza sozinho. Alguns módulos executam programas do host via `flatpak-spawn --host`, o que na prática desfaz o isolamento do sandbox. Leia as ressalvas no README antes de instalar.</p></details>
-        <details><summary>O Canivety funciona no Wayland?</summary><p>A janela é um app GTK 4 comum e não depende de ferramentas exclusivas do X11. Foi testado no Nobara Linux 44 com KDE Plasma e Wayland; outras configurações não foram todas verificadas.</p></details>
-        <details><summary>Como posso contribuir com um módulo?</summary><p>Módulos são arquivos Python em `modulos/`. Consulte o guia “Crie seu módulo” no README e abra uma discussão ou pull request no GitHub.</p></details>
-      </div>
+    <section class="section" id="faq" aria-labelledby="faq-t">
+      <div class="section-heading"><h2 id="faq-t">Frequently asked questions</h2><p>Direct answers about compatibility, privacy and getting started.</p></div>
+      <div class="faq"><details><summary>Does Canivety run on Windows or macOS?</summary><p>No. It is a Linux application, built with GTK 4 and libadwaita and integrated with tools from the Linux ecosystem.</p></details><details><summary>Do I have to enable every module?</summary><p>No. All modules start switched off. Enable the ones you want; only enabled modules appear in the sidebar.</p></details><details><summary>Does Canivety collect data or require an account?</summary><p>It requires no account and does not run as a background service. The project does not advertise any collection service; read the source to verify each module’s behaviour.</p></details><details><summary>What do I need to install?</summary><p>Python 3, GTK 4 and libadwaita with PyGObject bindings. Each module may depend on system tools such as <code>adb</code>, BlueZ, NetworkManager or PipeWire; the app lists the requirements on each page.</p></details><details><summary>Is the Flatpak stable, and is it on Flathub?</summary><p>The Flatpak is experimental, not on Flathub and does not update itself. Some modules run host programs through <code>flatpak-spawn --host</code>, which in practice removes the sandbox isolation. Read the README caveats before installing.</p></details><details><summary>Does Canivety work on Wayland?</summary><p>The window is a regular GTK 4 app and does not rely on X11-only tools. It was tested on Nobara Linux 44 with KDE Plasma and Wayland; other setups have not all been verified.</p></details><details><summary>How can I contribute a module?</summary><p>Modules are Python files in <code>modulos/</code>. Read the “Create your module” guide in the README and open a discussion or pull request on GitHub.</p></details></div>
     </section>
-    <section class="section" aria-labelledby="comunidade-titulo">
-      <div class="community"><div><h2 id="comunidade-titulo">Feito para Linux. Aberto para contribuição.</h2><p>Leia o código, reporte um problema ou proponha um módulo. O projeto é GPL-3.0 e evolui com contribuições da comunidade.</p></div><div class="actions"><a class="button" href="https://github.com/pwdbymoral/canivety">GitHub do Canivety</a></div></div>
-    </section>
-    <section class="section english" id="en" lang="en" aria-labelledby="english-title">
-      <div class="section-heading"><h2 id="english-title">Small utilities for your Linux desktop.</h2><p>Canivety brings everyday tools together in a GTK 4 and libadwaita window. Enable only the modules you need. No account, no pip dependencies, and no background service.</p></div>
-      <div class="actions"><a class="button" href="https://github.com/pwdbymoral/canivety/releases/latest">Browse releases</a><a class="button secondary" href="https://github.com/pwdbymoral/canivety">Explore the source</a></div>
-      <p class="note">Free software under GPL-3.0. Built with Python 3, GTK 4 and libadwaita. Tested on Nobara Linux 44 (KDE Plasma, Wayland); other supported-looking distributions are untested. The Flatpak is experimental, not on Flathub, and its host-command permissions effectively remove sandbox isolation. Some modules are advanced or experimental. See the project README for verified details and known limits.</p>
-      <div class="faq" aria-label="Canivety FAQ in English">
-        <details><summary>Does Canivety run on Windows or macOS?</summary><p>No. It is a Linux desktop application.</p></details>
-        <details><summary>Does it require an account or run in the background?</summary><p>No account is required, and no Canivety background service remains running after the application is closed.</p></details>
-        <details><summary>Is every module tested on every distribution?</summary><p>No. The project lists its tested environment and explicitly marks the Flatpak and virtual camera as experimental. See the README for current test coverage.</p></details>
-      </div>
+    <section class="section" aria-labelledby="com-t">
+      <div class="community"><div><h2 id="com-t">Made for Linux. Open to contribution.</h2><p>Read the code, report an issue or propose a module. The project is GPL-3.0 and grows with community contributions.</p></div><div class="actions"><a class="button" href="https://github.com/pwdbymoral/canivety">Canivety on GitHub</a></div></div>
     </section>
   </main>
   <footer class="shell">
-    <span>Canivety · software livre para Linux · GPL-3.0</span>
-    <nav aria-label="Links do projeto"><a href="https://github.com/pwdbymoral/canivety">GitHub</a><a href="https://github.com/pwdbymoral/canivety/releases/latest">Releases</a><a href="https://forjacorp.com/bio">Forja Corp</a></nav>
+    <span>Canivety · free software for Linux · GPL-3.0</span>
+    <p class="by">Made by Vinícius Varjão: <a href="https://vinimvarjao.forjacorp.com/en">Website</a> · <a href="https://vinimvarjao.forjacorp.com/en/bio">Bio and contact</a></p>
+    <nav aria-label="Project links"><a href="https://github.com/pwdbymoral/canivety">GitHub</a><a href="https://github.com/pwdbymoral/canivety/releases/latest">Releases</a></nav>
   </footer>
 </body>
 </html>
