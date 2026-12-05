@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4f5ef">
+  <title>Canivety — ferramentas modulares para Linux</title>
+  <meta name="description" content="Canivety reúne utilitários Linux em módulos GTK4 e libadwaita. Software livre, sem conta e sem serviço em segundo plano.">
+  <link rel="canonical" href="https://canivety.forjacorp.com/">
+  <link rel="alternate" hreflang="x-default" href="https://canivety.forjacorp.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://canivety.forjacorp.com/">
+  <meta property="og:title" content="Canivety — ferramentas modulares para Linux">
+  <meta property="og:description" content="Utilitários de desktop em módulos GTK4/libadwaita, com transparência sobre requisitos e limites.">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Canivety",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Linux",
+    "description": "Aplicativo livre de desktop e linha de comando para Linux, com utilitários modulares construídos em Python 3, GTK 4 e libadwaita.",
+    "url": "https://canivety.forjacorp.com/",
+    "downloadUrl": "https://github.com/pwdbymoral/canivety/releases/latest",
+    "codeRepository": "https://github.com/pwdbymoral/canivety",
+    "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+    "inLanguage": ["pt-BR", "en"],
+    "softwareRequirements": "Python 3, GTK 4, libadwaita e ligações PyGObject; requisitos adicionais variam por módulo.",
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+  }
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --paper: #f4f5ef;
+      --ink: #1c2822;
+      --muted: #52635a;
+      --line: #cbd4cc;
+      --green: #236b48;
+      --green-dark: #174831;
+      --mint: #dcebe0;
+      --panel: #e9eee8;
+      --focus: #b35522;
+      --serif: Georgia, 'Times New Roman', serif;
+      --sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      font-family: var(--sans);
+      background: var(--paper);
+      color: var(--ink);
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper:#17211b; --ink:#e5eee7; --muted:#b4c4b8; --line:#425349; --green:#9bd2aa; --green-dark:#c0e6c8; --mint:#263c2e; --panel:#202e25; --focus:#ffc28f; }
+      .brand-mark { background:var(--mint); }
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--paper); }
+    a { color:var(--green-dark); text-decoration-thickness:.08em; text-underline-offset:.18em; }
+    a:hover { text-decoration-thickness:.13em; }
+    a:focus-visible, summary:focus-visible { outline:3px solid var(--focus); outline-offset:4px; border-radius:2px; }
+    .shell { width:min(1120px, calc(100% - 48px)); margin:auto; }
+    .topbar { display:flex; align-items:center; justify-content:space-between; min-height:78px; border-bottom:1px solid var(--line); }
+    .identity { display:inline-flex; gap:11px; align-items:center; color:var(--ink); text-decoration:none; font-size:1.08rem; font-weight:730; letter-spacing:-.035em; }
+    .brand-mark { display:grid; place-items:center; width:36px; height:36px; border-radius:11px 11px 11px 3px; background:#dcebe0; color:#174831; font-family:var(--serif); font-size:1.25rem; font-weight:bold; }
+    .top-links { display:flex; gap:24px; align-items:center; font-size:.91rem; }
+    .top-links a { color:var(--ink); }
+    .top-links .language { border:1px solid var(--line); border-radius:999px; padding:8px 13px; text-decoration:none; }
+    main { overflow:hidden; }
+    .hero { display:grid; grid-template-columns:1.03fr .97fr; gap:52px; align-items:center; padding:88px 0 78px; }
+    h1,h2,h3,p { margin-top:0; }
+    h1 { max-width:650px; margin-bottom:23px; font:500 clamp(3.15rem, 7.1vw, 6rem)/.99 var(--serif); letter-spacing:-.055em; }
+    .hero-copy { max-width:510px; color:var(--muted); font-size:1.14rem; line-height:1.65; }
+    .hero-copy strong { color:var(--ink); font-weight:650; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:29px; }
+    .button { display:inline-flex; align-items:center; min-height:47px; padding:0 18px; border:1px solid var(--green); border-radius:7px; color:white; background:var(--green); font-weight:650; text-decoration:none; }
+    .button:hover { background:var(--green-dark); }
+    .button.secondary { color:var(--ink); background:transparent; border-color:var(--line); }
+    .button.secondary:hover { background:var(--panel); }
+    .quiet-fact { margin-top:22px; color:var(--muted); font-size:.88rem; }
+    .quiet-fact strong { color:var(--ink); }
+    .window { background:var(--panel); border:1px solid var(--line); border-radius:13px; overflow:hidden; box-shadow:0 20px 55px #14241a1c; transform:rotate(1deg); }
+    .window-bar { display:flex; align-items:center; gap:8px; min-height:45px; padding:0 15px; border-bottom:1px solid var(--line); color:var(--muted); font-size:.78rem; }
+    .dot { width:9px; height:9px; border-radius:50%; background:#91a398; }
+    .window-title { margin:auto; padding-right:26px; }
+    .mock { min-height:311px; display:grid; grid-template-columns:119px 1fr; }
+    .sidebar { padding:15px 10px; border-right:1px solid var(--line); }
+    .side-label { display:block; margin:6px 9px 13px; color:var(--muted); font-size:.7rem; }
+    .side-item { display:flex; align-items:center; gap:9px; padding:9px 8px; margin:3px 0; border-radius:6px; color:var(--muted); font-size:.77rem; }
+    .side-item.active { color:var(--ink); background:var(--mint); font-weight:650; }
+    .glyph { width:15px; text-align:center; color:var(--green-dark); font-size:1rem; }
+    .mock-content { padding:28px 24px; }
+    .mock-content h2 { margin-bottom:7px; font:500 1.8rem/1.1 var(--serif); }
+    .mock-content > p { margin-bottom:20px; color:var(--muted); font-size:.78rem; }
+    .mock-module { display:flex; justify-content:space-between; align-items:center; gap:14px; padding:12px 0; border-top:1px solid var(--line); font-size:.78rem; }
+    .mock-module small { display:block; margin-top:4px; color:var(--muted); font-size:.68rem; }
+    .switch { position:relative; flex:none; width:31px; height:18px; border-radius:99px; background:var(--green); }
+    .switch::after { content:''; position:absolute; right:2px; top:2px; width:14px; height:14px; border-radius:50%; background:white; }
+    .section { padding:67px 0; border-top:1px solid var(--line); }
+    .section-heading { display:grid; grid-template-columns:.78fr 1.22fr; gap:50px; align-items:end; margin-bottom:34px; }
+    h2 { margin-bottom:0; font:500 clamp(2.25rem,4.5vw,3.8rem)/1.03 var(--serif); letter-spacing:-.045em; }
+    .section-heading p { max-width:480px; margin-bottom:2px; color:var(--muted); line-height:1.65; }
+    .modules { display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--line); border-left:1px solid var(--line); }
+    .module { min-height:163px; padding:20px 19px; border-right:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .module .glyph { display:block; margin-bottom:20px; font-size:1.15rem; }
+    .module h3 { margin-bottom:6px; font-size:.98rem; font-weight:680; }
+    .module p { margin-bottom:0; color:var(--muted); font-size:.83rem; line-height:1.5; }
+    .module.experimental { background:var(--mint); }
+    .note { margin-top:15px; color:var(--muted); font-size:.86rem; line-height:1.6; }
+    .principles { display:grid; grid-template-columns:repeat(3,1fr); gap:36px; }
+    .principle { border-top:2px solid var(--green); padding-top:16px; }
+    .principle h3 { margin-bottom:8px; font:500 1.35rem var(--serif); }
+    .principle p { margin:0; max-width:300px; color:var(--muted); line-height:1.6; font-size:.94rem; }
+    .faq { max-width:790px; }
+    .faq details { border-top:1px solid var(--line); }
+    .faq details:last-child { border-bottom:1px solid var(--line); }
+    .faq summary { padding:19px 32px 19px 0; cursor:pointer; list-style:none; font-weight:640; position:relative; }
+    .faq summary::-webkit-details-marker { display:none; }
+    .faq summary::after { content:'+'; position:absolute; right:2px; font-size:1.3rem; color:var(--green-dark); }
+    .faq details[open] summary::after { content:'−'; }
+    .faq details p { max-width:700px; padding:0 22px 18px 0; margin:0; color:var(--muted); line-height:1.65; }
+    .community { display:grid; grid-template-columns:1fr auto; gap:32px; align-items:center; padding:35px; background:var(--mint); border-radius:10px; }
+    .community h2 { max-width:590px; font-size:clamp(2rem,4vw,3rem); }
+    .community p { max-width:550px; margin:13px 0 0; color:var(--muted); line-height:1.6; }
+    footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:18px; padding:26px 0 34px; border-top:1px solid var(--line); color:var(--muted); font-size:.86rem; }
+    footer nav { display:flex; flex-wrap:wrap; gap:20px; }
+    footer a { color:var(--ink); }
+    .english { padding-top:70px; }
+    .english .section-heading { margin-bottom:0; }
+    .skip { position:absolute; top:-60px; left:16px; z-index:5; padding:10px 14px; background:var(--paper); color:var(--ink); }
+    .skip:focus { top:12px; }
+    @media(max-width:850px) {
+      .hero { grid-template-columns:1fr; gap:42px; padding:66px 0; }
+      .window { width:min(100%,580px); justify-self:center; }
+      .modules { grid-template-columns:repeat(2,1fr); }
+      .section-heading { grid-template-columns:1fr; gap:18px; }
+    }
+    @media(max-width:560px) {
+      .shell { width:calc(100% - 34px); }
+      .topbar { min-height:68px; }
+      .top-links { gap:14px; font-size:.83rem; }
+      .top-links a:first-child { display:none; }
+      .hero { padding:54px 0 58px; }
+      h1 { font-size:clamp(3rem,15vw,4.3rem); }
+      .hero-copy { font-size:1.03rem; }
+      .mock { grid-template-columns:95px 1fr; min-height:280px; }
+      .sidebar { padding:12px 6px; }
+      .side-item { gap:5px; padding:8px 5px; font-size:.69rem; }
+      .mock-content { padding:22px 14px; }
+      .mock-content h2 { font-size:1.5rem; }
+      .section { padding:52px 0; }
+      .modules { grid-template-columns:1fr 1fr; }
+      .module { min-height:158px; padding:16px 12px; }
+      .principles { grid-template-columns:1fr; gap:23px; }
+      .community { grid-template-columns:1fr; padding:25px 21px; }
+      .english { padding-top:52px; }
+    }
+    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo / Skip to content</a>
+  <header class="shell topbar">
+    <a class="identity" href="#inicio" aria-label="Canivety — início"><span class="brand-mark" aria-hidden="true">C</span>Canivety</a>
+    <nav class="top-links" aria-label="Navegação principal">
+      <a href="#modulos">Módulos</a>
+      <a href="#faq">Perguntas</a>
+      <a class="language" href="#en" lang="en" hreflang="en">English</a>
+    </nav>
+  </header>
+  <main id="conteudo" class="shell">
+    <section class="hero" id="inicio" aria-labelledby="titulo">
+      <div>
+        <h1 id="titulo">Ferramentas úteis. Cada uma no seu lugar.</h1>
+        <p class="hero-copy">Canivety reúne pequenos utilitários para Linux numa janela <strong>GTK&nbsp;4 e libadwaita</strong>. Ative só os módulos que fazem sentido para você — sem conta, sem dependências de pip e sem serviço em segundo plano.</p>
+        <div class="actions">
+          <a class="button" href="https://github.com/pwdbymoral/canivety/releases/latest">Ver releases</a>
+          <a class="button secondary" href="https://github.com/pwdbymoral/canivety">Explorar o código</a>
+        </div>
+        <p class="quiet-fact"><strong>GPL-3.0</strong> · Python 3 · Interface em português e inglês</p>
+      </div>
+      <div class="window" role="img" aria-label="Ilustração de uma janela GTK do Canivety com módulos opcionais na barra lateral e painel de utilitários">
+        <div class="window-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="window-title">Canivety</span></div>
+        <div class="mock">
+          <div class="sidebar"><span class="side-label">MÓDULOS</span><div class="side-item active"><span class="glyph">⌂</span> Início</div><div class="side-item"><span class="glyph">◉</span> Bluetooth</div><div class="side-item"><span class="glyph">▧</span> Backup</div><div class="side-item"><span class="glyph">⌁</span> DNS</div><div class="side-item"><span class="glyph">◖</span> Volume</div></div>
+          <div class="mock-content"><h2>Olá, Linux.</h2><p>Pequenas ferramentas para tarefas do dia a dia.</p><div class="mock-module"><span>Webcam do celular<small>Use Android com OBS via USB</small></span><i class="switch" aria-hidden="true"></i></div><div class="mock-module"><span>Bluetooth<small>Apelidos para seus aparelhos</small></span><i class="switch" aria-hidden="true"></i></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="modulos" aria-labelledby="modulos-titulo">
+      <div class="section-heading"><h2 id="modulos-titulo">Um conjunto de módulos, não uma caixa-preta.</h2><p>Cada ferramenta é independente e informa o que precisa para funcionar. Os módulos começam desligados; ferramentas avançadas e experimentais são identificadas como tal.</p></div>
+      <div class="modules">
+        <article class="module"><span class="glyph" aria-hidden="true">◉</span><h3>Webcam do celular</h3><p>Use um Android como webcam USB no OBS, sem Wi-Fi. Requer `adb` e IP Webcam.</p></article>
+        <article class="module experimental"><span class="glyph" aria-hidden="true">▣</span><h3>Câmera virtual · experimental</h3><p>Exponha a câmera como dispositivo comum com `v4l2loopback` e `ffmpeg`.</p></article>
+        <article class="module"><span class="glyph" aria-hidden="true">⌁</span><h3>Bluetooth</h3><p>Dê apelidos locais a aparelhos pareados e conecte ou desconecte.</p></article>
+        <article class="module"><span class="glyph" aria-hidden="true">▧</span><h3>Backup</h3><p>Exporte ajustes do KDE Plasma ou GNOME para restaurar depois.</p></article>
+        <article class="module"><span class="glyph" aria-hidden="true">◌</span><h3>DNS · avançado</h3><p>Altere o DNS de redes salvas via NetworkManager.</p></article>
+        <article class="module"><span class="glyph" aria-hidden="true">◒</span><h3>Energia · avançado</h3><p>Ajuste comportamento da tampa, tela e suspensão no KDE ou GNOME.</p></article>
+        <article class="module"><span class="glyph" aria-hidden="true">◖</span><h3>Volume · avançado</h3><p>Controle a saída atual e habilite volume até 150% com PipeWire.</p></article>
+        <article class="module"><span class="glyph" aria-hidden="true">⌘</span><h3>Wolf</h3><p>Painel para Wolf e GPU NVIDIA; exige ferramentas externas.</p></article>
+      </div>
+      <p class="note">Os requisitos variam por módulo. O app avisa quando falta um programa. A disponibilidade do Wolf e alguns módulos pode variar conforme a instalação; veja os detalhes no repositório.</p>
+    </section>
+    <section class="section" aria-labelledby="abordagem-titulo">
+      <div class="section-heading"><h2 id="abordagem-titulo">Pequeno por escolha.</h2><p>O Canivety é um projeto de comunidade para o desktop Linux. Não é uma plataforma nem um serviço: é software local, aberto para uso, inspeção e contribuição.</p></div>
+      <div class="principles">
+        <article class="principle"><h3>Só o que você liga</h3><p>Habilite os módulos que usa. O restante não ocupa espaço na navegação.</p></article>
+        <article class="principle"><h3>Sem conta ou daemon</h3><p>Não há conta para criar nem serviço do Canivety rodando em segundo plano após fechar o app.</p></article>
+        <article class="principle"><h3>Limites à vista</h3><p>O projeto informa o que foi testado, o que é experimental e onde faltam testes.</p></article>
+      </div>
+      <p class="note">Testado em Nobara Linux 44 com KDE Plasma e Wayland. Outras distribuições com GTK 4.12+ e libadwaita 1.4+ podem funcionar, mas não foram testadas. O comportamento com leitor de tela Orca ainda não foi verificado.</p>
+    </section>
+    <section class="section" id="faq" aria-labelledby="faq-titulo">
+      <div class="section-heading"><h2 id="faq-titulo">Perguntas frequentes</h2><p>Respostas diretas sobre compatibilidade, privacidade e como começar.</p></div>
+      <div class="faq">
+        <details><summary>O Canivety é para Windows ou macOS?</summary><p>Não. É um aplicativo para Linux, construído com GTK 4 e libadwaita e integrado a ferramentas do ecossistema Linux.</p></details>
+        <details><summary>Preciso ativar todos os módulos?</summary><p>Não. Todos começam desligados. Ative os que quiser; só os módulos ligados aparecem na barra lateral.</p></details>
+        <details><summary>O Canivety coleta dados ou exige conta?</summary><p>Não exige conta e não funciona como serviço em segundo plano. O projeto não anuncia um serviço de coleta; consulte o código-fonte para verificar o comportamento de cada módulo.</p></details>
+        <details><summary>O que preciso instalar?</summary><p>Python 3, GTK 4 e libadwaita com ligações PyGObject. Cada módulo pode depender de ferramentas do sistema, como `adb`, BlueZ, NetworkManager ou PipeWire; o app informa os requisitos em cada página.</p></details>
+        <details><summary>O Flatpak é estável e está no Flathub?</summary><p>O Flatpak é experimental, não está no Flathub e não atualiza sozinho. Alguns módulos executam programas do host via `flatpak-spawn --host`, o que na prática desfaz o isolamento do sandbox. Leia as ressalvas no README antes de instalar.</p></details>
+        <details><summary>O Canivety funciona no Wayland?</summary><p>A janela é um app GTK 4 comum e não depende de ferramentas exclusivas do X11. Foi testado no Nobara Linux 44 com KDE Plasma e Wayland; outras configurações não foram todas verificadas.</p></details>
+        <details><summary>Como posso contribuir com um módulo?</summary><p>Módulos são arquivos Python em `modulos/`. Consulte o guia “Crie seu módulo” no README e abra uma discussão ou pull request no GitHub.</p></details>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="comunidade-titulo">
+      <div class="community"><div><h2 id="comunidade-titulo">Feito para Linux. Aberto para contribuição.</h2><p>Leia o código, reporte um problema ou proponha um módulo. O projeto é GPL-3.0 e evolui com contribuições da comunidade.</p></div><div class="actions"><a class="button" href="https://github.com/pwdbymoral/canivety">GitHub do Canivety</a></div></div>
+    </section>
+    <section class="section english" id="en" lang="en" aria-labelledby="english-title">
+      <div class="section-heading"><h2 id="english-title">Small utilities for your Linux desktop.</h2><p>Canivety brings everyday tools together in a GTK 4 and libadwaita window. Enable only the modules you need. No account, no pip dependencies, and no background service.</p></div>
+      <div class="actions"><a class="button" href="https://github.com/pwdbymoral/canivety/releases/latest">Browse releases</a><a class="button secondary" href="https://github.com/pwdbymoral/canivety">Explore the source</a></div>
+      <p class="note">Free software under GPL-3.0. Built with Python 3, GTK 4 and libadwaita. Tested on Nobara Linux 44 (KDE Plasma, Wayland); other supported-looking distributions are untested. The Flatpak is experimental, not on Flathub, and its host-command permissions effectively remove sandbox isolation. Some modules are advanced or experimental. See the project README for verified details and known limits.</p>
+      <div class="faq" aria-label="Canivety FAQ in English">
+        <details><summary>Does Canivety run on Windows or macOS?</summary><p>No. It is a Linux desktop application.</p></details>
+        <details><summary>Does it require an account or run in the background?</summary><p>No account is required, and no Canivety background service remains running after the application is closed.</p></details>
+        <details><summary>Is every module tested on every distribution?</summary><p>No. The project lists its tested environment and explicitly marks the Flatpak and virtual camera as experimental. See the README for current test coverage.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="shell">
+    <span>Canivety · software livre para Linux · GPL-3.0</span>
+    <nav aria-label="Links do projeto"><a href="https://github.com/pwdbymoral/canivety">GitHub</a><a href="https://github.com/pwdbymoral/canivety/releases/latest">Releases</a><a href="https://forjacorp.com/bio">Forja Corp</a></nav>
+  </footer>
+</body>
+</html>
