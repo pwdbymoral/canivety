@@ -309,8 +309,8 @@ def janela(mods):
         def sobre(self):
             campos = dict(application_name="Canivety", application_icon="local.moralzin.Canivety", version=VERSAO,
                           developer_name="moralzin", license_type=Gtk.License.GPL_3_0,
-                          website="https://github.com/pwdbymoral/canivety",
-                          issue_url="https://github.com/pwdbymoral/canivety/issues",
+                          website="https://github.com/vinimvarjao/canivety",
+                          issue_url="https://github.com/vinimvarjao/canivety/issues",
                           comments=_("Caixa de ferramentas modular para Linux."))
             if hasattr(Adw, "AboutDialog"):
                 Adw.AboutDialog(**campos).present(self)

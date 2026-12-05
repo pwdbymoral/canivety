@@ -13,8 +13,8 @@
   <provides>
     <binary>canivety</binary>
   </provides>
-  <url type="homepage">https://github.com/pwdbymoral/canivety</url>
-  <url type="bugtracker">https://github.com/pwdbymoral/canivety/issues</url>
+  <url type="homepage">https://github.com/vinimvarjao/canivety</url>
+  <url type="bugtracker">https://github.com/vinimvarjao/canivety/issues</url>
   <categories>
     <category>Utility</category>
     <category>GTK</category>

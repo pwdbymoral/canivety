@@ -51,7 +51,7 @@ jobs:
           Para os módulos mexerem no sistema, ele roda os comandos no host (`flatpak-spawn --host`), o que desfaz o sandbox;
           o módulo Wolf não aparece nele.
 
-          Detalhes e o que foi testado: [README](https://github.com/pwdbymoral/canivety#install).
+          Detalhes e o que foi testado: [README](https://github.com/vinimvarjao/canivety#install).
           EOF
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
             gh release upload "$GITHUB_REF_NAME" canivety.tar.gz canivety.flatpak --clobber

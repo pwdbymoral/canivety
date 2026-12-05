@@ -40,11 +40,11 @@ More modules are welcome: a module is one Python file (see [Write your own modul
 
 ## Install
 
-From the [Releases](https://github.com/pwdbymoral/canivety/releases/latest) page (each version ships both files):
+From the [Releases](https://github.com/vinimvarjao/canivety/releases/latest) page (each version ships both files):
 download `canivety.tar.gz`, extract it and run `./install.sh`, or install the Flatpak (see below). From source:
 
 ```bash
-git clone https://github.com/pwdbymoral/canivety.git
+git clone https://github.com/vinimvarjao/canivety.git
 cd canivety
 ./install.sh
 ```
@@ -54,7 +54,7 @@ and icon for GNOME/KDE and a `canivety` command. `PREFIX=/some/dir ./install.sh`
 `./install.sh --desinstalar` removes everything it added. If GTK4/libadwaita for Python is missing it prints the
 install command for your distribution. To run without installing: `python3 canivety.py`.
 
-**Flatpak (experimental).** Download `canivety.flatpak` from the [latest release](https://github.com/pwdbymoral/canivety/releases/latest/download/canivety.flatpak)
+**Flatpak (experimental).** Download `canivety.flatpak` from the [latest release](https://github.com/vinimvarjao/canivety/releases/latest/download/canivety.flatpak)
 and run `flatpak install --user canivety.flatpak`; it does not update itself, so download it again for each version. The
 manifest lives in [`flatpak/`](flatpak/local.moralzin.Canivety.yml). Inside the sandbox
 the modules run system programs (`nmcli`, `gsettings`, `wpctl`, `adb`...) on the host through `flatpak-spawn --host`,
