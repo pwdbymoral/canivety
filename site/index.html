@@ -19,7 +19,12 @@
   <meta property="og:description" content="Canivety brings small Linux utilities together in a GTK 4 and libadwaita app. Free software, no account and no background service.">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="pt_BR">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://canivety.forjacorp.com/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Canivety: modular utilities for the Linux desktop, GTK 4 and libadwaita">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://canivety.forjacorp.com/og.png">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Canivety", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Linux", "description": "Canivety brings small Linux utilities together in a GTK 4 and libadwaita app. Free software, no account and no background service.", "url": "https://canivety.forjacorp.com/", "inLanguage": "en", "downloadUrl": "https://github.com/pwdbymoral/canivety/releases/latest", "codeRepository": "https://github.com/pwdbymoral/canivety", "license": "https://www.gnu.org/licenses/gpl-3.0.html", "isAccessibleForFree": true, "softwareRequirements": "Python 3, GTK 4, libadwaita, PyGObject", "author": {"@type": "Person", "name": "Vinícius Varjão", "url": "https://vinimvarjao.forjacorp.com/", "sameAs": ["https://github.com/pwdbymoral", "https://www.linkedin.com/in/vinimvarjao/"]}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "Does Canivety run on Windows or macOS?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a Linux application, built with GTK 4 and libadwaita and integrated with tools from the Linux ecosystem."}}, {"@type": "Question", "name": "Do I have to enable every module?", "acceptedAnswer": {"@type": "Answer", "text": "No. All modules start switched off. Enable the ones you want; only enabled modules appear in the sidebar."}}, {"@type": "Question", "name": "Does Canivety collect data or require an account?", "acceptedAnswer": {"@type": "Answer", "text": "It requires no account and does not run as a background service. The project does not advertise any collection service; read the source to verify each module’s behaviour."}}, {"@type": "Question", "name": "What do I need to install?", "acceptedAnswer": {"@type": "Answer", "text": "Python 3, GTK 4 and libadwaita with PyGObject bindings. Each module may depend on system tools such as adb, BlueZ, NetworkManager or PipeWire; the app lists the requirements on each page."}}, {"@type": "Question", "name": "Is the Flatpak stable, and is it on Flathub?", "acceptedAnswer": {"@type": "Answer", "text": "The Flatpak is experimental, not on Flathub and does not update itself. Some modules run host programs through flatpak-spawn --host, which in practice removes the sandbox isolation. Read the README caveats before installing."}}, {"@type": "Question", "name": "Does Canivety work on Wayland?", "acceptedAnswer": {"@type": "Answer", "text": "The window is a regular GTK 4 app and does not rely on X11-only tools. It was tested on Nobara Linux 44 with KDE Plasma and Wayland; other setups have not all been verified."}}, {"@type": "Question", "name": "How can I contribute a module?", "acceptedAnswer": {"@type": "Answer", "text": "Modules are Python files in modulos/. Read the “Create your module” guide in the README and open a discussion or pull request on GitHub."}}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Canivety", "item": "https://canivety.forjacorp.com/"}]}</script>
@@ -153,13 +158,20 @@
   
     code { font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:.9em; background:var(--panel); padding:1px 5px; border-radius:4px; }
     .by { margin:0; }
+
+    .cmd { position:relative; margin:14px 0 22px; }
+    .cmd pre { margin:0; padding:44px 18px 16px; overflow-x:auto; border:1px solid var(--line); border-radius:8px; background:var(--panel); font:0.88rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; color:var(--ink); }
+    .cmd .copy { position:absolute; top:8px; right:8px; padding:5px 11px; border:1px solid var(--line); border-radius:6px; background:transparent; color:var(--ink); font:inherit; font-size:.8rem; cursor:pointer; }
+    .install-body h3 { margin:26px 0 4px; font-size:1.05rem; }
+    .install-body p { max-width:46rem; }
+    .shot { margin:0; } .shot img { display:block; width:100%; height:auto; border-radius:12px; box-shadow:0 20px 55px #14241a2e; }
 </style>
 </head>
 <body>
   <a class="skip" href="#conteudo">Skip to content</a>
   <header class="shell topbar">
     <a class="identity" href="#inicio" aria-label="Canivety, home"><span class="brand-mark" aria-hidden="true">C</span>Canivety</a>
-    <nav class="top-links" aria-label="Main navigation"><a href="#modules">Modules</a><a href="#faq">FAQ</a><a class="language" href="/pt-br/" lang="pt-BR" hreflang="pt-BR">Português</a></nav>
+    <nav class="top-links" aria-label="Main navigation"><a href="#modules">Modules</a><a href="#install">Install</a><a href="#faq">FAQ</a><a class="language" href="/pt-br/" lang="pt-BR" hreflang="pt-BR">Português</a></nav>
   </header>
   <main id="conteudo" class="shell">
     <section class="hero" id="inicio" aria-labelledby="titulo">
@@ -169,13 +181,7 @@
         <div class="actions"><a class="button" href="https://github.com/pwdbymoral/canivety/releases/latest">Browse releases</a><a class="button secondary" href="https://github.com/pwdbymoral/canivety">Explore the source</a></div>
         <p class="quiet-fact"><strong>GPL-3.0</strong> · Python 3 · Interface in Portuguese and English</p>
       </div>
-      <div class="window" role="img" aria-label="Illustration of the Canivety GTK window with optional modules in the sidebar and a utilities panel">
-        <div class="window-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="window-title">Canivety</span></div>
-        <div class="mock">
-          <div class="sidebar"><span class="side-label">MODULES</span><div class="side-item active"><span class="glyph">⌂</span> Home</div><div class="side-item"><span class="glyph">◉</span> Bluetooth</div><div class="side-item"><span class="glyph">▧</span> Backup</div><div class="side-item"><span class="glyph">⌁</span> DNS</div><div class="side-item"><span class="glyph">◖</span> Volume</div></div>
-          <div class="mock-content"><h2>Hello, Linux.</h2><p>Small tools for everyday tasks.</p><div class="mock-module"><span>Phone webcam<small>Use Android with OBS over USB</small></span><i class="switch" aria-hidden="true"></i></div><div class="mock-module"><span>Bluetooth<small>Nicknames for your devices</small></span><i class="switch" aria-hidden="true"></i></div></div>
-        </div>
-      </div>
+      <figure class="shot"><img src="/screenshots/window-en.webp" width="930" height="730" alt="Canivety window on Linux: sidebar with modules and a Home page with Use buttons" fetchpriority="high"></figure>
     </section>
     <section class="section" id="modules" aria-labelledby="mod-t">
       <div class="section-heading"><h2 id="mod-t">A set of modules, not a black box.</h2><p>Each tool is independent and tells you what it needs to run. Modules start switched off; advanced and experimental tools are labelled as such.</p></div>
@@ -186,6 +192,20 @@
       <div class="section-heading"><h2 id="ap-t">Small on purpose.</h2><p>Canivety is a community project for the Linux desktop. It is not a platform or a service: it is local software, open for use, inspection and contribution.</p></div>
       <div class="principles"><article class="principle"><h3>Only what you switch on</h3><p>Enable the modules you use. The rest stays out of the navigation.</p></article><article class="principle"><h3>No account, no daemon</h3><p>There is no account to create and no Canivety service running after you close the app.</p></article><article class="principle"><h3>Limits in plain sight</h3><p>The project states what was tested, what is experimental and where tests are missing.</p></article></div>
       <p class="note">Tested on Nobara Linux 44 with KDE Plasma and Wayland. Other distributions with GTK 4.12+ and libadwaita 1.4+ may work but are untested. Behaviour with the Orca screen reader has not been verified.</p>
+    </section>
+    <section class="section install-body" id="install" aria-labelledby="inst-t">
+      <div class="section-heading"><h2 id="inst-t">Install</h2><p>Install for your user only: no <code>sudo</code>, default prefix <code>~/.local</code>.</p></div>
+      <h3>Before you start</h3><p>You need Python 3, GTK 4 and libadwaita with the PyGObject bindings (<code>python3-gobject</code>, <code>gtk4</code> and <code>libadwaita</code> on Fedora). Tested on Nobara 44; other distributions with GTK 4.12+ and libadwaita 1.4+ should work but are untested. If something is missing, <code>install.sh</code> prints the install command for your distribution.</p>
+      <h3>From source</h3><p>Adds a menu entry, an icon and a <code>canivety</code> command.</p>
+      <div class="cmd"><button type="button" class="copy" data-copy>Copy</button><pre><code>git clone https://github.com/pwdbymoral/canivety.git
+cd canivety
+./install.sh</code></pre></div>
+      <p>Or download <code>canivety.tar.gz</code> from the <a href="https://github.com/pwdbymoral/canivety/releases/latest">latest release</a>, extract it and run <code>./install.sh</code>.</p>
+      <h3>Try it without installing</h3>
+      <div class="cmd"><button type="button" class="copy" data-copy>Copy</button><pre><code>python3 canivety.py</code></pre></div>
+      <h3>Uninstall</h3><p>Run this from the same folder:</p>
+      <div class="cmd"><button type="button" class="copy" data-copy>Copy</button><pre><code>./install.sh --desinstalar</code></pre></div>
+      <p>A Flatpak (<code>canivety.flatpak</code>) is on the release page too. It is experimental and does not update itself.</p>
     </section>
     <section class="section" id="faq" aria-labelledby="faq-t">
       <div class="section-heading"><h2 id="faq-t">Frequently asked questions</h2><p>Direct answers about compatibility, privacy and getting started.</p></div>
@@ -200,5 +220,6 @@
     <p class="by">Made by Vinícius Varjão: <a href="https://vinimvarjao.forjacorp.com/en">Website</a> · <a href="https://vinimvarjao.forjacorp.com/en/bio">Bio and contact</a></p>
     <nav aria-label="Project links"><a href="https://github.com/pwdbymoral/canivety">GitHub</a><a href="https://github.com/pwdbymoral/canivety/releases/latest">Releases</a></nav>
   </footer>
+<script>document.addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(!b)return;var t=b.parentNode.querySelector('code').textContent,o=b.textContent;navigator.clipboard.writeText(t).then(function(){b.textContent=document.documentElement.lang==='pt-BR'?'Copiado':'Copied';setTimeout(function(){b.textContent=o},1500)})});</script>
 </body>
 </html>
