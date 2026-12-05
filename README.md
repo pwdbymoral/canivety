@@ -20,7 +20,7 @@ dependencies, no daemon, no account.
 | **Virtual camera** (`camera_virtual`, advanced) | Makes the phone camera show up as a normal webcam named "Canivety" in Meet, Zoom, Discord and browsers (v4l2loopback + ffmpeg). Experimental | `ffmpeg`, `v4l2loopback`, the Phone webcam module running |
 | **Bluetooth** (`bluetooth`) | Renames paired Bluetooth devices (headphones, controllers, speakers) with your own nicknames, and connects or disconnects them | BlueZ |
 | **Backup** (`backup`) | Exports your desktop settings (KDE Plasma or GNOME: themes, shortcuts, panels, the Flatpak app list) to one `.tar.gz` and restores it on another machine or after a reinstall. Never touches passwords or browser data | `flatpak` (optional), `dconf` (GNOME) |
-| **DNS** (`dns`, advanced) | Switches the DNS server of each saved Wi-Fi or cable network: Cloudflare, Google, Quad9 or AdGuard (blocks ads and trackers). One click back to automatic | NetworkManager (`nmcli`) |
+| **DNS** (`dns`, advanced) | Switches the DNS server of each saved Wi-Fi or cable network: Cloudflare, Google, Quad9 or AdGuard (blocks ads and trackers). One click back to automatic, or one button to set every network at once | NetworkManager (`nmcli`) |
 | **Power** (`energia`, advanced) | Picks what happens when you close the laptop lid and when the screen turns off or the computer suspends, on battery and on AC. Works on KDE Plasma and GNOME | `kwriteconfig6` (KDE) or `gsettings` (GNOME) |
 | **Volume** (`volume`, advanced) | Lets the volume go above 100% (up to 150%) on the volume keys and in the panel, on GNOME and KDE, plus a slider for the current output | PipeWire (`wpctl`) |
 | **Wolf** (`wolf`) | Opens a dashboard for the [Wolf](https://github.com/games-on-whales/wolf) game-streaming service and your NVIDIA GPU | `gjs`, Wolf, `nvidia-smi` |
@@ -141,6 +141,7 @@ python3 canivety.py backup ver FILE.tar.gz         # list what a backup holds, w
 python3 canivety.py backup restaurar FILE.tar.gz   # restore it (--sem-desktop / --sem-flatpak to skip parts)
 python3 canivety.py dns listar                     # saved networks and their DNS provider
 python3 canivety.py dns aplicar "Home" adguard     # cloudflare | google | quad9 | adguard | auto (--simular: only print)
+python3 canivety.py dns aplicar-todas cloudflare   # every saved network at once
 python3 canivety.py energia estado                 # lid, screen and suspend settings
 python3 canivety.py energia definir tampa=nada tela=10 tomada=30   # minutes; --simular only prints the commands
 python3 canivety.py volume definir 120             # set the output volume (0 to 150)

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: canivety\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 19:43-0300\n"
+"POT-Creation-Date: 2026-12-04 20:19-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,138 +17,138 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: canivety.py:40
+#: canivety.py:39
 #, python-brace-format
 msgid "módulo {n} ignorado: {e}"
 msgstr ""
 
-#: canivety.py:44
+#: canivety.py:45
 #, python-brace-format
 msgid "módulo {n} ignorado: precisa da API {a}, o Canivety entende até a 1"
 msgstr ""
 
-#: canivety.py:102
+#: canivety.py:103
 msgid "Uso: canivety.py [comando | módulo [opções]]"
 msgstr ""
 
-#: canivety.py:102
+#: canivety.py:103
 msgid "Comandos:"
 msgstr ""
 
-#: canivety.py:103
+#: canivety.py:104
 msgid "  --teste     autoteste de todos os módulos"
 msgstr ""
 
-#: canivety.py:104
+#: canivety.py:105
 msgid "  --versao    mostra a versão"
 msgstr ""
 
-#: canivety.py:105
+#: canivety.py:106
 msgid "  --help      mostra esta ajuda"
 msgstr ""
 
-#: canivety.py:105
+#: canivety.py:106
 msgid "Módulos:"
 msgstr ""
 
-#: canivety.py:107
+#: canivety.py:108
 msgid " (tem terminal)"
 msgstr ""
 
-#: canivety.py:136
+#: canivety.py:137
 msgid "Atalhos do teclado"
 msgstr ""
 
-#: canivety.py:137
+#: canivety.py:138
 msgid "Sobre o Canivety"
 msgstr ""
 
-#: canivety.py:138 canivety.py:323
+#: canivety.py:139 canivety.py:324
 msgid "Sair"
 msgstr ""
 
-#: canivety.py:140 canivety.py:141
+#: canivety.py:141 canivety.py:142
 msgid "Menu principal"
 msgstr ""
 
-#: canivety.py:152 canivety.py:254
+#: canivety.py:153 canivety.py:255
 msgid "Início"
 msgstr ""
 
-#: canivety.py:184
+#: canivety.py:185
 msgid "Bem-vindo ao Canivety"
 msgstr ""
 
-#: canivety.py:184
+#: canivety.py:185
 msgid "Escolha o que você quer fazer"
 msgstr ""
 
-#: canivety.py:189
+#: canivety.py:190
 msgid "Usar"
 msgstr ""
 
-#: canivety.py:198
+#: canivety.py:199
 msgid "Principais"
 msgstr ""
 
-#: canivety.py:198
+#: canivety.py:199
 msgid "Avançados"
 msgstr ""
 
-#: canivety.py:206 canivety.py:299
+#: canivety.py:207 canivety.py:300
 #, python-brace-format
 msgid "Falta instalar: {x}"
 msgstr ""
 
-#: canivety.py:208
+#: canivety.py:209
 msgid "Abrir"
 msgstr ""
 
-#: canivety.py:220 canivety.py:221 modulos/wolf/__init__.py:98
-#: modulos/wolf/__init__.py:99
+#: canivety.py:221 canivety.py:222 modulos/wolf/__init__.py:99
+#: modulos/wolf/__init__.py:100
 msgid "Copiar comando"
 msgstr ""
 
-#: canivety.py:254
+#: canivety.py:255
 msgid "Módulos"
 msgstr ""
 
-#: canivety.py:305
+#: canivety.py:306
 #, python-brace-format
 msgid "Erro ao abrir o módulo: {e}"
 msgstr ""
 
-#: canivety.py:313
+#: canivety.py:314
 msgid "Caixa de ferramentas modular para Linux."
 msgstr ""
 
-#: canivety.py:322
+#: canivety.py:323
 msgid "Geral"
 msgstr ""
 
-#: canivety.py:323
+#: canivety.py:324
 msgid "Abrir Módulos"
 msgstr ""
 
-#: canivety.py:324
+#: canivety.py:325
 msgid "Mostrar atalhos"
 msgstr ""
 
-#: canivety.py:325
+#: canivety.py:326
 msgid "Selecionar item da barra lateral, de 1 a 9"
 msgstr ""
 
-#: canivety.py:359 canivety.py:363 canivety.py:365
+#: canivety.py:360 canivety.py:364 canivety.py:366
 #, python-brace-format
 msgid "{n}: ok"
 msgstr ""
 
-#: canivety.py:369
+#: canivety.py:370
 #, python-brace-format
 msgid "comando desconhecido: {n}. Use --help para ver os módulos."
 msgstr ""
 
-#: canivety.py:372
+#: canivety.py:373
 #, python-brace-format
 msgid "o módulo {n} não tem comandos de terminal"
 msgstr ""
@@ -259,7 +259,7 @@ msgstr ""
 msgid "Backups do Canivety (*.tar.gz)"
 msgstr ""
 
-#: modulos/backup.py:267 modulos/backup.py:364
+#: modulos/backup.py:267 modulos/backup.py:366
 #, python-brace-format
 msgid "Backup criado em {d} ({n} itens)."
 msgstr ""
@@ -317,7 +317,7 @@ msgstr ""
 msgid "Restaurando…"
 msgstr ""
 
-#: modulos/backup.py:328 modulos/backup.py:371
+#: modulos/backup.py:328 modulos/backup.py:373
 #, python-brace-format
 msgid "Cópia do estado anterior: {p}"
 msgstr ""
@@ -491,7 +491,7 @@ msgid "sem detalhes"
 msgstr ""
 
 #: modulos/camera_virtual.py:116 modulos/webcam.py:382
-#: modulos/wolf/__init__.py:80
+#: modulos/wolf/__init__.py:81
 msgid "Preparação"
 msgstr ""
 
@@ -525,8 +525,8 @@ msgid "A câmera virtual parou. Erro: {}"
 msgstr ""
 
 #: modulos/camera_virtual.py:163 modulos/camera_virtual.py:171
-#: modulos/webcam.py:517 modulos/wolf/__init__.py:121
-#: modulos/wolf/__init__.py:122 modulos/wolf/__init__.py:123
+#: modulos/webcam.py:517 modulos/wolf/__init__.py:122
+#: modulos/wolf/__init__.py:123 modulos/wolf/__init__.py:124
 msgid "Pronto"
 msgstr ""
 
@@ -667,78 +667,100 @@ msgstr ""
 msgid "AdGuard (bloqueia anúncios)"
 msgstr ""
 
-#: modulos/dns.py:92
+#: modulos/dns.py:106
+#, python-brace-format
+msgid "DNS alterado em {n} rede(s)."
+msgstr ""
+
+#: modulos/dns.py:108
+#, python-brace-format
+msgid "Não consegui mudar: {nomes}."
+msgstr ""
+
+#: modulos/dns.py:114
 msgid "Personalizado"
 msgstr ""
 
-#: modulos/dns.py:113
+#: modulos/dns.py:130
+msgid "Mudar todas para"
+msgstr ""
+
+#: modulos/dns.py:131
+msgid "Escolher…"
+msgstr ""
+
+#: modulos/dns.py:132
+msgid "Escolher o mesmo servidor DNS para todas as redes"
+msgstr ""
+
+#: modulos/dns.py:144
 msgid "Não consegui ler as redes"
 msgstr ""
 
-#: modulos/dns.py:113
+#: modulos/dns.py:144
 #, python-brace-format
 msgid "Confira se o NetworkManager está ativo: {e}"
 msgstr ""
 
-#: modulos/dns.py:117
+#: modulos/dns.py:148
 msgid "Nenhuma rede salva"
 msgstr ""
 
-#: modulos/dns.py:117
+#: modulos/dns.py:148
 msgid "Conecte-se a uma rede Wi-Fi ou de cabo e volte aqui."
 msgstr ""
 
-#: modulos/dns.py:122
+#: modulos/dns.py:153
 msgid "Redes salvas"
 msgstr ""
 
-#: modulos/dns.py:124
-msgid ""
-"Vale por rede. Ao aplicar, a rede conectada reinicia por alguns segundos."
+#: modulos/dns.py:154 modulos/energia.py:199
+msgid "Aplicar"
 msgstr ""
 
-#: modulos/dns.py:143
+#: modulos/dns.py:156
+msgid "Aplicar o DNS escolhido nas redes alteradas"
+msgstr ""
+
+#: modulos/dns.py:168
+msgid ""
+"Escolha o DNS de cada rede e clique em Aplicar. A rede conectada reinicia "
+"por alguns segundos."
+msgstr ""
+
+#: modulos/dns.py:183
 msgid " (conectada)"
 msgstr ""
 
-#: modulos/dns.py:145
+#: modulos/dns.py:185
 #, python-brace-format
 msgid "Servidor DNS de {n}"
 msgstr ""
 
-#: modulos/dns.py:146 modulos/energia.py:199
-msgid "Aplicar"
+#: modulos/dns.py:211
+msgid "Aplicando…"
 msgstr ""
 
-#: modulos/dns.py:148
-#, python-brace-format
-msgid "Aplicar DNS em {n}"
-msgstr ""
-
-#: modulos/dns.py:161
-#, python-brace-format
-msgid "{n}: DNS agora é {d}."
-msgstr ""
-
-#: modulos/dns.py:163
-#, python-brace-format
-msgid "Não consegui mudar o DNS de {n}: {e}"
-msgstr ""
-
-#: modulos/dns.py:176
+#: modulos/dns.py:231
 #, python-brace-format
 msgid ""
-"uso: canivety dns listar | aplicar PERFIL {provedores} [--simular]\n"
+"uso: canivety dns listar | aplicar PERFIL {provedores} [--simular] | aplicar-"
+"todas {provedores} [--simular]\n"
 "  PERFIL é o nome ou o UUID da rede; \"auto\" volta ao DNS da rede."
 msgstr ""
 
-#: modulos/dns.py:194
+#: modulos/dns.py:249
 msgid "  (conectada)"
 msgstr ""
 
-#: modulos/dns.py:198
+#: modulos/dns.py:253
 #, python-brace-format
 msgid "Rede \"{n}\" não encontrada (veja: canivety dns listar)."
+msgstr ""
+
+#: modulos/dns.py:264
+#, python-brace-format
+msgid "Todas as redes já usam {d}."
 msgstr ""
 
 #: modulos/energia.py:151
@@ -924,11 +946,11 @@ msgstr ""
 msgid "Acima de 100% nas teclas e no painel: {s}"
 msgstr ""
 
-#: modulos/volume.py:152 modulos/wolf/__init__.py:174
+#: modulos/volume.py:152 modulos/wolf/__init__.py:175
 msgid "sim"
 msgstr ""
 
-#: modulos/volume.py:152 modulos/wolf/__init__.py:174
+#: modulos/volume.py:152 modulos/wolf/__init__.py:175
 msgid "não"
 msgstr ""
 
@@ -1231,79 +1253,79 @@ msgid ""
 "placa NVIDIA."
 msgstr ""
 
-#: modulos/wolf/__init__.py:51 modulos/wolf/__init__.py:81
+#: modulos/wolf/__init__.py:52 modulos/wolf/__init__.py:82
 msgid "Wolf instalado"
 msgstr ""
 
-#: modulos/wolf/__init__.py:51 modulos/wolf/__init__.py:86
+#: modulos/wolf/__init__.py:52 modulos/wolf/__init__.py:87
 msgid "Serviço wolf.service rodando"
 msgstr ""
 
-#: modulos/wolf/__init__.py:51 modulos/wolf/__init__.py:88
+#: modulos/wolf/__init__.py:52 modulos/wolf/__init__.py:89
 msgid "Helper instalado"
 msgstr ""
 
-#: modulos/wolf/__init__.py:57
+#: modulos/wolf/__init__.py:58
 msgid "cancelado ou sem permissão"
 msgstr ""
 
-#: modulos/wolf/__init__.py:82
+#: modulos/wolf/__init__.py:83
 msgid "Abrir site do Wolf"
 msgstr ""
 
-#: modulos/wolf/__init__.py:90
+#: modulos/wolf/__init__.py:91
 msgid "Instalar helper (pede sua senha)"
 msgstr ""
 
-#: modulos/wolf/__init__.py:96
+#: modulos/wolf/__init__.py:97
 msgid "Prefiro usar o terminal"
 msgstr ""
 
-#: modulos/wolf/__init__.py:110
+#: modulos/wolf/__init__.py:111
 msgid "Abrir painel Wolf"
 msgstr ""
 
-#: modulos/wolf/__init__.py:121
+#: modulos/wolf/__init__.py:122
 msgid "Falta: instale o Wolf pelo site do projeto."
 msgstr ""
 
-#: modulos/wolf/__init__.py:122
+#: modulos/wolf/__init__.py:123
 #, python-brace-format
 msgid "Falta: serviço parado (estado: {e})"
 msgstr ""
 
-#: modulos/wolf/__init__.py:123
+#: modulos/wolf/__init__.py:124
 msgid "Falta: clique em Instalar helper."
 msgstr ""
 
-#: modulos/wolf/__init__.py:127
+#: modulos/wolf/__init__.py:128
 msgid "Instale o Wolf antes de abrir o painel."
 msgstr ""
 
-#: modulos/wolf/__init__.py:133
+#: modulos/wolf/__init__.py:134
 msgid "Instalando o helper. Confirme a senha quando pedir."
 msgstr ""
 
-#: modulos/wolf/__init__.py:146
+#: modulos/wolf/__init__.py:147
 msgid "Helper instalado."
 msgstr ""
 
-#: modulos/wolf/__init__.py:148 modulos/wolf/__init__.py:181
+#: modulos/wolf/__init__.py:149 modulos/wolf/__init__.py:182
 #, python-brace-format
 msgid "Não foi possível instalar o helper: {e}"
 msgstr ""
 
-#: modulos/wolf/__init__.py:163
+#: modulos/wolf/__init__.py:164
 #, python-brace-format
 msgid "Wolf não instalado. Veja: {s}"
 msgstr ""
 
-#: modulos/wolf/__init__.py:167
+#: modulos/wolf/__init__.py:168
 #, python-brace-format
 msgid "Não foi possível abrir o painel: {e}"
 msgstr ""
 
-#: modulos/wolf/__init__.py:175
+#: modulos/wolf/__init__.py:176
 #, python-brace-format
 msgid ""
 "Wolf instalado: {w}\n"

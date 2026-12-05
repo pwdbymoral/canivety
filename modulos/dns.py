@@ -88,6 +88,28 @@ def aplicar(uuid, pid, ativo):
             raise RuntimeError(r.stderr.strip() or "nmcli")
 
 
+def aplicar_varias(mudancas):
+    """Aplica uma lista de (rede, provedor), a conectada por último (ela reconecta e a rede cai por alguns
+    segundos). Devolve (feitas, falhas) com [(rede, provedor)] e [(rede, erro)]; uma falha não impede as outras."""
+    feitas, falhas = [], []
+    for p, pid in sorted(mudancas, key=lambda m: m[0]["ativo"]):
+        try:
+            aplicar(p["uuid"], pid, p["ativo"])
+            feitas.append((p, pid))
+        except (RuntimeError, OSError, subprocess.SubprocessError) as e:
+            falhas.append((p, erro_legivel(e)))
+    return feitas, falhas
+
+
+def resumo(feitas, falhas):
+    """Frase para dizer o que aconteceu em aplicar_varias."""
+    texto = _("DNS alterado em {n} rede(s).").format(n=len(feitas)) if feitas else ""
+    if falhas:
+        texto += (" " if texto else "") + _("Não consegui mudar: {nomes}.").format(
+            nomes="; ".join(f"{p['nome']} ({erro})" for p, erro in falhas))
+    return texto
+
+
 def nome_provedor(pid):
     return PROVEDORES[pid][0] if pid in PROVEDORES else _("Personalizado")
 
@@ -103,6 +125,15 @@ def pagina():
             super().__init__()
             self.lista = Adw.PreferencesPage()
             self.grupo = None
+            self.linhas = {}  # uuid -> (rede, linha, ids), para atualizar a tela sem recarregar
+            self.botao = None
+            self.todas = Adw.ComboRow(title=_("Mudar todas para"), model=Gtk.StringList.new(
+                [_("Escolher…")] + [nome_provedor(i) for i in PROVEDORES]))
+            rotular(self.todas, _("Escolher o mesmo servidor DNS para todas as redes"))
+            self.todas.connect("notify::selected", self.escolher_todas)
+            grupo_todas = Adw.PreferencesGroup()
+            grupo_todas.add(self.todas)
+            self.lista.add(grupo_todas)
             self.add_named(self.lista, "lista")
             self.connect("map", lambda _w: self.recarregar())
 
@@ -120,6 +151,12 @@ def pagina():
             if self.grupo:
                 self.lista.remove(self.grupo)
             self.grupo = Adw.PreferencesGroup(title=_("Redes salvas"))
+            self.botao = Gtk.Button(label=_("Aplicar"), valign=Gtk.Align.CENTER, sensitive=False,
+                                    css_classes=["suggested-action"])
+            rotular(self.botao, _("Aplicar o DNS escolhido nas redes alteradas"))
+            self.botao.connect("clicked", self.gravar)
+            self.grupo.set_header_suffix(self.botao)
+            self.linhas = {}
             self.descrever()
             for p in itens:
                 self.grupo.add(self.linha(p))
@@ -128,7 +165,7 @@ def pagina():
 
         def descrever(self, aviso=""):
             self.grupo.set_description(
-                _("Vale por rede. Ao aplicar, a rede conectada reinicia por alguns segundos.")
+                _("Escolha o DNS de cada rede e clique em Aplicar. A rede conectada reinicia por alguns segundos.")
                 + ("\n\n" + aviso if aviso else ""))
 
         def mostrar_estado(self, titulo, descricao, icone):
@@ -146,43 +183,52 @@ def pagina():
             titulo = p["nome"] + (_(" (conectada)") if p["ativo"] else "")
             linha = Adw.ComboRow(title=titulo, model=modelo, selected=ids.index(p["provedor"]))
             rotular(linha, _("Servidor DNS de {n}").format(n=p["nome"]))
-            botao = Gtk.Button(label=_("Aplicar"), valign=Gtk.Align.CENTER, sensitive=False,
-                               css_classes=["suggested-action"])
-            rotular(botao, _("Aplicar DNS em {n}").format(n=p["nome"]))
-            linha.connect("notify::selected", lambda r, _p: botao.set_sensitive(
-                ids[r.get_selected()] not in (p["provedor"], "outro")))
-            botao.connect("clicked", lambda b: self.gravar(p, ids[linha.get_selected()], b))
-            linha.add_suffix(botao)
+            linha.connect("notify::selected", lambda *_a: self.atualizar_botao())
+            self.linhas[p["uuid"]] = (p, linha, ids)
             return linha
 
-        def gravar(self, p, pid, botao):
+        def pendentes(self):
+            """[(rede, provedor)] das linhas cuja escolha difere do que está gravado ("outro" é só leitura)."""
+            escolhas = [(p, ids[linha.get_selected()]) for p, linha, ids in self.linhas.values()]
+            return [(p, pid) for p, pid in escolhas if pid not in (p["provedor"], "outro")]
+
+        def atualizar_botao(self):
+            self.botao.set_sensitive(bool(self.pendentes()))
+
+        def escolher_todas(self, combo, _p):
+            n = combo.get_selected()
+            if not n:
+                return
+            pid = list(PROVEDORES)[n - 1]
+            for _p2, linha, ids in self.linhas.values():
+                if pid in ids:
+                    linha.set_selected(ids.index(pid))
+            combo.set_selected(0)  # volta ao "Escolher…" para poder escolher o mesmo de novo
+
+        def gravar(self, botao):
+            mudancas = self.pendentes()
             botao.set_sensitive(False)
+            self.descrever(_("Aplicando…"))
 
             def trabalho():
-                try:
-                    aplicar(p["uuid"], pid, p["ativo"])
-                    msg, feito = _("{n}: DNS agora é {d}.").format(n=p["nome"], d=nome_provedor(pid)), pid
-                except (RuntimeError, OSError, subprocess.SubprocessError) as e:
-                    msg = _("Não consegui mudar o DNS de {n}: {e}").format(n=p["nome"], e=erro_legivel(e))
-                    feito = None
-                GLib.idle_add(self.terminou, msg, p, feito, botao)
+                GLib.idle_add(self.terminou, *aplicar_varias(mudancas))
 
             threading.Thread(target=trabalho, daemon=True).start()
 
-        def terminou(self, msg, p, feito, botao):
-            # Não recarrega a lista: as outras linhas podem ter escolhas ainda não aplicadas.
-            if feito:
-                p["provedor"] = feito
-            else:
-                botao.set_sensitive(True)
+        def terminou(self, feitas, falhas):
+            # Não recarrega a lista: mudanças feitas enquanto aplicava continuam pendentes.
+            for p, pid in feitas:
+                p["provedor"] = pid
+            msg = resumo(feitas, falhas)
             self.descrever(msg)
+            self.atualizar_botao()  # as que falharam continuam pendentes, para tentar de novo
             anunciar(self, msg)
             return False
 
     return Pagina()
 
 
-USO = _("uso: canivety dns listar | aplicar PERFIL {provedores} [--simular]\n"
+USO = _("uso: canivety dns listar | aplicar PERFIL {provedores} [--simular] | aplicar-todas {provedores} [--simular]\n"
         "  PERFIL é o nome ou o UUID da rede; \"auto\" volta ao DNS da rede.").format(provedores="|".join(PROVEDORES))
 
 
@@ -209,6 +255,18 @@ def cli(args):
                 print(" ".join(comando_aplicar(alvo["uuid"], args[2])))
             else:
                 aplicar(alvo["uuid"], args[2], alvo["ativo"])
+        elif len(args) == 2 and args[0] == "aplicar-todas" and args[1] in PROVEDORES:
+            mudancas = [(p, args[1]) for p in listar() if p["provedor"] != args[1]]
+            if simular:
+                for p, pid in mudancas:
+                    print(" ".join(comando_aplicar(p["uuid"], pid)))
+            elif not mudancas:
+                print(_("Todas as redes já usam {d}.").format(d=nome_provedor(args[1])))
+            else:
+                feitas, falhas = aplicar_varias(mudancas)
+                print(resumo(feitas, falhas))
+                if falhas:
+                    sys.exit(1)
         else:
             _sair(USO, 2)
     except (RuntimeError, OSError, subprocess.SubprocessError) as e:
@@ -225,4 +283,25 @@ def teste():
     assert provedor_de("10.0.0.1\nyes\n\nno") == "outro"
     cmd = comando_aplicar("u1", "google")
     assert cmd[:4] == ["nmcli", "connection", "modify", "u1"] and "8.8.8.8,8.8.4.4" in cmd and "yes" in cmd
+    global aplicar
+    original, chamadas = aplicar, []
+
+    def falso(uuid, pid, ativo):
+        if uuid == "ruim":
+            raise RuntimeError("falhou")
+        chamadas.append((uuid, ativo))
+
+    aplicar = falso
+    try:
+        redes = [{"uuid": "a", "nome": "A", "provedor": "auto", "ativo": True},
+                 {"uuid": "b", "nome": "B", "provedor": "cloudflare", "ativo": False},
+                 {"uuid": "ruim", "nome": "R", "provedor": "google", "ativo": False},
+                 {"uuid": "c", "nome": "C", "provedor": "outro", "ativo": False}]
+        feitas, falhas = aplicar_varias([(redes[0], "google"), (redes[2], "adguard"), (redes[3], "cloudflare")])
+        assert [(p["uuid"], pid) for p, pid in feitas] == [("c", "cloudflare"), ("a", "google")], feitas  # conectada por último
+        assert chamadas == [("c", False), ("a", True)] and [p["uuid"] for p, _e in falhas] == ["ruim"]
+        assert "R (falhou)" in resumo(feitas, falhas)
+        assert aplicar_varias([]) == ([], [])
+    finally:
+        aplicar = original
     assert comando_aplicar("u1", "auto")[5:7] == ["", "ipv4.ignore-auto-dns"] and "no" in comando_aplicar("u1", "auto")

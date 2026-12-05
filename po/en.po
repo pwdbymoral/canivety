@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: canivety\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 19:43-0300\n"
+"POT-Creation-Date: 2026-12-04 20:19-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: moralzin\n"
 "Language-Team: English\n"
@@ -14,138 +14,138 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: canivety.py:40
+#: canivety.py:39
 #, python-brace-format
 msgid "módulo {n} ignorado: {e}"
 msgstr "module {n} skipped: {e}"
 
-#: canivety.py:44
+#: canivety.py:45
 #, python-brace-format
 msgid "módulo {n} ignorado: precisa da API {a}, o Canivety entende até a 1"
 msgstr "module {n} skipped: it needs API {a}, Canivety supports up to 1"
 
-#: canivety.py:102
+#: canivety.py:103
 msgid "Uso: canivety.py [comando | módulo [opções]]"
 msgstr "Usage: canivety.py [command | module [options]]"
 
-#: canivety.py:102
+#: canivety.py:103
 msgid "Comandos:"
 msgstr "Commands:"
 
-#: canivety.py:103
+#: canivety.py:104
 msgid "  --teste     autoteste de todos os módulos"
 msgstr "  --teste     self-test of all modules"
 
-#: canivety.py:104
+#: canivety.py:105
 msgid "  --versao    mostra a versão"
 msgstr "  --versao    show the version"
 
-#: canivety.py:105
+#: canivety.py:106
 msgid "  --help      mostra esta ajuda"
 msgstr "  --help      show this help"
 
-#: canivety.py:105
+#: canivety.py:106
 msgid "Módulos:"
 msgstr "Modules:"
 
-#: canivety.py:107
+#: canivety.py:108
 msgid " (tem terminal)"
 msgstr " (has terminal commands)"
 
-#: canivety.py:136
+#: canivety.py:137
 msgid "Atalhos do teclado"
 msgstr "Keyboard shortcuts"
 
-#: canivety.py:137
+#: canivety.py:138
 msgid "Sobre o Canivety"
 msgstr "About Canivety"
 
-#: canivety.py:138 canivety.py:323
+#: canivety.py:139 canivety.py:324
 msgid "Sair"
 msgstr "Quit"
 
-#: canivety.py:140 canivety.py:141
+#: canivety.py:141 canivety.py:142
 msgid "Menu principal"
 msgstr "Main menu"
 
-#: canivety.py:152 canivety.py:254
+#: canivety.py:153 canivety.py:255
 msgid "Início"
 msgstr "Home"
 
-#: canivety.py:184
+#: canivety.py:185
 msgid "Bem-vindo ao Canivety"
 msgstr "Welcome to Canivety"
 
-#: canivety.py:184
+#: canivety.py:185
 msgid "Escolha o que você quer fazer"
 msgstr "Pick what you want to do"
 
-#: canivety.py:189
+#: canivety.py:190
 msgid "Usar"
 msgstr "Use"
 
-#: canivety.py:198
+#: canivety.py:199
 msgid "Principais"
 msgstr "Main"
 
-#: canivety.py:198
+#: canivety.py:199
 msgid "Avançados"
 msgstr "Advanced"
 
-#: canivety.py:206 canivety.py:299
+#: canivety.py:207 canivety.py:300
 #, python-brace-format
 msgid "Falta instalar: {x}"
 msgstr "Missing: {x}"
 
-#: canivety.py:208
+#: canivety.py:209
 msgid "Abrir"
 msgstr "Open"
 
-#: canivety.py:220 canivety.py:221 modulos/wolf/__init__.py:98
-#: modulos/wolf/__init__.py:99
+#: canivety.py:221 canivety.py:222 modulos/wolf/__init__.py:99
+#: modulos/wolf/__init__.py:100
 msgid "Copiar comando"
 msgstr "Copy command"
 
-#: canivety.py:254
+#: canivety.py:255
 msgid "Módulos"
 msgstr "Modules"
 
-#: canivety.py:305
+#: canivety.py:306
 #, python-brace-format
 msgid "Erro ao abrir o módulo: {e}"
 msgstr "Could not open the module: {e}"
 
-#: canivety.py:313
+#: canivety.py:314
 msgid "Caixa de ferramentas modular para Linux."
 msgstr "Modular toolbox for Linux."
 
-#: canivety.py:322
+#: canivety.py:323
 msgid "Geral"
 msgstr "General"
 
-#: canivety.py:323
+#: canivety.py:324
 msgid "Abrir Módulos"
 msgstr "Open Modules"
 
-#: canivety.py:324
+#: canivety.py:325
 msgid "Mostrar atalhos"
 msgstr "Show shortcuts"
 
-#: canivety.py:325
+#: canivety.py:326
 msgid "Selecionar item da barra lateral, de 1 a 9"
 msgstr "Select a sidebar item, 1 to 9"
 
-#: canivety.py:359 canivety.py:363 canivety.py:365
+#: canivety.py:360 canivety.py:364 canivety.py:366
 #, python-brace-format
 msgid "{n}: ok"
 msgstr "{n}: ok"
 
-#: canivety.py:369
+#: canivety.py:370
 #, python-brace-format
 msgid "comando desconhecido: {n}. Use --help para ver os módulos."
 msgstr "unknown command: {n}. Use --help to list the modules."
 
-#: canivety.py:372
+#: canivety.py:373
 #, python-brace-format
 msgid "o módulo {n} não tem comandos de terminal"
 msgstr "module {n} has no terminal commands"
@@ -215,7 +215,9 @@ msgstr "Desktop settings"
 
 #: modulos/backup.py:215
 #, python-brace-format
-msgid "Arquivos do KDE encontrados: {n}; mais as configurações do GNOME, se existirem"
+msgid ""
+"Arquivos do KDE encontrados: {n}; mais as configurações do GNOME, se "
+"existirem"
 msgstr "KDE files found: {n}; plus the GNOME settings, if any"
 
 #: modulos/backup.py:217
@@ -254,7 +256,7 @@ msgstr "Choose a backup…"
 msgid "Backups do Canivety (*.tar.gz)"
 msgstr "Canivety backups (*.tar.gz)"
 
-#: modulos/backup.py:267 modulos/backup.py:364
+#: modulos/backup.py:267 modulos/backup.py:366
 #, python-brace-format
 msgid "Backup criado em {d} ({n} itens)."
 msgstr "Backup created at {d} ({n} items)."
@@ -295,8 +297,12 @@ msgstr "Restore this backup?"
 
 #: modulos/backup.py:310
 #, python-brace-format
-msgid "Seus ajustes atuais serão substituídos. Antes, uma cópia deles vai para {p}. Saia da sessão e entre de novo para tudo valer."
-msgstr "Your current settings will be replaced. First, a copy of them goes to {p}. Log out and back in for everything to take effect."
+msgid ""
+"Seus ajustes atuais serão substituídos. Antes, uma cópia deles vai para {p}. "
+"Saia da sessão e entre de novo para tudo valer."
+msgstr ""
+"Your current settings will be replaced. First, a copy of them goes to {p}. "
+"Log out and back in for everything to take effect."
 
 #: modulos/backup.py:312 modulos/webcam.py:433
 msgid "Cancelar"
@@ -310,7 +316,7 @@ msgstr "Restore"
 msgid "Restaurando…"
 msgstr "Restoring…"
 
-#: modulos/backup.py:328 modulos/backup.py:371
+#: modulos/backup.py:328 modulos/backup.py:373
 #, python-brace-format
 msgid "Cópia do estado anterior: {p}"
 msgstr "Copy of the previous state: {p}"
@@ -337,16 +343,24 @@ msgid "Aparelhos pareados"
 msgstr "Paired devices"
 
 #: modulos/bluetooth.py:96
-msgid "O apelido vale só neste computador; o aparelho continua se anunciando com o nome original."
-msgstr "The nickname only applies on this computer; the device keeps advertising its original name."
+msgid ""
+"O apelido vale só neste computador; o aparelho continua se anunciando com o "
+"nome original."
+msgstr ""
+"The nickname only applies on this computer; the device keeps advertising its "
+"original name."
 
 #: modulos/bluetooth.py:105 modulos/bluetooth.py:108
 msgid "Bluetooth indisponível"
 msgstr "Bluetooth unavailable"
 
 #: modulos/bluetooth.py:106
-msgid "O serviço Bluetooth do sistema não respondeu. Confira se o Bluetooth está instalado e ativo."
-msgstr "The system Bluetooth service did not respond. Check that Bluetooth is installed and running."
+msgid ""
+"O serviço Bluetooth do sistema não respondeu. Confira se o Bluetooth está "
+"instalado e ativo."
+msgstr ""
+"The system Bluetooth service did not respond. Check that Bluetooth is "
+"installed and running."
 
 #: modulos/bluetooth.py:109
 msgid "Nenhum adaptador Bluetooth foi encontrado neste computador."
@@ -462,10 +476,12 @@ msgstr "Could not rename {n}: {e}"
 
 #: modulos/bluetooth.py:208
 msgid ""
-"uso: canivety bluetooth listar [--json] | apelido MAC \"nome\" | conectar MAC | desconectar MAC\n"
+"uso: canivety bluetooth listar [--json] | apelido MAC \"nome\" | conectar "
+"MAC | desconectar MAC\n"
 "  (nome vazio volta ao nome original)"
 msgstr ""
-"usage: canivety bluetooth listar [--json] | apelido MAC \"name\" | conectar MAC | desconectar MAC\n"
+"usage: canivety bluetooth listar [--json] | apelido MAC \"name\" | conectar "
+"MAC | desconectar MAC\n"
 "  (an empty name restores the original name)"
 
 #: modulos/bluetooth.py:221
@@ -483,7 +499,7 @@ msgid "sem detalhes"
 msgstr "no details"
 
 #: modulos/camera_virtual.py:116 modulos/webcam.py:382
-#: modulos/wolf/__init__.py:80
+#: modulos/wolf/__init__.py:81
 msgid "Preparação"
 msgstr "Setup"
 
@@ -496,16 +512,24 @@ msgid "Webcam do celular ligada"
 msgstr "Phone webcam is on"
 
 #: modulos/camera_virtual.py:128
-msgid "Isso é feito uma vez e some ao reiniciar o computador. Para carregar sozinho, configure o sistema: o módulo em /etc/modules-load.d/ e as opções em /etc/modprobe.d/. O Canivety não escreve esses arquivos."
-msgstr "This is done once and goes away when the computer restarts. To load it automatically, configure the system: the module in /etc/modules-load.d/ and the options in /etc/modprobe.d/. Canivety does not write those files."
+msgid ""
+"Isso é feito uma vez e some ao reiniciar o computador. Para carregar "
+"sozinho, configure o sistema: o módulo em /etc/modules-load.d/ e as opções "
+"em /etc/modprobe.d/. O Canivety não escreve esses arquivos."
+msgstr ""
+"This is done once and goes away when the computer restarts. To load it "
+"automatically, configure the system: the module in /etc/modules-load.d/ and "
+"the options in /etc/modprobe.d/. Canivety does not write those files."
 
 #: modulos/camera_virtual.py:131
 msgid "Ativar câmera virtual no sistema"
 msgstr "Enable the virtual camera in the system"
 
 #: modulos/camera_virtual.py:140
-msgid "Depois, escolha a câmera 'Canivety' no Meet, Zoom, Discord ou no navegador."
-msgstr "Then pick the 'Canivety' camera in Meet, Zoom, Discord or your browser."
+msgid ""
+"Depois, escolha a câmera 'Canivety' no Meet, Zoom, Discord ou no navegador."
+msgstr ""
+"Then pick the 'Canivety' camera in Meet, Zoom, Discord or your browser."
 
 #: modulos/camera_virtual.py:159
 #, python-brace-format
@@ -513,8 +537,8 @@ msgid "A câmera virtual parou. Erro: {}"
 msgstr "The virtual camera stopped. Error: {}"
 
 #: modulos/camera_virtual.py:163 modulos/camera_virtual.py:171
-#: modulos/webcam.py:517 modulos/wolf/__init__.py:121
-#: modulos/wolf/__init__.py:122 modulos/wolf/__init__.py:123
+#: modulos/webcam.py:517 modulos/wolf/__init__.py:122
+#: modulos/wolf/__init__.py:123 modulos/wolf/__init__.py:124
 msgid "Pronto"
 msgstr "Ready"
 
@@ -552,8 +576,11 @@ msgid "Ative a câmera virtual no sistema primeiro."
 msgstr "Enable the virtual camera in the system first."
 
 #: modulos/camera_virtual.py:183 modulos/camera_virtual.py:252
-msgid "A Webcam do celular não está respondendo. Ligue o módulo 'Webcam do celular' primeiro."
-msgstr "The phone webcam is not responding. Turn on the 'Phone webcam' module first."
+msgid ""
+"A Webcam do celular não está respondendo. Ligue o módulo 'Webcam do celular' "
+"primeiro."
+msgstr ""
+"The phone webcam is not responding. Turn on the 'Phone webcam' module first."
 
 #: modulos/camera_virtual.py:187
 msgid "Câmera virtual ligada. Escolha 'Canivety' no seu programa de vídeo."
@@ -573,8 +600,12 @@ msgid "Câmera virtual ativada. Ela some ao reiniciar o computador."
 msgstr "Virtual camera enabled. It goes away when the computer restarts."
 
 #: modulos/camera_virtual.py:208
-msgid "O módulo carregou, mas a câmera Canivety não apareceu. Tente de novo ou reinicie."
-msgstr "The module loaded, but the Canivety camera did not show up. Try again or restart."
+msgid ""
+"O módulo carregou, mas a câmera Canivety não apareceu. Tente de novo ou "
+"reinicie."
+msgstr ""
+"The module loaded, but the Canivety camera did not show up. Try again or "
+"restart."
 
 #: modulos/camera_virtual.py:210
 msgid "A autorização não foi concedida. A câmera virtual continua desativada."
@@ -585,20 +616,31 @@ msgid "Não consegui pedir a autorização ou a espera demorou demais."
 msgstr "Could not ask for authorization, or the wait took too long."
 
 #: modulos/camera_virtual.py:214
-msgid "O módulo v4l2loopback não está instalado. Instale-o pelo gerenciador de pacotes da sua distribuição (ex.: no Fedora/Nobara: pacote akmod-v4l2loopback; no Debian/Ubuntu: v4l2loopback-dkms)."
-msgstr "The v4l2loopback module is not installed. Install it with your distribution's package manager (e.g. on Fedora/Nobara: akmod-v4l2loopback; on Debian/Ubuntu: v4l2loopback-dkms)."
+msgid ""
+"O módulo v4l2loopback não está instalado. Instale-o pelo gerenciador de "
+"pacotes da sua distribuição (ex.: no Fedora/Nobara: pacote akmod-"
+"v4l2loopback; no Debian/Ubuntu: v4l2loopback-dkms)."
+msgstr ""
+"The v4l2loopback module is not installed. Install it with your "
+"distribution's package manager (e.g. on Fedora/Nobara: akmod-v4l2loopback; "
+"on Debian/Ubuntu: v4l2loopback-dkms)."
 
 #: modulos/camera_virtual.py:231
 msgid ""
 "uso: canivety camera_virtual status | ligar | desligar | --help\n"
-"  status    mostra se a câmera 'Canivety' e a Webcam do celular estão prontas\n"
+"  status    mostra se a câmera 'Canivety' e a Webcam do celular estão "
+"prontas\n"
 "  ligar     liga a câmera virtual neste terminal (Ctrl+C desliga)\n"
-"  desligar  só funciona no terminal onde ela foi ligada, ou pelo botão da janela"
+"  desligar  só funciona no terminal onde ela foi ligada, ou pelo botão da "
+"janela"
 msgstr ""
 "usage: canivety camera_virtual status | ligar | desligar | --help\n"
-"  status    shows whether the 'Canivety' camera and the phone webcam are ready\n"
-"  ligar     turns the virtual camera on in this terminal (Ctrl+C turns it off)\n"
-"  desligar  only works in the terminal where it was turned on, or with the window button"
+"  status    shows whether the 'Canivety' camera and the phone webcam are "
+"ready\n"
+"  ligar     turns the virtual camera on in this terminal (Ctrl+C turns it "
+"off)\n"
+"  desligar  only works in the terminal where it was turned on, or with the "
+"window button"
 
 #: modulos/camera_virtual.py:244
 #, python-brace-format
@@ -637,8 +679,12 @@ msgid "O ffmpeg parou: {}"
 msgstr "ffmpeg stopped: {}"
 
 #: modulos/camera_virtual.py:268
-msgid "Não dá para desligar daqui. Use Ctrl+C no terminal onde ligou, ou o botão na janela do Canivety."
-msgstr "It cannot be turned off from here. Use Ctrl+C in the terminal where you started it, or the button in the Canivety window."
+msgid ""
+"Não dá para desligar daqui. Use Ctrl+C no terminal onde ligou, ou o botão na "
+"janela do Canivety."
+msgstr ""
+"It cannot be turned off from here. Use Ctrl+C in the terminal where you "
+"started it, or the button in the Canivety window."
 
 #: modulos/dns.py:16
 msgid "Automático (o da rede)"
@@ -648,84 +694,113 @@ msgstr "Automatic (the network's)"
 msgid "AdGuard (bloqueia anúncios)"
 msgstr "AdGuard (blocks ads)"
 
-#: modulos/dns.py:92
+#: modulos/dns.py:106
+#, python-brace-format
+msgid "DNS alterado em {n} rede(s)."
+msgstr "DNS changed on {n} network(s)."
+
+#: modulos/dns.py:108
+#, python-brace-format
+msgid "Não consegui mudar: {nomes}."
+msgstr "I could not change: {nomes}."
+
+#: modulos/dns.py:114
 msgid "Personalizado"
 msgstr "Custom"
 
-#: modulos/dns.py:113
+#: modulos/dns.py:130
+msgid "Mudar todas para"
+msgstr "Set all networks to"
+
+#: modulos/dns.py:131
+msgid "Escolher…"
+msgstr "Choose…"
+
+#: modulos/dns.py:132
+msgid "Escolher o mesmo servidor DNS para todas as redes"
+msgstr "Pick the same DNS server for all networks"
+
+#: modulos/dns.py:144
 msgid "Não consegui ler as redes"
 msgstr "I could not read the networks"
 
-#: modulos/dns.py:113
+#: modulos/dns.py:144
 #, python-brace-format
 msgid "Confira se o NetworkManager está ativo: {e}"
 msgstr "Check that NetworkManager is running: {e}"
 
-#: modulos/dns.py:117
+#: modulos/dns.py:148
 msgid "Nenhuma rede salva"
 msgstr "No saved networks"
 
-#: modulos/dns.py:117
+#: modulos/dns.py:148
 msgid "Conecte-se a uma rede Wi-Fi ou de cabo e volte aqui."
 msgstr "Connect to a Wi-Fi or wired network and come back."
 
-#: modulos/dns.py:122
+#: modulos/dns.py:153
 msgid "Redes salvas"
 msgstr "Saved networks"
 
-#: modulos/dns.py:124
-msgid "Vale por rede. Ao aplicar, a rede conectada reinicia por alguns segundos."
-msgstr "It applies per network. When you apply it, the connected network restarts for a few seconds."
+#: modulos/dns.py:154 modulos/energia.py:199
+msgid "Aplicar"
+msgstr "Apply"
 
-#: modulos/dns.py:143
+#: modulos/dns.py:156
+msgid "Aplicar o DNS escolhido nas redes alteradas"
+msgstr "Apply the chosen DNS to the changed networks"
+
+#: modulos/dns.py:168
+msgid ""
+"Escolha o DNS de cada rede e clique em Aplicar. A rede conectada reinicia "
+"por alguns segundos."
+msgstr "Pick the DNS for each network, then click Apply. The connected network restarts for a few seconds."
+
+#: modulos/dns.py:183
 msgid " (conectada)"
 msgstr " (connected)"
 
-#: modulos/dns.py:145
+#: modulos/dns.py:185
 #, python-brace-format
 msgid "Servidor DNS de {n}"
 msgstr "DNS server of {n}"
 
-#: modulos/dns.py:146 modulos/energia.py:199
-msgid "Aplicar"
-msgstr "Apply"
+#: modulos/dns.py:211
+msgid "Aplicando…"
+msgstr "Applying…"
 
-#: modulos/dns.py:148
-#, python-brace-format
-msgid "Aplicar DNS em {n}"
-msgstr "Apply DNS to {n}"
-
-#: modulos/dns.py:161
-#, python-brace-format
-msgid "{n}: DNS agora é {d}."
-msgstr "{n}: DNS is now {d}."
-
-#: modulos/dns.py:163
-#, python-brace-format
-msgid "Não consegui mudar o DNS de {n}: {e}"
-msgstr "I could not change the DNS of {n}: {e}"
-
-#: modulos/dns.py:176
+#: modulos/dns.py:231
 #, python-brace-format
 msgid ""
-"uso: canivety dns listar | aplicar PERFIL {provedores} [--simular]\n"
+"uso: canivety dns listar | aplicar PERFIL {provedores} [--simular] | aplicar-"
+"todas {provedores} [--simular]\n"
 "  PERFIL é o nome ou o UUID da rede; \"auto\" volta ao DNS da rede."
 msgstr ""
-"usage: canivety dns listar | aplicar PROFILE {provedores} [--simular]\n"
-"  PROFILE is the network name or UUID; \"auto\" goes back to the network's DNS."
+"usage: canivety dns listar | aplicar PROFILE {provedores} [--simular] | "
+"aplicar-todas {provedores} [--simular]\n"
+"  PROFILE is the network name or UUID; \"auto\" goes back to the network's "
+"DNS."
 
-#: modulos/dns.py:194
+#: modulos/dns.py:249
 msgid "  (conectada)"
 msgstr "  (connected)"
 
-#: modulos/dns.py:198
+#: modulos/dns.py:253
 #, python-brace-format
 msgid "Rede \"{n}\" não encontrada (veja: canivety dns listar)."
 msgstr "Network \"{n}\" not found (see: canivety dns listar)."
 
+#: modulos/dns.py:264
+#, python-brace-format
+msgid "Todas as redes já usam {d}."
+msgstr "All networks already use {d}."
+
 #: modulos/energia.py:151
-msgid "Outra regra do sistema (em /etc/systemd/logind.conf.d) está mudando o efeito da tampa."
-msgstr "Another system rule (in /etc/systemd/logind.conf.d) is changing what the lid does."
+msgid ""
+"Outra regra do sistema (em /etc/systemd/logind.conf.d) está mudando o efeito "
+"da tampa."
+msgstr ""
+"Another system rule (in /etc/systemd/logind.conf.d) is changing what the lid "
+"does."
 
 #: modulos/energia.py:157
 msgid "Padrão do sistema"
@@ -811,10 +886,12 @@ msgstr "I could not apply: {e}"
 
 #: modulos/energia.py:263
 msgid ""
-"uso: canivety energia estado | definir [tampa=padrao|nada] [tela=N] [tomada=N] [bateria=N] [--simular]\n"
+"uso: canivety energia estado | definir [tampa=padrao|nada] [tela=N] "
+"[tomada=N] [bateria=N] [--simular]\n"
 "  N é em minutos; 0 = nunca; padrao = volta ao padrão do sistema."
 msgstr ""
-"usage: canivety energia estado | definir [tampa=padrao|nada] [tela=N] [tomada=N] [bateria=N] [--simular]\n"
+"usage: canivety energia estado | definir [tampa=padrao|nada] [tela=N] "
+"[tomada=N] [bateria=N] [--simular]\n"
 "  N is in minutes; 0 = never; padrao = back to the system default."
 
 #: modulos/energia.py:294
@@ -882,8 +959,12 @@ msgid "Não consegui mudar o ajuste: {e}"
 msgstr "I could not change the setting: {e}"
 
 #: modulos/volume.py:134
-msgid "uso: canivety volume estado | definir PORCENTO (0 a 150) | acima100 ligar|desligar"
-msgstr "usage: canivety volume estado | definir PERCENT (0 to 150) | acima100 ligar|desligar"
+msgid ""
+"uso: canivety volume estado | definir PORCENTO (0 a 150) | acima100 ligar|"
+"desligar"
+msgstr ""
+"usage: canivety volume estado | definir PERCENT (0 to 150) | acima100 ligar|"
+"desligar"
 
 #: modulos/volume.py:150
 #, python-brace-format
@@ -903,11 +984,11 @@ msgstr "Volume unavailable"
 msgid "Acima de 100% nas teclas e no painel: {s}"
 msgstr "Above 100% on the keys and in the panel: {s}"
 
-#: modulos/volume.py:152 modulos/wolf/__init__.py:174
+#: modulos/volume.py:152 modulos/wolf/__init__.py:175
 msgid "sim"
 msgstr "yes"
 
-#: modulos/volume.py:152 modulos/wolf/__init__.py:174
+#: modulos/volume.py:152 modulos/wolf/__init__.py:175
 msgid "não"
 msgstr "no"
 
@@ -920,8 +1001,12 @@ msgid "Webcam do celular"
 msgstr "Phone webcam"
 
 #: modulos/webcam.py:16
-msgid "Usa a câmera do celular Android (IP Webcam) como webcam no OBS, pelo cabo USB."
-msgstr "Uses your Android phone camera (IP Webcam) as a webcam in OBS, over a USB cable."
+msgid ""
+"Usa a câmera do celular Android (IP Webcam) como webcam no OBS, pelo cabo "
+"USB."
+msgstr ""
+"Uses your Android phone camera (IP Webcam) as a webcam in OBS, over a USB "
+"cable."
 
 #: modulos/webcam.py:25
 msgid "criando o túnel USB"
@@ -995,8 +1080,10 @@ msgid "Celular não encontrado. Conecte o cabo USB e tente de novo."
 msgstr "Phone not found. Plug in the USB cable and try again."
 
 #: modulos/webcam.py:281
-msgid "Aceite o aviso 'Permitir depuração USB' na tela do celular e tente de novo."
-msgstr "Accept the 'Allow USB debugging' prompt on the phone screen and try again."
+msgid ""
+"Aceite o aviso 'Permitir depuração USB' na tela do celular e tente de novo."
+msgstr ""
+"Accept the 'Allow USB debugging' prompt on the phone screen and try again."
 
 #: modulos/webcam.py:302
 msgid "O celular continua bloqueado. Desbloqueie com seu PIN e tente de novo."
@@ -1019,16 +1106,22 @@ msgid "Iniciando o servidor…"
 msgstr "Starting the server…"
 
 #: modulos/webcam.py:333
-msgid "Não consegui iniciar o servidor. Abra o app IP Webcam no celular, toque em 'Start server' e tente de novo."
-msgstr "Could not start the server. Open the IP Webcam app on the phone, tap 'Start server' and try again."
+msgid ""
+"Não consegui iniciar o servidor. Abra o app IP Webcam no celular, toque em "
+"'Start server' e tente de novo."
+msgstr ""
+"Could not start the server. Open the IP Webcam app on the phone, tap 'Start "
+"server' and try again."
 
 #: modulos/webcam.py:361
 msgid "Parando o servidor…"
 msgstr "Stopping the server…"
 
 #: modulos/webcam.py:383
-msgid "Deixe o app IP Webcam em inglês: o Canivety toca nos textos em inglês dele."
-msgstr "Keep the IP Webcam app in English: Canivety taps its English-language labels."
+msgid ""
+"Deixe o app IP Webcam em inglês: o Canivety toca nos textos em inglês dele."
+msgstr ""
+"Keep the IP Webcam app in English: Canivety taps its English-language labels."
 
 #: modulos/webcam.py:385
 msgid "Cabo USB conectado"
@@ -1199,82 +1292,86 @@ msgid "Wolf (jogos)"
 msgstr "Wolf (games)"
 
 #: modulos/wolf/__init__.py:14
-msgid "Painel para quem usa o Wolf para transmitir jogos (Moonlight) e acompanhar a placa NVIDIA."
-msgstr "Dashboard for people who use Wolf to stream games (Moonlight) and monitor the NVIDIA card."
+msgid ""
+"Painel para quem usa o Wolf para transmitir jogos (Moonlight) e acompanhar a "
+"placa NVIDIA."
+msgstr ""
+"Dashboard for people who use Wolf to stream games (Moonlight) and monitor "
+"the NVIDIA card."
 
-#: modulos/wolf/__init__.py:51 modulos/wolf/__init__.py:81
+#: modulos/wolf/__init__.py:52 modulos/wolf/__init__.py:82
 msgid "Wolf instalado"
 msgstr "Wolf installed"
 
-#: modulos/wolf/__init__.py:51 modulos/wolf/__init__.py:86
+#: modulos/wolf/__init__.py:52 modulos/wolf/__init__.py:87
 msgid "Serviço wolf.service rodando"
 msgstr "wolf.service is running"
 
-#: modulos/wolf/__init__.py:51 modulos/wolf/__init__.py:88
+#: modulos/wolf/__init__.py:52 modulos/wolf/__init__.py:89
 msgid "Helper instalado"
 msgstr "Helper installed"
 
-#: modulos/wolf/__init__.py:57
+#: modulos/wolf/__init__.py:58
 msgid "cancelado ou sem permissão"
 msgstr "cancelled or not permitted"
 
-#: modulos/wolf/__init__.py:82
+#: modulos/wolf/__init__.py:83
 msgid "Abrir site do Wolf"
 msgstr "Open the Wolf website"
 
-#: modulos/wolf/__init__.py:90
+#: modulos/wolf/__init__.py:91
 msgid "Instalar helper (pede sua senha)"
 msgstr "Install helper (asks for your password)"
 
-#: modulos/wolf/__init__.py:96
+#: modulos/wolf/__init__.py:97
 msgid "Prefiro usar o terminal"
 msgstr "I prefer the terminal"
 
-#: modulos/wolf/__init__.py:110
+#: modulos/wolf/__init__.py:111
 msgid "Abrir painel Wolf"
 msgstr "Open Wolf dashboard"
 
-#: modulos/wolf/__init__.py:121
+#: modulos/wolf/__init__.py:122
 msgid "Falta: instale o Wolf pelo site do projeto."
 msgstr "Missing: install Wolf from the project's website."
 
-#: modulos/wolf/__init__.py:122
+#: modulos/wolf/__init__.py:123
 #, python-brace-format
 msgid "Falta: serviço parado (estado: {e})"
 msgstr "Missing: service stopped (state: {e})"
 
-#: modulos/wolf/__init__.py:123
+#: modulos/wolf/__init__.py:124
 msgid "Falta: clique em Instalar helper."
 msgstr "Missing: click Install helper."
 
-#: modulos/wolf/__init__.py:127
+#: modulos/wolf/__init__.py:128
 msgid "Instale o Wolf antes de abrir o painel."
 msgstr "Install Wolf before opening the dashboard."
 
-#: modulos/wolf/__init__.py:133
+#: modulos/wolf/__init__.py:134
 msgid "Instalando o helper. Confirme a senha quando pedir."
 msgstr "Installing the helper. Confirm your password when asked."
 
-#: modulos/wolf/__init__.py:146
+#: modulos/wolf/__init__.py:147
 msgid "Helper instalado."
 msgstr "Helper installed."
 
-#: modulos/wolf/__init__.py:148 modulos/wolf/__init__.py:181
+#: modulos/wolf/__init__.py:149 modulos/wolf/__init__.py:182
 #, python-brace-format
 msgid "Não foi possível instalar o helper: {e}"
 msgstr "Could not install the helper: {e}"
 
-#: modulos/wolf/__init__.py:163
+#: modulos/wolf/__init__.py:164
 #, python-brace-format
 msgid "Wolf não instalado. Veja: {s}"
 msgstr "Wolf is not installed. See: {s}"
 
-#: modulos/wolf/__init__.py:167
+#: modulos/wolf/__init__.py:168
 #, python-brace-format
 msgid "Não foi possível abrir o painel: {e}"
 msgstr "Could not open the dashboard: {e}"
 
-#: modulos/wolf/__init__.py:175
+#: modulos/wolf/__init__.py:176
 #, python-brace-format
 msgid ""
 "Wolf instalado: {w}\n"
@@ -1284,3 +1381,24 @@ msgstr ""
 "Wolf installed: {w}\n"
 "wolf.service service: {s}\n"
 "Helper installed: {h}"
+
+#~ msgid "Servidor DNS"
+#~ msgstr "DNS server"
+
+#~ msgid "Aplicar a todas"
+#~ msgstr "Apply to all"
+
+#~ msgid "Todas as redes de uma vez"
+#~ msgstr "All networks at once"
+
+#, python-brace-format
+#~ msgid "Aplicar DNS em {n}"
+#~ msgstr "Apply DNS to {n}"
+
+#, python-brace-format
+#~ msgid "{n}: DNS agora é {d}."
+#~ msgstr "{n}: DNS is now {d}."
+
+#, python-brace-format
+#~ msgid "Não consegui mudar o DNS de {n}: {e}"
+#~ msgstr "I could not change the DNS of {n}: {e}"
