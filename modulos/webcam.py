@@ -21,6 +21,7 @@ PORTA = 8080
 URL_VIDEO = f"http://127.0.0.1:{PORTA}/video"
 APP = "com.pas.webcam"
 GUARDA = os.path.join(os.environ.get("XDG_CACHE_HOME") or os.path.expanduser("~/.cache"), "canivety", "webcam_stay_on")  # valor original de stay_on_while_plugged_in
+GUARDA_ROTACAO = os.path.join(os.path.dirname(GUARDA), "webcam_auto_rotate")  # valor original de accelerometer_rotation
 GUARDA_ANTIGA = os.path.expanduser("~/.cache/webcam-celular/stay_on")  # local da versão anterior do módulo
 PASSOS = [_("criando o túnel USB"), _("abrindo o IP Webcam"), _("iniciando o servidor")]
 
@@ -258,6 +259,24 @@ def manter_acordado(sim):
         os.remove(GUARDA)
 
 
+def travar_retrato(sim):
+    """O IP Webcam gira com o sensor mesmo com a rotação bloqueada (e a tela fica em paisagem, fora do que os toques esperam).
+    Travar com o app aberto o põe em retrato. Guarda a rotação automática original para restaurar."""
+    if sim:
+        if not os.path.exists(GUARDA_ROTACAO):
+            atual = adb("shell", "settings", "get", "system", "accelerometer_rotation").strip()
+            os.makedirs(os.path.dirname(GUARDA_ROTACAO), exist_ok=True)
+            with open(GUARDA_ROTACAO, "w") as f:
+                f.write(atual if atual.isdigit() else "0")
+        adb("shell", "wm", "user-rotation", "lock", "0")
+    elif os.path.exists(GUARDA_ROTACAO) and pronto():  # sem celular, a guarda fica para tentar depois
+        with open(GUARDA_ROTACAO) as f:
+            original = f.read().strip()
+        if original == "1":
+            adb("shell", "wm", "user-rotation", "free")
+        os.remove(GUARDA_ROTACAO)
+
+
 def tocar(xml, rotulo):
     """Toca no centro do elemento com esse texto ou content-desc. True se achou."""
     for no in re.findall(r"<node [^>]*>", xml):
@@ -321,6 +340,10 @@ def _subir(msg, cancelar):
         if f'package="{APP}"' not in xml:  # só toca com o IP Webcam na frente
             pausa(cancelar, 3)
             continue
+        if "rotation=\"0\"" not in xml:  # girou (ou ainda não foi travado): trava e lê a tela de novo em retrato
+            travar_retrato(True)
+            pausa(cancelar, 1)
+            xml = adb("exec-out", "uiautomator", "dump", "/dev/tty")
         if tocar(xml, "Close"):
             msg(_("Fechando o anúncio…"))
         elif "short advertisement" in xml and tocar(xml, "OK"):
@@ -354,6 +377,7 @@ def limpar():
     """Desfaz o que o Canivety fez no celular: para o app, devolve a tela ao normal e fecha o túnel."""
     adb("shell", "am", "force-stop", APP)
     manter_acordado(False)
+    travar_retrato(False)
     adb("forward", "--remove", f"tcp:{PORTA}")
 
 
