@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4f5ef">
+  <title>Canivety vs Linux PowerToys and GNOME Tweaks — compared</title>
+  <meta name="description" content="Canivety, Linux PowerToys and GNOME Tweaks do different jobs. An honest comparison of desktops, utilities and maturity, written by Canivety&#x27;s maintainer.">
+  <meta name="author" content="Vinícius Varjão">
+  <link rel="canonical" href="https://canivety.forjacorp.com/compare/">
+  <link rel="alternate" hreflang="en" href="https://canivety.forjacorp.com/compare/">
+  <link rel="alternate" hreflang="pt-BR" href="https://canivety.forjacorp.com/pt-br/comparar/">
+  <link rel="alternate" hreflang="x-default" href="https://canivety.forjacorp.com/compare/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Canivety">
+  <meta property="og:url" content="https://canivety.forjacorp.com/compare/">
+  <meta property="og:title" content="Canivety vs Linux PowerToys and GNOME Tweaks — compared">
+  <meta property="og:description" content="Canivety, Linux PowerToys and GNOME Tweaks do different jobs. An honest comparison of desktops, utilities and maturity, written by Canivety&#x27;s maintainer.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:image" content="https://canivety.forjacorp.com/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Canivety: modular utilities for the Linux desktop, GTK 4 and libadwaita">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://canivety.forjacorp.com/og.png">
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Canivety", "item": "https://canivety.forjacorp.com/"}, {"@type": "ListItem", "position": 2, "name": "Compare", "item": "https://canivety.forjacorp.com/compare/"}]}</script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --paper: #f4f5ef;
+      --ink: #1c2822;
+      --muted: #52635a;
+      --line: #cbd4cc;
+      --green: #236b48;
+      --green-dark: #174831;
+      --mint: #dcebe0;
+      --panel: #e9eee8;
+      --focus: #b35522;
+      --serif: Georgia, 'Times New Roman', serif;
+      --sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      font-family: var(--sans);
+      background: var(--paper);
+      color: var(--ink);
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper:#17211b; --ink:#e5eee7; --muted:#b4c4b8; --line:#425349; --green:#9bd2aa; --green-dark:#c0e6c8; --mint:#263c2e; --panel:#202e25; --focus:#ffc28f; }
+      .brand-mark { background:var(--mint); }
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--paper); }
+    a { color:var(--green-dark); text-decoration-thickness:.08em; text-underline-offset:.18em; }
+    a:hover { text-decoration-thickness:.13em; }
+    a:focus-visible, summary:focus-visible { outline:3px solid var(--focus); outline-offset:4px; border-radius:2px; }
+    .shell { width:min(1120px, calc(100% - 48px)); margin:auto; }
+    .topbar { display:flex; align-items:center; justify-content:space-between; min-height:78px; border-bottom:1px solid var(--line); }
+    .identity { display:inline-flex; gap:11px; align-items:center; color:var(--ink); text-decoration:none; font-size:1.08rem; font-weight:730; letter-spacing:-.035em; }
+    .brand-mark { display:grid; place-items:center; width:36px; height:36px; border-radius:11px 11px 11px 3px; background:#dcebe0; color:#174831; font-family:var(--serif); font-size:1.25rem; font-weight:bold; }
+    .top-links { display:flex; gap:24px; align-items:center; font-size:.91rem; }
+    .top-links a { color:var(--ink); }
+    .top-links .language { border:1px solid var(--line); border-radius:999px; padding:8px 13px; text-decoration:none; }
+    main { overflow:hidden; }
+    .hero { display:grid; grid-template-columns:1.03fr .97fr; gap:52px; align-items:center; padding:88px 0 78px; }
+    h1,h2,h3,p { margin-top:0; }
+    h1 { max-width:650px; margin-bottom:23px; font:500 clamp(3.15rem, 7.1vw, 6rem)/.99 var(--serif); letter-spacing:-.055em; }
+    .hero-copy { max-width:510px; color:var(--muted); font-size:1.14rem; line-height:1.65; }
+    .hero-copy strong { color:var(--ink); font-weight:650; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:29px; }
+    .button { display:inline-flex; align-items:center; min-height:47px; padding:0 18px; border:1px solid var(--green); border-radius:7px; color:white; background:var(--green); font-weight:650; text-decoration:none; }
+    .button:hover { background:var(--green-dark); }
+    .button.secondary { color:var(--ink); background:transparent; border-color:var(--line); }
+    .button.secondary:hover { background:var(--panel); }
+    .quiet-fact { margin-top:22px; color:var(--muted); font-size:.88rem; }
+    .quiet-fact strong { color:var(--ink); }
+    .window { background:var(--panel); border:1px solid var(--line); border-radius:13px; overflow:hidden; box-shadow:0 20px 55px #14241a1c; transform:rotate(1deg); }
+    .window-bar { display:flex; align-items:center; gap:8px; min-height:45px; padding:0 15px; border-bottom:1px solid var(--line); color:var(--muted); font-size:.78rem; }
+    .dot { width:9px; height:9px; border-radius:50%; background:#91a398; }
+    .window-title { margin:auto; padding-right:26px; }
+    .mock { min-height:311px; display:grid; grid-template-columns:119px 1fr; }
+    .sidebar { padding:15px 10px; border-right:1px solid var(--line); }
+    .side-label { display:block; margin:6px 9px 13px; color:var(--muted); font-size:.7rem; }
+    .side-item { display:flex; align-items:center; gap:9px; padding:9px 8px; margin:3px 0; border-radius:6px; color:var(--muted); font-size:.77rem; }
+    .side-item.active { color:var(--ink); background:var(--mint); font-weight:650; }
+    .glyph { width:15px; text-align:center; color:var(--green-dark); font-size:1rem; }
+    .mock-content { padding:28px 24px; }
+    .mock-content h2 { margin-bottom:7px; font:500 1.8rem/1.1 var(--serif); }
+    .mock-content > p { margin-bottom:20px; color:var(--muted); font-size:.78rem; }
+    .mock-module { display:flex; justify-content:space-between; align-items:center; gap:14px; padding:12px 0; border-top:1px solid var(--line); font-size:.78rem; }
+    .mock-module small { display:block; margin-top:4px; color:var(--muted); font-size:.68rem; }
+    .switch { position:relative; flex:none; width:31px; height:18px; border-radius:99px; background:var(--green); }
+    .switch::after { content:''; position:absolute; right:2px; top:2px; width:14px; height:14px; border-radius:50%; background:white; }
+    .section { padding:67px 0; border-top:1px solid var(--line); }
+    .section-heading { display:grid; grid-template-columns:.78fr 1.22fr; gap:50px; align-items:end; margin-bottom:34px; }
+    h2 { margin-bottom:0; font:500 clamp(2.25rem,4.5vw,3.8rem)/1.03 var(--serif); letter-spacing:-.045em; }
+    .section-heading p { max-width:480px; margin-bottom:2px; color:var(--muted); line-height:1.65; }
+    .modules { display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--line); border-left:1px solid var(--line); }
+    .module { min-height:163px; padding:20px 19px; border-right:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .module .glyph { display:block; margin-bottom:20px; font-size:1.15rem; }
+    .module h3 { margin-bottom:6px; font-size:.98rem; font-weight:680; }
+    .module p { margin-bottom:0; color:var(--muted); font-size:.83rem; line-height:1.5; }
+    .module.experimental { background:var(--mint); }
+    .note { margin-top:15px; color:var(--muted); font-size:.86rem; line-height:1.6; }
+    .principles { display:grid; grid-template-columns:repeat(3,1fr); gap:36px; }
+    .principle { border-top:2px solid var(--green); padding-top:16px; }
+    .principle h3 { margin-bottom:8px; font:500 1.35rem var(--serif); }
+    .principle p { margin:0; max-width:36ch; color:var(--muted); line-height:1.6; font-size:.94rem; }
+    .faq { max-width:790px; }
+    .faq details { border-top:1px solid var(--line); }
+    .faq details:last-child { border-bottom:1px solid var(--line); }
+    .faq summary { padding:19px 32px 19px 0; cursor:pointer; list-style:none; font-weight:640; position:relative; }
+    .faq summary::-webkit-details-marker { display:none; }
+    .faq summary::after { content:'+'; position:absolute; right:2px; font-size:1.3rem; color:var(--green-dark); }
+    .faq details[open] summary::after { content:'−'; }
+    .faq details p { max-width:700px; padding:0 22px 18px 0; margin:0; color:var(--muted); line-height:1.65; }
+    .community { display:grid; grid-template-columns:1fr auto; gap:32px; align-items:center; padding:35px; background:var(--mint); border-radius:10px; }
+    .community h2 { max-width:590px; font-size:clamp(2rem,4vw,3rem); }
+    .community p { max-width:550px; margin:13px 0 0; color:var(--muted); line-height:1.6; }
+    footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:18px; padding:26px 0 34px; border-top:1px solid var(--line); color:var(--muted); font-size:.86rem; }
+    footer nav { display:flex; flex-wrap:wrap; gap:20px; }
+    footer a { color:var(--ink); }
+    .english { padding-top:70px; }
+    .english .section-heading { margin-bottom:0; }
+    .skip { position:absolute; top:-60px; left:16px; z-index:5; padding:10px 14px; background:var(--paper); color:var(--ink); }
+    .skip:focus { top:12px; }
+    @media(max-width:850px) {
+      .hero { grid-template-columns:1fr; gap:42px; padding:66px 0; }
+      .window { width:min(100%,580px); justify-self:center; }
+      .modules { grid-template-columns:repeat(2,1fr); }
+      .section-heading { grid-template-columns:1fr; gap:18px; }
+    }
+    @media(max-width:560px) {
+      .shell { width:calc(100% - 34px); }
+      .topbar { min-height:68px; }
+      .top-links { gap:14px; font-size:.83rem; }
+      .top-links a:first-child { display:none; }
+      .hero { padding:54px 0 58px; }
+      h1 { font-size:clamp(3rem,15vw,4.3rem); }
+      .hero-copy { font-size:1.03rem; }
+      .mock { grid-template-columns:95px 1fr; min-height:280px; }
+      .sidebar { padding:12px 6px; }
+      .side-item { gap:5px; padding:8px 5px; font-size:.69rem; }
+      .mock-content { padding:22px 14px; }
+      .mock-content h2 { font-size:1.5rem; }
+      .section { padding:52px 0; }
+      .modules { grid-template-columns:1fr 1fr; }
+      .module { min-height:158px; padding:16px 12px; }
+      .principles { grid-template-columns:1fr; gap:23px; }
+      .community { grid-template-columns:1fr; padding:25px 21px; }
+      .english { padding-top:52px; }
+    }
+    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+  
+    code { font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:.9em; background:var(--panel); padding:1px 5px; border-radius:4px; }
+    .by { margin:0; }
+
+    .cmd { position:relative; margin:14px 0 22px; }
+    .cmd pre { margin:0; padding:44px 18px 16px; overflow-x:auto; border:1px solid var(--line); border-radius:8px; background:var(--panel); font:0.88rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; color:var(--ink); }
+    .cmd .copy { position:absolute; top:8px; right:8px; padding:5px 11px; border:1px solid var(--line); border-radius:6px; background:transparent; color:var(--ink); font:inherit; font-size:.8rem; cursor:pointer; }
+    .install-body h3 { margin:26px 0 4px; font-size:1.05rem; }
+    .install-body p { max-width:46rem; }
+    .shot { margin:0; } .shot img { display:block; width:100%; height:auto; border-radius:12px; box-shadow:0 20px 55px #14241a2e; }
+
+    .cmp-page h1 { margin:18px 0 18px; font-size:clamp(2.1rem,5vw,3.4rem); line-height:1.08; }
+    .cmp-page h2 { margin:44px 0 12px; font-size:clamp(1.5rem,3vw,2rem); line-height:1.15; }
+    .cmp-page p, .cmp-page li { max-width:48rem; }
+    .tablewrap { overflow-x:auto; margin:18px 0 8px; }
+    table.cmp { width:100%; border-collapse:collapse; font-size:.94rem; min-width:640px; }
+    table.cmp th, table.cmp td { text-align:left; vertical-align:top; padding:12px 14px; border-bottom:1px solid var(--line); }
+    table.cmp thead th { color:var(--muted); font-weight:600; font-size:.82rem; letter-spacing:.04em; text-transform:uppercase; }
+    table.cmp tbody th { font-weight:600; width:16%; }
+    .cmp-note { color:var(--muted); font-size:.9rem; }
+</style>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Skip to content</a>
+  <header class="shell topbar">
+    <a class="identity" href="/#inicio" aria-label="Canivety, home"><span class="brand-mark" aria-hidden="true">C</span>Canivety</a>
+    <nav class="top-links" aria-label="Main navigation"><a href="/#modules">Modules</a><a href="/#install">Install</a><a href="/compare/">Compare</a><a href="/#faq">FAQ</a><a class="language" href="/pt-br/comparar/" lang="pt-BR" hreflang="pt-BR">Português</a></nav>
+  </header>
+  <main id="conteudo" class="shell cmp-page"><p><a href="/">← Back to Canivety</a></p><h1>Canivety vs Linux PowerToys and GNOME Tweaks</h1><p class="lead">I maintain Canivety, so read this with that in mind. The three tools overlap less than the names suggest, and they work well side by side. What I say about the others comes from their own pages (linked below); anything those pages do not state is marked as not listed.</p><div class="tablewrap"><table class="cmp"><thead><tr><th scope="col"></th><th scope="col">Canivety</th><th scope="col">Linux PowerToys (domferr)</th><th scope="col">GNOME Tweaks</th></tr></thead><tbody><tr><th scope="row">Desktops</th><td>GNOME and KDE Plasma: the Power, Volume and Backup modules work on both</td><td>GNOME only, per its README</td><td>GNOME</td></tr><tr><th scope="row">What it does</th><td>Phone as a webcam for OBS, Bluetooth nicknames, desktop backup, DNS per network, lid and sleep behaviour, volume above 100%, a Wolf dashboard</td><td>Awake, FancyZones, Snap Assistant and Color Picker; Rename, Run and more are listed as to be implemented</td><td>A tool to customise the GNOME desktop: appearance, windows, workspaces and extensions</td></tr><tr><th scope="row">Closest overlap</th><td>Power: what happens when you close the lid or the screen turns off</td><td>Awake: keeps the computer from sleeping while you work. A different job from setting the lid action</td><td>Not listed on the page I read</td></tr><tr><th scope="row">Not in Canivety</th><td colspan="3">Window zones and snapping, a colour picker, themes and fonts</td></tr><tr><th scope="row">Licence and stack</th><td>GPL-3.0; Python 3, GTK 4, libadwaita; no pip dependencies</td><td>GPL-2.0; Flutter</td><td>Part of GNOME</td></tr><tr><th scope="row">Maturity</th><td>Tested on Nobara 44 only; Flatpak is experimental and not on Flathub</td><td>Describes itself as in a very early stage; release v0.9; last repository activity 25 May 2025</td><td>Maintained within the GNOME project</td></tr></tbody></table></div>
+<h2>Which one do you need?</h2><ul><li><strong>Linux PowerToys</strong> if you want FancyZones-style window layouts or a colour picker on GNOME.</li><li><strong>GNOME Tweaks</strong> if you want to change how GNOME looks and behaves.</li><li><strong>Canivety</strong> if you want the phone-as-webcam setup, Bluetooth nicknames, DNS switching, power settings or a desktop backup in one small app, on GNOME or KDE Plasma.</li><li>You can run all three: they do not compete for the same jobs.</li></ul>
+<h2>Where Canivety falls short</h2><ul><li>It has been tested on one distribution. Others with GTK 4.12+ and libadwaita 1.4+ should work but are untested.</li><li>The virtual camera module is experimental, and the Flatpak needs a permission that removes most of the sandbox.</li><li>It has no window management and no colour picker It is also not a port of PowerToys.</li></ul>
+<h2>Sources, read on 5 December 2026</h2><ul><li><a href="https://github.com/pwdbymoral/canivety#readme">Canivety README</a></li><li><a href="https://github.com/domferr/Linux-PowerToys">Linux PowerToys README</a></li><li><a href="https://gitlab.gnome.org/GNOME/gnome-tweaks">GNOME Tweaks on GNOME GitLab</a>. I did not find a feature list on that page, so the GNOME Tweaks column is a short description, not a checklist.</li></ul><p class="cmp-note">Found a mistake? <a href="https://github.com/pwdbymoral/canivety/issues">Open an issue</a> and I will fix it.</p></main>
+  <footer class="shell">
+    <span>Canivety · free software for Linux · GPL-3.0</span>
+    <p class="by">Made by Vinícius Varjão: <a href="https://vinimvarjao.forjacorp.com/en">Website</a> · <a href="https://vinimvarjao.forjacorp.com/en/bio">Bio and contact</a></p>
+    <nav aria-label="Project links"><a href="https://github.com/pwdbymoral/canivety">GitHub</a><a href="https://github.com/pwdbymoral/canivety/releases/latest">Releases</a></nav>
+  </footer>
+</body>
+</html>

@@ -12,3 +12,7 @@
 
 ## Author
 - [Vinícius Varjão](https://vinimvarjao.forjacorp.com/en): website, bio and contact
+
+## Comparison
+- [Comparison with other tools](https://canivety.forjacorp.com/compare/): sourced, with the maintainer's disclosure
+- [Comparação (pt-BR)](https://canivety.forjacorp.com/pt-br/comparar/)
